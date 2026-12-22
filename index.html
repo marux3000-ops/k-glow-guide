@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K-Glow Guide — Curated K-Beauty &amp; Regional Store Guide</title>
+  <meta name="description" content="A curated edit of Korean skincare staples, filtered by skin concern and linked to the partner stores that ship to your region. Honest ingredient notes, no invented prices or reviews." />
+  <meta name="theme-color" content="#0d0c10" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="K-Glow Guide — Curated K-Beauty &amp; Regional Store Guide" />
+  <meta property="og:description" content="Find your glow, wherever you are. Ten K-beauty staples matched to your skin and your region." />
+  <meta property="og:image" content="assets/hero-kbeauty.jpg" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%230d0c10'/%3E%3Ccircle cx='20' cy='20' r='18.4' fill='none' stroke='%23d4b483' stroke-width='1.2'/%3E%3Cpath d='M20 8c2.8 5.4 3.2 8.4 0 12-3.2-3.6-2.8-6.6 0-12zM20 32c-2.8-5.4-3.2-8.4 0-12 3.2 3.6 2.8 6.6 0 12zM8 20c5.4-2.8 8.4-3.2 12 0-3.6 3.2-6.6 2.8-12 0zM32 20c-5.4 2.8-8.4 3.2-12 0 3.6-3.2 6.6-2.8 12 0z' fill='%23d4b483'/%3E%3Ccircle cx='20' cy='20' r='2.6' fill='%23e8cfa2'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- FTC affiliate disclosure (top) -->
+  <div class="disclosure-bar" role="note" aria-label="Affiliate disclosure">
+    <div class="disclosure-inner">
+      <span class="ad-pill" aria-hidden="true">AD</span>
+      <p>Affiliate Disclosure: As an affiliate, we earn a commission from qualifying purchases made through links on this site at no extra cost to you.</p>
+    </div>
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="K-Glow Guide home">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="19" fill="#14121a" stroke="#d4b483" stroke-width="1.2" />
+          <path d="M20 8c2.8 5.4 3.2 8.4 0 12-3.2-3.6-2.8-6.6 0-12zM20 32c-2.8-5.4-3.2-8.4 0-12 3.2 3.6 2.8 6.6 0 12zM8 20c5.4-2.8 8.4-3.2 12 0-3.6 3.2-6.6 2.8-12 0zM32 20c-5.4 2.8-8.4 3.2-12 0 3.6-3.2 6.6-2.8 12 0z" fill="#d4b483" />
+          <circle cx="20" cy="20" r="2.6" fill="#e8cfa2" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name" data-site-name>K-Glow Guide</span>
+          <span class="brand-sub">K-beauty, curated</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary">
+        <a href="#edit">The edit</a>
+        <a href="#routine">Routine builder</a>
+        <a href="#curate">How we curate</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="region-wrap">
+        <span class="region-label" id="region-label">Shopping from</span>
+        <div class="region-toggle" id="region-toggle" role="group" aria-labelledby="region-label"></div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>K-beauty, curated for real routines</p>
+          <h1 class="hero-title" id="hero-title">Find your glow, <span class="accent">wherever you are.</span></h1>
+          <p class="hero-lede">
+            A tight edit of Korean skincare staples — matched to your skin's needs and linked to the partner stores that actually ship to your region. No invented prices. No made-up reviews. Just formulas, explained plainly.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#edit">
+              Explore the edit
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v10M4 8.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </a>
+            <a class="btn btn-ghost" href="#routine">
+              Build a 3-step routine
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+            </a>
+          </div>
+          <ul class="hero-points" aria-label="What to expect">
+            <li><span class="tick" aria-hidden="true">✓</span> <span data-count="products">10</span> curated picks</li>
+            <li><span class="tick" aria-hidden="true">✓</span> Region-aware store links</li>
+            <li><span class="tick" aria-hidden="true">✓</span> Ingredient-first notes</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="hero-frame">
+            <img src="assets/hero-kbeauty.jpg" width="1344" height="756" alt="A frosted glass serum dropper bottle and an amber ampoule resting on dark slate and midnight silk above still water, lit by moonlight and a thin veil of mist" />
+          </div>
+          <div class="hero-float" aria-hidden="true">
+            <span class="float-dot"></span>
+            <div>
+              <strong>Ingredient-first edit</strong>
+              <span>No fake reviews · No invented prices</span>
+            </div>
+          </div>
+          <div class="hero-stamp" aria-hidden="true">
+            <svg viewBox="0 0 80 80">
+              <defs>
+                <path id="stamp-circle" d="M40,40 m-30,0 a30,30 0 1,1 60,0 a30,30 0 1,1 -60,0" />
+              </defs>
+              <circle cx="40" cy="40" r="39" fill="#14121a" stroke="#d4b483" stroke-width="1" />
+              <circle cx="40" cy="40" r="29" fill="none" stroke="#d4b483" stroke-width="0.5" opacity="0.45" />
+              <text class="stamp-text">
+                <textPath href="#stamp-circle" startOffset="0%">CURATED K-BEAUTY · REGION-AWARE LINKS ·</textPath>
+              </text>
+              <path d="M40 30c2.4 4.6 2.7 7.2 0 10.2-2.7-3-2.4-5.6 0-10.2zM40 50c-2.4-4.6-2.7-7.2 0-10.2 2.7 3 2.4 5.6 0 10.2zM30 40c4.6-2.4 7.2-2.7 10.2 0-3 2.7-5.6 2.4-10.2 0zM50 40c-4.6 2.4-7.2 2.7-10.2 0 3-2.7 5.6-2.4 10.2 0z" fill="#d4b483" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Curated picks -->
+    <section class="section" id="edit" aria-labelledby="edit-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>01 — The Edit</p>
+          <h2 class="section-title" id="edit-title">Ten staples, one balanced shelf.</h2>
+          <p class="section-lede">
+            Every pick earns its place on formula and texture, not on who pays the highest commission. Ingredient highlights are listed as the brands describe them — always check the full ingredient list on the product page, especially if you have allergies.
+          </p>
+        </div>
+
+        <div class="shop-controls reveal">
+          <div class="filter-chips" id="filter-chips" role="group" aria-label="Filter picks by skin concern"></div>
+          <div class="search-row">
+            <label class="search-field" for="search-input">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M13.2 13.2L17 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
+              <input type="search" id="search-input" placeholder="Search product, brand, skin type or ingredient…" autocomplete="off" />
+            </label>
+            <p class="result-count" id="result-count" role="status" aria-live="polite">Showing all picks</p>
+          </div>
+        </div>
+
+        <div class="region-note" id="region-notice">
+          <span class="region-note-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M3 12h18M12 3c2.6 2.6 4 5.7 4 9s-1.4 6.4-4 9c-2.6-2.6-4-5.7-4-9s1.4-6.4 4-9z" fill="none" stroke="currentColor" stroke-width="1.5" /></svg>
+          </span>
+          <div class="region-note-text">
+            <p id="region-notice-text"></p>
+            <p class="demo-note" id="demo-note" hidden></p>
+          </div>
+        </div>
+
+        <div class="product-grid" id="product-grid"></div>
+
+        <div class="empty-state" id="empty-state" hidden>
+          <span class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M16 16l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg>
+          </span>
+          <h3>No picks match those filters.</h3>
+          <p>Try a different concern, or clear your search and start again.</p>
+          <button class="btn btn-ghost btn-small" type="button" id="clear-filters">Clear filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Routine builder -->
+    <section class="section section-routine" id="routine" aria-labelledby="routine-title">
+      <div class="container">
+        <div class="routine-shell reveal">
+          <div class="section-head">
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>02 — Routine Builder</p>
+            <h2 class="section-title" id="routine-title">Three steps, picked for your skin.</h2>
+            <p class="section-lede">
+              Answer two quick questions and we'll match a simple cleanse–treat–seal routine from the edit above. It's a starting point, not a prescription — patch-test new products and introduce them one at a time.
+            </p>
+          </div>
+
+          <div class="routine-layout">
+            <div class="quiz-panel">
+              <div class="quiz-step">
+                <div class="quiz-head">
+                  <span class="quiz-num" aria-hidden="true">1</span>
+                  <h3>How does your skin usually feel?</h3>
+                </div>
+                <div class="quiz-options" id="quiz-skin" role="group" aria-label="Question 1: your skin type">
+                  <button type="button" class="quiz-option" data-value="Dry" aria-pressed="false">
+                    <span class="quiz-option-title">Dry</span>
+                    <span class="quiz-option-desc">Tight, flaky or rough after washing</span>
+                  </button>
+                  <button type="button" class="quiz-option" data-value="Oily" aria-pressed="false">
+                    <span class="quiz-option-title">Oily</span>
+                    <span class="quiz-option-desc">Shiny by midday, visible pores</span>
+                  </button>
+                  <button type="button" class="quiz-option" data-value="Combination" aria-pressed="false">
+                    <span class="quiz-option-title">Combination</span>
+                    <span class="quiz-option-desc">Oily T-zone, drier cheeks</span>
+                  </button>
+                  <button type="button" class="quiz-option" data-value="Sensitive" aria-pressed="false">
+                    <span class="quiz-option-title">Sensitive</span>
+                    <span class="quiz-option-desc">Easily red, stinging or reactive</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="quiz-step">
+                <div class="quiz-head">
+                  <span class="quiz-num" aria-hidden="true">2</span>
+                  <h3>What would you like to focus on?</h3>
+                </div>
+                <div class="quiz-options" id="quiz-concern" role="group" aria-label="Question 2: your main skin concern">
+                  <button type="button" class="quiz-option" data-value="Hydration" aria-pressed="false">
+                    <span class="quiz-option-title">Hydration</span>
+                    <span class="quiz-option-desc">Plump, dewy moisture</span>
+                  </button>
+                  <button type="button" class="quiz-option" data-value="Soothing" aria-pressed="false">
+                    <span class="quiz-option-title">Soothing</span>
+                    <span class="quiz-option-desc">Calm redness and irritation</span>
+                  </button>
+                  <button type="button" class="quiz-option" data-value="Brightening" aria-pressed="false">
+                    <span class="quiz-option-title">Brightening</span>
+                    <span class="quiz-option-desc">More even-looking tone</span>
+                  </button>
+                  <button type="button" class="quiz-option" data-value="Barrier Care" aria-pressed="false">
+                    <span class="quiz-option-title">Barrier Care</span>
+                    <span class="quiz-option-desc">Stronger, less stressed skin</span>
+                  </button>
+                  <button type="button" class="quiz-option" data-value="Sun Care" aria-pressed="false">
+                    <span class="quiz-option-title">Sun Care</span>
+                    <span class="quiz-option-desc">Daily SPF that feels good</span>
+                  </button>
+                </div>
+              </div>
+
+              <button class="text-btn" type="button" id="quiz-reset" hidden>Reset answers</button>
+            </div>
+
+            <div class="routine-result" id="routine-result" aria-live="polite">
+              <div class="result-placeholder">
+                <span class="result-placeholder-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M12 3c1.8 3.6 2.1 5.7 0 8.1-2.1-2.4-1.8-4.5 0-8.1zM12 21c-1.8-3.6-2.1-5.7 0-8.1 2.1 2.4 1.8 4.5 0 8.1zM3 12c3.6-1.8 5.7-2.1 8.1 0-2.4 2.1-4.5 1.8-8.1 0zM21 12c-3.6 1.8-5.7 2.1-8.1 0 2.4-2.1 4.5-1.8 8.1 0z" fill="currentColor" /></svg>
+                </span>
+                <h3>Your 3-step routine will appear here</h3>
+                <p>Pick your skin type and main focus on the left. We'll choose a cleanser, a treatment and a final step that fits you — and your selected region's stores.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How we curate -->
+    <section class="section" id="curate" aria-labelledby="curate-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>03 — How We Curate</p>
+          <h2 class="section-title" id="curate-title">Honest by default.</h2>
+        </div>
+
+        <div class="curate-grid reveal">
+          <article class="curate-card">
+            <span class="curate-num" aria-hidden="true">01</span>
+            <h3>Formulas first</h3>
+            <p>Picks are chosen for their ingredient lists and textures — the formulas people actually repurchase. Every card lists the ingredients a formula is known for, without turning them into medical promises.</p>
+          </article>
+          <article class="curate-card">
+            <span class="curate-num" aria-hidden="true">02</span>
+            <h3>No invented numbers</h3>
+            <p>We don't quote live prices, star ratings or reviews we didn't experience. Prices, sizes and stock change too quickly to keep honest, so every button opens the store page where you can check today's details.</p>
+          </article>
+          <article class="curate-card">
+            <span class="curate-num" aria-hidden="true">03</span>
+            <h3>Region-aware links</h3>
+            <p>Where you shop changes which stores can help. Outside the U.S. we show Olive Young Global, YesStyle and StyleKorean; for the U.S. we switch to Amazon US and YesStyle, because Olive Young Global does not ship to U.S. addresses.</p>
+          </article>
+        </div>
+
+        <p class="standards-note reveal">
+          <strong>A note on ingredients:</strong> highlights reflect how each formula is commonly described by its brand and retailers. They are not medical claims, and formulas can be reformulated — check the full ingredient list and patch-test before use. Some links on this site are affiliate links; see the <a href="#disclosure">affiliate disclosure</a>.
+        </p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-faq" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>04 — FAQ</p>
+          <h2 class="section-title" id="faq-title">Good questions, straight answers.</h2>
+        </div>
+
+        <div class="faq-list reveal">
+          <details>
+            <summary><span class="faq-q">Can I buy directly from <span data-site-name>K-Glow Guide</span>?</span></summary>
+            <p>No. We don't hold stock or process orders. Every store button takes you to a partner store that handles checkout, shipping, returns and customer service.</p>
+          </details>
+          <details>
+            <summary><span class="faq-q">Why do U.S. visitors see different stores?</span></summary>
+            <p>Olive Young Global does not ship to U.S. addresses, so when "United States" is selected the site swaps to Amazon US and YesStyle. Choose another region in the header and the buttons switch to Olive Young Global, YesStyle and StyleKorean.</p>
+          </details>
+          <details>
+            <summary><span class="faq-q">Do you show live prices?</span></summary>
+            <p>No. Prices, discounts and stock change too fast to keep accurate on a curated page, so we don't quote them. Each "Check price" button opens the store page showing the current price and availability.</p>
+          </details>
+          <details>
+            <summary><span class="faq-q">How are the products chosen?</span></summary>
+            <p>It's a small edit of widely used Korean formulas across cleansers, toners, essences, serums, creams and sunscreens. We match by key ingredients and skin type. Nothing is ranked by commission — the order of the edit is fixed and every pick carries the same <span class="inline-ad">#ad</span> label.</p>
+          </details>
+          <details>
+            <summary><span class="faq-q">Are the store links affiliate links?</span></summary>
+            <p>Yes. As an affiliate, we earn a commission from qualifying purchases made through links on this site at no extra cost to you. Look for the <span class="inline-ad">#ad</span> label next to every store button.</p>
+          </details>
+          <details>
+            <summary><span class="faq-q">Is a routine builder enough for my skin concerns?</span></summary>
+            <p>It's a simple starting point built from the ten products on this page. If you have a persistent skin condition, allergies or you're using prescription treatment, ask a dermatologist or pharmacist before adding new products.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="disclosure">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand brand-light" href="#top" aria-label="Back to top">
+            <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+              <circle cx="20" cy="20" r="19" fill="#14121a" stroke="#d4b483" stroke-width="1.2" />
+              <path d="M20 8c2.8 5.4 3.2 8.4 0 12-3.2-3.6-2.8-6.6 0-12zM20 32c-2.8-5.4-3.2-8.4 0-12 3.2 3.6 2.8 6.6 0 12zM8 20c5.4-2.8 8.4-3.2 12 0-3.6 3.2-6.6 2.8-12 0zM32 20c-5.4 2.8-8.4 3.2-12 0 3.6-3.2 6.6-2.8 12 0z" fill="#d4b483" />
+              <circle cx="20" cy="20" r="2.6" fill="#e8cfa2" />
+            </svg>
+            <span class="brand-text">
+              <span class="brand-name" data-site-name>K-Glow Guide</span>
+              <span class="brand-sub">K-beauty, curated</span>
+            </span>
+          </a>
+          <p class="footer-tagline">A small, honest edit of Korean skincare — matched to your skin and the stores that ship where you live.</p>
+          <p class="footer-disclosure">
+            <span class="ad-pill ad-pill-light">AD</span>
+            Affiliate Disclosure: As an affiliate, we earn a commission from qualifying purchases made through links on this site at no extra cost to you.
+          </p>
+          <p class="footer-disclosure" id="amazon-disclosure">As an Amazon Associate, we earn from qualifying purchases.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Explore</h3>
+          <ul>
+            <li><a href="#edit">The edit</a></li>
+            <li><a href="#routine">Routine builder</a></li>
+            <li><a href="#curate">How we curate</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Good to know</h3>
+          <ul>
+            <li>We don't quote live prices or invent reviews.</li>
+            <li>Orders, shipping &amp; returns are handled by each partner store.</li>
+            <li>Contains affiliate links · <span class="inline-ad inline-ad-light">#ad</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> <span data-site-name>K-Glow Guide</span>. All rights reserved.</p>
+        <p>Made for curious skin, everywhere.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
