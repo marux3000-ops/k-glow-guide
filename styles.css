@@ -415,7 +415,6 @@ html[lang="ja"] .section-title {
 
 /* Phrase-aware Japanese line breaking (Chrome/Edge 119+; safe fallback elsewhere) */
 html[lang="ja"] .section-title,
-html[lang="ja"] .hero-title,
 html[lang="ja"] .faq-list summary,
 html[lang="ja"] .pcard-title,
 html[lang="ja"] .trip-card h3,
