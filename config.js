@@ -20,7 +20,8 @@ window.KGG_CONFIG = {
 
   /* ---- 2. Affiliate links --------------------------------------------- *
    * 실제 제휴 링크가 아직 없으면 값은 "YOUR_AFFILIATE_LINK" 그대로 두세요.
-   * 링크가 플레이스홀더인 버튼은 클릭 시 "링크 준비 중" 안내만 띄웁니다.
+   * https:// 링크가 없는 상품은 깨진 버튼 대신 "Editorial Pick" 안내로 표시됩니다.
+   * 실제 링크를 채우면 해당 버튼이 자동으로 바로 켜집니다.
    * 스토어 ID: amazon_us | yesstyle | oliveyoung_global | stylekorean
    * -------------------------------------------------------------------- */
   affiliatePlaceholder: "YOUR_AFFILIATE_LINK",
@@ -117,28 +118,28 @@ window.KGG_CONFIG = {
       label: "United States",
       stores: ["amazon_us", "yesstyle"],
       notice:
-        "Olive Young Global does not ship to U.S. addresses, so shoppers in the United States see Amazon US and YesStyle links instead. Prices, shipping and duties are confirmed at each store's checkout."
+        "Olive Young Global does not ship to U.S. addresses, so the United States edit focuses on Amazon US and YesStyle. Prices, shipping and duties are confirmed at each store's checkout."
     },
     {
       id: "eu",
       label: "Europe & UK",
       stores: ["oliveyoung_global", "yesstyle", "stylekorean"],
       notice:
-        "Links open Olive Young Global, YesStyle and StyleKorean. Prices, shipping and import duties for Europe & UK are confirmed at each store's checkout."
+        "Where a partner link is live, it opens Olive Young Global, YesStyle or StyleKorean. Prices, shipping and import duties for Europe & UK are confirmed at each store's checkout."
     },
     {
       id: "asia",
       label: "Asia & Global",
       stores: ["oliveyoung_global", "yesstyle", "stylekorean"],
       notice:
-        "Links open Olive Young Global, YesStyle and StyleKorean. Prices, shipping and duties for your destination are confirmed at each store's checkout."
+        "Where a partner link is live, it opens Olive Young Global, YesStyle or StyleKorean. Prices, shipping and duties for your destination are confirmed at each store's checkout."
     }
   ],
 
   /* 아마존 어소시에이트(Amazon Associates)에 가입하지 않았다면 아래 값을 ""로 비워 두세요.
-     빈 문자열이면 푸터의 해당 문구가 자동으로 숨겨집니다. */
-  amazonAssociateDisclosure:
-    "As an Amazon Associate, we earn from qualifying purchases.",
+     빈 문자열이면 푸터의 해당 문구가 자동으로 숨겨집니다.
+     (아직 Amazon Associates 미가입이라 비워 둠 — 가입 후 링크를 켤 때 문구도 함께 채우세요.) */
+  amazonAssociateDisclosure: "",
 
   /* ---- 4. Filters & product catalog ----------------------------------- *
    * tags      : 필터/퀴즈에 쓰이는 고민 카테고리 (filters와 철자 일치)

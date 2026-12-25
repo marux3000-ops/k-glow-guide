@@ -4,7 +4,7 @@
    - Region toggle & store routing
    - Concern filter + search
    - 3-step routine builder
-   - Placeholder-link handling (toast) & demo-mode notice
+   - Editorial fallback for picks without a live partner link
    ========================================================================== */
 
 (function () {
@@ -28,8 +28,6 @@
     query: "",
     quiz: { skin: null, concern: null }
   };
-
-  var toastTimer = null;
 
   /* ------------------------------------------------------------------ utils */
 
@@ -86,6 +84,7 @@
     if (!trimmed || trimmed === "#") return true;
     if (trimmed === cfg.affiliatePlaceholder) return true;
     if (/^YOUR_[A-Z0-9_]+$/.test(trimmed)) return true;
+    if (!/^https:\/\//i.test(trimmed)) return true;
     return false;
   }
 
@@ -93,6 +92,21 @@
     var map = cfg.affiliateLinks && cfg.affiliateLinks[productId];
     var url = map && map[storeId];
     return isUnsetLink(url) ? null : url.trim();
+  }
+
+  function activeStoreLinks(product) {
+    var region = getRegion(state.region);
+    return region.stores
+      .map(function (storeId) {
+        return {
+          id: storeId,
+          store: cfg.stores[storeId],
+          url: getAffiliateLink(product.id, storeId)
+        };
+      })
+      .filter(function (entry) {
+        return !!entry.store && !!entry.url;
+      });
   }
 
   /* -------------------------------------------------------------- site name */
@@ -157,31 +171,6 @@
         "<strong>Shopping from " + esc(region.label) + ".</strong> " + esc(region.notice);
     }
 
-    var demoEl = $("#demo-note");
-    if (demoEl) {
-      var total = 0;
-      var unset = 0;
-      cfg.products.forEach(function (product) {
-        Object.keys(cfg.stores).forEach(function (storeId) {
-          total += 1;
-          if (!getAffiliateLink(product.id, storeId)) unset += 1;
-        });
-      });
-      if (unset > 0) {
-        demoEl.hidden = false;
-        demoEl.innerHTML =
-          "Preview mode: " +
-          unset +
-          " of " +
-          total +
-          " affiliate links are still placeholders. Replace <code>" +
-          esc(cfg.affiliatePlaceholder) +
-          "</code> in <code>config.js</code> → <code>affiliateLinks</code> to go live.";
-      } else {
-        demoEl.hidden = true;
-        demoEl.textContent = "";
-      }
-    }
   }
 
   /* -------------------------------------------------------- filters & search */
@@ -366,38 +355,39 @@
   var ARROW_SVG =
     '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.2 8.8L8.8 3.2M4.6 3.2h4.2v4.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
+  function editorialPickHtml(compact) {
+    return (
+      '<div class="editorial-pick' + (compact ? " editorial-pick--compact" : "") + '" role="note">' +
+      '<span class="editorial-mark" aria-hidden="true">✦</span>' +
+      '<span class="editorial-copy">' +
+      '<span class="editorial-title">Editorial Pick</span>' +
+      '<span class="editorial-sub">Partner link coming soon · Find at authorized retailers</span>' +
+      "</span>" +
+      "</div>"
+    );
+  }
+
   function storeButtonsHtml(product, options) {
-    var region = getRegion(state.region);
     var compact = options && options.compact;
-    var stores = region.stores
-      .map(function (storeId) {
-        return { id: storeId, store: cfg.stores[storeId] };
-      })
-      .filter(function (entry) {
-        return !!entry.store;
-      });
+    var links = activeStoreLinks(product);
+
+    if (!links.length) return editorialPickHtml(compact);
 
     return (
       '<div class="store-buttons' + (compact ? " store-buttons--compact" : "") + '">' +
-      stores
+      links
         .map(function (entry, index) {
-          var url = getAffiliateLink(product.id, entry.id);
-          var unset = !url;
           var cls =
-            "store-btn" +
-            (index === 0 ? " store-btn--primary" : "") +
-            (unset ? " is-unset" : "");
-          var href = unset ? "#" : esc(url);
+            "store-btn" + (index === 0 ? " store-btn--primary" : "");
           var aria =
             entry.store.name +
             " — check current price for " +
             product.name +
             " (opens in a new tab)";
           return (
-            '<a class="' + cls + '" href="' + href + '"' +
+            '<a class="' + cls + '" href="' + esc(entry.url) + '"' +
             ' data-product="' + esc(product.id) + '"' +
             ' data-store="' + esc(entry.id) + '"' +
-            (unset ? ' data-unset="1"' : "") +
             ' target="_blank" rel="sponsored nofollow noopener"' +
             ' title="' + esc(entry.store.note || "") + '"' +
             ' aria-label="' + esc(aria) + '">' +
@@ -427,13 +417,16 @@
         return '<li class="chip-skin">' + esc(item) + "</li>";
       })
       .join("");
+    var hasLiveLink = activeStoreLinks(product).length > 0;
 
     return (
       '<article class="pcard" style="--i:' + (index % 9) + '" data-palette="' + esc(product.palette) + '" data-product-card="' + esc(product.id) + '" aria-labelledby="title-' + esc(product.id) + '">' +
       '<div class="pcard-art">' +
       packArt(product) +
       '<span class="pcard-cat">' + esc(product.category) + "</span>" +
-      '<span class="pcard-ad" title="Affiliate links — we may earn a commission">#ad</span>' +
+      (hasLiveLink
+        ? '<span class="pcard-ad" title="Affiliate links — we may earn a commission">#ad</span>'
+        : "") +
       "</div>" +
       '<div class="pcard-body">' +
       '<span class="pcard-brand">' + esc(product.brand) + " · " + number + "</span>" +
@@ -449,9 +442,12 @@
       '<ul class="chips">' + skin + "</ul>" +
       "</div>" +
       '<div class="pcard-buy">' +
-      '<div class="buy-head"><span>Shop at</span><span class="ad-tag">#ad · affiliate link</span></div>' +
-      storeButtonsHtml(product) +
-      '<p class="pcard-price-note">Current price, sizes and stock are confirmed on the store page.</p>' +
+      (hasLiveLink
+        ? '<div class="buy-head"><span>Shop at</span><span class="ad-tag">#ad · affiliate link</span></div>' +
+          storeButtonsHtml(product) +
+          '<p class="pcard-price-note">Current price, sizes and stock are confirmed on the store page.</p>'
+        : storeButtonsHtml(product) +
+          '<p class="pcard-price-note">No affiliate link is attached to this pick yet.</p>') +
       "</div>" +
       "</div>" +
       "</article>"
@@ -674,19 +670,6 @@
     }
   }
 
-  /* ------------------------------------------------------------------- toast */
-
-  function showToast(message) {
-    var toast = $("#toast");
-    if (!toast) return;
-    toast.textContent = message;
-    toast.classList.add("show");
-    if (toastTimer) window.clearTimeout(toastTimer);
-    toastTimer = window.setTimeout(function () {
-      toast.classList.remove("show");
-    }, 3600);
-  }
-
   /* ------------------------------------------------------------------- wiring */
 
   function wireEvents() {
@@ -727,24 +710,6 @@
         if (input) input.focus();
       });
     }
-
-    /* Placeholder affiliate links → show a helpful toast instead of navigating */
-    document.addEventListener("click", function (event) {
-      var link = event.target.closest(".store-btn");
-      if (!link) return;
-      if (link.dataset.unset === "1") {
-        event.preventDefault();
-        var product = getProduct(link.dataset.product);
-        var store = cfg.stores[link.dataset.store];
-        showToast(
-          "Preview link — " +
-            (store ? store.name : "this store") +
-            " is not set for “" +
-            (product ? product.name : "this product") +
-            "” yet. Add your real affiliate URL in config.js → affiliateLinks."
-        );
-      }
-    });
 
     /* If the user changes their mind on a country/region, re-render is immediate */
     window.addEventListener("storage", function (event) {
