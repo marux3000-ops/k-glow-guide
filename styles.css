@@ -411,7 +411,21 @@ html[lang="ja"] .hero-title {
 html[lang="ja"] .section-title {
   line-height: 1.32;
   letter-spacing: 0.01em;
-  text-wrap: balance;
+}
+
+/* Phrase-aware Japanese line breaking (Chrome/Edge 119+; safe fallback elsewhere) */
+html[lang="ja"] .section-title,
+html[lang="ja"] .hero-title,
+html[lang="ja"] .faq-list summary,
+html[lang="ja"] .pcard-title,
+html[lang="ja"] .trip-card h3,
+html[lang="ja"] .curate-card h3,
+html[lang="ja"] .result-title,
+html[lang="ja"] .quiz-step h3,
+html[lang="ja"] .step-name,
+html[lang="ja"] .result-placeholder h3,
+html[lang="ja"] .empty-state h3 {
+  word-break: auto-phrase;
 }
 
 html[lang="ja"] .hero-title .accent {
