@@ -1,5 +1,5 @@
 /* ==========================================================================
-   K-Glow Guide — Language dictionary (English / 日本語)
+   K-Glow Travel — Language dictionary (English / 日本語)
    --------------------------------------------------------------------------
    Loaded before app.js.
 
@@ -20,10 +20,10 @@ window.KGG_I18N = {
   /* ====================================================================== EN */
   en: {
     meta: {
-      title: "K-Glow Guide — Curated K-Beauty & Regional Store Guide",
+      title: "K-Glow Travel — Curated K-Beauty & Korea Travel",
       description:
         "A curated edit of Korean skincare staples, filtered by skin concern and linked to the partner stores that ship to your region. Honest ingredient notes, no invented prices or reviews.",
-      ogTitle: "K-Glow Guide — Curated K-Beauty & Regional Store Guide",
+      ogTitle: "K-Glow Travel — Curated K-Beauty & Korea Travel",
       ogDescription:
         "Find your glow, wherever you are. Ten K-beauty staples matched to your skin and your region."
     },
@@ -34,7 +34,7 @@ window.KGG_I18N = {
       "disclosure.top":
         "Affiliate Disclosure: As an affiliate, we earn a commission from qualifying purchases made through links on this site at no extra cost to you.",
       "brand.sub": "K-beauty, curated",
-      "brand.homeAria": "K-Glow Guide home",
+      "brand.homeAria": "K-Glow Travel home",
       "nav.primaryAria": "Primary",
       "nav.edit": "The edit",
       "nav.routine": "Routine builder",
@@ -376,10 +376,10 @@ window.KGG_I18N = {
   /* ====================================================================== JA */
   ja: {
     meta: {
-      title: "K-Glow Guide — 韓国コスメ厳選ガイド＆地域別ストア案内",
+      title: "K-Glow Travel — 韓国コスメ厳選ガイド＆韓国旅行",
       description:
         "肌悩みで絞り込める韓国スキンケアの定番を厳選し、お住まいの地域へ発送できる提携ストアへリンク。成分に正直なメモつきで、でたらめな価格や口コミは載せません。",
-      ogTitle: "K-Glow Guide — 韓国コスメ厳選ガイド＆地域別ストア案内",
+      ogTitle: "K-Glow Travel — 韓国コスメ厳選ガイド＆韓国旅行",
       ogDescription:
         "自分らしいつや肌を、どこにいても。肌質と地域に合わせた韓国コスメの定番10品。"
     },
@@ -390,7 +390,7 @@ window.KGG_I18N = {
       "disclosure.top":
         "アフィリエイト開示：当サイトはアフィリエイトとして、サイト内のリンク経由で対象の購入が行われた場合、お客様の追加負担なしで報酬を受け取ることがあります。",
       "brand.sub": "韓国コスメを厳選",
-      "brand.homeAria": "K-Glow Guide ホーム",
+      "brand.homeAria": "K-Glow Travel ホーム",
       "nav.primaryAria": "メインメニュー",
       "nav.edit": "厳選商品",
       "nav.routine": "ルーティン診断",

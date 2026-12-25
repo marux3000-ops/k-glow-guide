@@ -1,5 +1,5 @@
 /* ==========================================================================
-   K-Glow Guide — Site Configuration
+   K-Glow Travel — Site Configuration
    --------------------------------------------------------------------------
    이 파일 하나만 수정하면 사이트 전체에 반영됩니다.
    (This is the single place to edit the site.)
@@ -13,7 +13,7 @@
 
 window.KGG_CONFIG = {
   /* ---- 1. Brand -------------------------------------------------------- */
-  siteName: "K-Glow Guide",
+  siteName: "K-Glow Travel",
   siteTagline:
     "A curated edit of Korean skincare, matched to your skin and your region.",
   defaultRegion: "us",

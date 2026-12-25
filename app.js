@@ -1,5 +1,5 @@
 /* ==========================================================================
-   K-Glow Guide — App logic
+   K-Glow Travel — App logic
    Pure vanilla JS. No build step, no external dependencies.
    - Region toggle & store routing
    - Concern filter + search
@@ -272,7 +272,7 @@
     });
     var d = currentDict();
     document.title =
-      (d.meta && d.meta.title) || cfg.siteName + " — Curated K-Beauty & Regional Store Guide";
+      (d.meta && d.meta.title) || cfg.siteName + " — Curated K-Beauty & Korea Travel";
   }
 
   /* ---------------------------------------------------------- language switch */
