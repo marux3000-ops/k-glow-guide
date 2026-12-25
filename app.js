@@ -241,6 +241,51 @@
     });
   }
 
+  /* -------------------------------------------------- trip essentials */
+
+  function renderTrip() {
+    var grid = $("#trip-grid");
+    var trip = cfg.tripEssentials;
+    if (!grid || !trip || !trip.cards || !trip.cards.length) return;
+
+    grid.innerHTML = trip.cards
+      .map(function (card) {
+        if (!card.url || isUnsetLink(card.url)) return "";
+        return (
+          '<article class="trip-card">' +
+          '<div class="trip-card-top">' +
+          '<span class="trip-num" aria-hidden="true">' +
+          esc(card.num) +
+          "</span>" +
+          '<span class="trip-partner">' +
+          esc(card.partner) +
+          "</span>" +
+          "</div>" +
+          '<p class="trip-tag">' +
+          esc(card.tag) +
+          "</p>" +
+          "<h3>" +
+          esc(card.title) +
+          "</h3>" +
+          '<p class="trip-copy">' +
+          esc(card.copy) +
+          "</p>" +
+          '<a class="trip-link" href="' +
+          esc(card.url) +
+          '" target="_blank" rel="noopener noreferrer sponsored" data-trip="' +
+          esc(card.id) +
+          '">' +
+          esc(card.cta) +
+          "</a>" +
+          "</article>"
+        );
+      })
+      .join("");
+
+    var note = $("#trip-disclosure");
+    if (note && trip.disclosure) note.textContent = trip.disclosure;
+  }
+
   /* ------------------------------------------------------------ illustration */
 
   function packArt(product) {
@@ -751,6 +796,7 @@
     updateRegionUI();
     renderProducts();
     renderRoutine();
+    renderTrip();
     wireQuiz();
     wireEvents();
     setupReveal();

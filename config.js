@@ -344,5 +344,51 @@ window.KGG_CONFIG = {
       pack: "pump",
       palette: "honey"
     }
-  ]
+  ],
+
+  /* ---- 5. Korea Trip Essentials --------------------------------------- *
+   * 여행·eSIM 파트너 링크 (Travelpayouts 추적 링크, 파트너 ID 829623).
+   * - Klook: 서울 호텔 / 서울 뷰티·스파 (영문 페이지)
+   * - Yesim: 한국 eSIM
+   * 링크를 바꿀 때는 각 카드의 url 값만 교체하면 됩니다.
+   * -------------------------------------------------------------------- */
+  tripEssentials: {
+    disclosure:
+      "Affiliate disclosure: Some links in this section may earn us a small commission at no extra cost to you.",
+    cards: [
+      {
+        id: "seoul-stays",
+        num: "01",
+        partner: "Klook",
+        tag: "Seoul Hotels & Stays",
+        title: "Curated Seoul Stays",
+        copy:
+          "Stay steps away from Myeongdong, Seongsu, and Gangnam beauty flagships. Compare real availability and guest reviews in English.",
+        cta: "Explore Seoul Stays →",
+        url: "https://klook.tpx.gr/DFDKtD1z"
+      },
+      {
+        id: "k-spa-experiences",
+        num: "02",
+        partner: "Klook",
+        tag: "K-Spa & Experiences",
+        title: "K-Spa & Experiences",
+        copy:
+          "Book Korean scalp therapy, private beauty tours, and authentic jjimjilbang day passes with instant mobile confirmation.",
+        cta: "Browse Experiences →",
+        url: "https://klook.tpx.gr/docHFBUo"
+      },
+      {
+        id: "korea-esim",
+        num: "03",
+        partner: "Yesim",
+        tag: "Travel eSIM",
+        title: "Instant Korea Data eSIM",
+        copy:
+          "Activate before you land — navigate Seoul maps, translations, and cafe lines with zero physical SIM swap.",
+        cta: "Get Your eSIM →",
+        url: "https://yesim.tpx.gr/xkX7JonT"
+      }
+    ]
+  }
 };
