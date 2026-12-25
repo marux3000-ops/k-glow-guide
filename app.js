@@ -21,9 +21,12 @@
   }
 
   var STORAGE_KEY = "kgg-region";
+  var LANG_STORAGE_KEY = "kgg-lang";
+  var SUPPORTED_LANGS = ["en", "ja"];
 
   var state = {
     region: loadRegion(),
+    lang: loadLang(),
     filter: "All",
     query: "",
     quiz: { skin: null, concern: null }
@@ -78,6 +81,155 @@
     return null;
   }
 
+  /* ------------------------------------------------------------------- i18n */
+
+  function i18nData() {
+    return window.KGG_I18N || {};
+  }
+
+  function dict(lang) {
+    var data = i18nData();
+    return data[lang] || data.en || {};
+  }
+
+  function currentDict() {
+    return dict(state.lang);
+  }
+
+  function enDict() {
+    return dict("en");
+  }
+
+  function interpolate(str, params) {
+    if (!params) return String(str);
+    return String(str).replace(/\{(\w+)\}/g, function (match, name) {
+      return Object.prototype.hasOwnProperty.call(params, name) ? String(params[name]) : match;
+    });
+  }
+
+  function t(key, params) {
+    var d = currentDict();
+    var e = enDict();
+    var value = d.ui && Object.prototype.hasOwnProperty.call(d.ui, key) ? d.ui[key] : undefined;
+    if (value === undefined) {
+      value = e.ui && Object.prototype.hasOwnProperty.call(e.ui, key) ? e.ui[key] : key;
+    }
+    return interpolate(value, params);
+  }
+
+  function htmlWithSite(str) {
+    return String(str).replace(/\{\{site\}\}/g, esc(cfg.siteName));
+  }
+
+  function loadLang() {
+    var fromQuery = null;
+    try {
+      fromQuery = new URLSearchParams(window.location.search).get("lang");
+    } catch (err) {
+      fromQuery = null;
+    }
+    if (fromQuery) {
+      fromQuery = String(fromQuery).toLowerCase();
+      if (SUPPORTED_LANGS.indexOf(fromQuery) !== -1) return fromQuery;
+      if (fromQuery.indexOf("ja") === 0) return "ja";
+      if (fromQuery.indexOf("en") === 0) return "en";
+    }
+    var saved = null;
+    try {
+      saved = window.localStorage.getItem(LANG_STORAGE_KEY);
+    } catch (err) {
+      saved = null;
+    }
+    if (saved && SUPPORTED_LANGS.indexOf(saved) !== -1) return saved;
+    return "en";
+  }
+
+  function saveLang(lang) {
+    try {
+      window.localStorage.setItem(LANG_STORAGE_KEY, lang);
+    } catch (err) {
+      /* storage unavailable — the switch still works for this page view */
+    }
+    try {
+      var url = new URL(window.location.href);
+      if (lang === "en") url.searchParams.delete("lang");
+      else url.searchParams.set("lang", lang);
+      window.history.replaceState(null, "", url.toString());
+    } catch (err) {
+      /* history unavailable */
+    }
+  }
+
+  function labelOf(mapName, value) {
+    var d = currentDict();
+    var e = enDict();
+    if (d[mapName] && Object.prototype.hasOwnProperty.call(d[mapName], value)) return d[mapName][value];
+    if (e[mapName] && Object.prototype.hasOwnProperty.call(e[mapName], value)) return e[mapName][value];
+    return value;
+  }
+
+  function localizeProduct(product) {
+    var d = currentDict();
+    var e = enDict();
+    var loc = (d.products && d.products[product.id]) || {};
+    var base = (e.products && e.products[product.id]) || {};
+    return {
+      id: product.id,
+      brand: product.brand,
+      name: product.name,
+      category: loc.category || base.category || product.category,
+      artLabel: loc.artLabel || base.artLabel || product.artLabel || product.category,
+      ingredients: loc.ingredients || base.ingredients || product.ingredients,
+      blurb: loc.blurb || base.blurb || product.blurb,
+      bestFor: loc.bestFor || base.bestFor || product.bestFor,
+      tags: product.tags,
+      skinTypes: product.skinTypes,
+      slot: product.slot,
+      pack: product.pack,
+      palette: product.palette
+    };
+  }
+
+  function regionInfo(region) {
+    var d = currentDict();
+    var e = enDict();
+    var loc = (d.regions && d.regions[region.id]) || {};
+    var base = (e.regions && e.regions[region.id]) || {};
+    return {
+      label: loc.label || base.label || region.label,
+      notice: loc.notice || base.notice || region.notice
+    };
+  }
+
+  function storeNote(storeId, store) {
+    var d = currentDict();
+    var e = enDict();
+    var loc = (d.stores && d.stores[storeId]) || {};
+    var base = (e.stores && e.stores[storeId]) || {};
+    return loc.note || base.note || (store && store.note) || "";
+  }
+
+  function tripText(card) {
+    var d = currentDict();
+    var e = enDict();
+    var loc = (d.trip && d.trip.cards && d.trip.cards[card.id]) || {};
+    var base = (e.trip && e.trip.cards && e.trip.cards[card.id]) || {};
+    return {
+      tag: loc.tag || base.tag || card.tag,
+      title: loc.title || base.title || card.title,
+      copy: loc.copy || base.copy || card.copy,
+      cta: loc.cta || base.cta || card.cta
+    };
+  }
+
+  function uiValue(key) {
+    var d = currentDict();
+    var e = enDict();
+    if (d.ui && Object.prototype.hasOwnProperty.call(d.ui, key)) return d.ui[key];
+    if (e.ui && Object.prototype.hasOwnProperty.call(e.ui, key)) return e.ui[key];
+    return null;
+  }
+
   function isUnsetLink(url) {
     if (!url || typeof url !== "string") return true;
     var trimmed = url.trim();
@@ -118,11 +270,70 @@
     $$('[data-count="products"]').forEach(function (node) {
       node.textContent = String(cfg.products.length);
     });
-    document.title = cfg.siteName + " — Curated K-Beauty & Regional Store Guide";
+    var d = currentDict();
+    document.title =
+      (d.meta && d.meta.title) || cfg.siteName + " — Curated K-Beauty & Regional Store Guide";
+  }
+
+  /* ---------------------------------------------------------- language switch */
+
+  function applyStaticLanguage() {
+    $$("[data-i18n]").forEach(function (node) {
+      var value = uiValue(node.getAttribute("data-i18n"));
+      if (value !== null) node.textContent = value;
+    });
+
+    $$("[data-i18n-html]").forEach(function (node) {
+      var value = uiValue(node.getAttribute("data-i18n-html"));
+      if (value !== null) node.innerHTML = htmlWithSite(value);
+    });
+
+    $$("[data-i18n-placeholder]").forEach(function (node) {
+      var value = uiValue(node.getAttribute("data-i18n-placeholder"));
+      if (value !== null) node.setAttribute("placeholder", value);
+    });
+
+    $$("[data-i18n-aria-label]").forEach(function (node) {
+      var value = uiValue(node.getAttribute("data-i18n-aria-label"));
+      if (value !== null) node.setAttribute("aria-label", value);
+    });
+
+    $$("[data-i18n-alt]").forEach(function (node) {
+      var value = uiValue(node.getAttribute("data-i18n-alt"));
+      if (value !== null) node.setAttribute("alt", value);
+    });
+
+    $$("[data-lang-btn]").forEach(function (btn) {
+      btn.setAttribute(
+        "aria-pressed",
+        btn.getAttribute("data-lang-btn") === state.lang ? "true" : "false"
+      );
+    });
+
+    var d = currentDict();
+    var description = $('meta[name="description"]');
+    if (description && d.meta && d.meta.description) description.setAttribute("content", d.meta.description);
     var ogTitle = $('meta[property="og:title"]');
-    if (ogTitle) {
-      ogTitle.setAttribute("content", cfg.siteName + " — Curated K-Beauty & Regional Store Guide");
+    if (ogTitle && d.meta && d.meta.ogTitle) ogTitle.setAttribute("content", d.meta.ogTitle);
+    var ogDescription = $('meta[property="og:description"]');
+    if (ogDescription && d.meta && d.meta.ogDescription) {
+      ogDescription.setAttribute("content", d.meta.ogDescription);
     }
+
+    document.documentElement.lang = state.lang === "ja" ? "ja" : "en";
+  }
+
+  function applyLanguage(lang) {
+    if (SUPPORTED_LANGS.indexOf(lang) === -1) lang = "en";
+    state.lang = lang;
+    applyStaticLanguage();
+    applySiteName();
+    renderRegionToggle();
+    renderFilters();
+    updateRegionUI();
+    renderProducts();
+    renderRoutine();
+    renderTrip();
   }
 
   /* ----------------------------------------------------------- region toggle */
@@ -139,7 +350,7 @@
           '" aria-pressed="' +
           (region.id === state.region ? "true" : "false") +
           '">' +
-          esc(region.label) +
+          esc(regionInfo(region).label) +
           "</button>"
         );
       })
@@ -165,12 +376,11 @@
 
   function renderRegionNotice() {
     var region = getRegion(state.region);
+    var info = regionInfo(region);
     var textEl = $("#region-notice-text");
     if (textEl) {
-      textEl.innerHTML =
-        "<strong>Shopping from " + esc(region.label) + ".</strong> " + esc(region.notice);
+      textEl.innerHTML = t("region.prefix", { label: esc(info.label) }) + esc(info.notice);
     }
-
   }
 
   /* -------------------------------------------------------- filters & search */
@@ -187,7 +397,7 @@
           '" aria-pressed="' +
           (tag === state.filter ? "true" : "false") +
           '">' +
-          esc(tag) +
+          esc(labelOf("filterLabels", tag)) +
           "</button>"
         );
       })
@@ -211,15 +421,25 @@
       if (!matchesFilter) return false;
       if (!tokens.length) return true;
 
+      var lp = localizeProduct(product);
       var haystack = [
-        product.brand,
-        product.name,
+        lp.brand,
+        lp.name,
+        lp.category,
+        lp.blurb,
+        lp.bestFor,
+        lp.tags.map(function (tag) {
+          return tag + " " + labelOf("concernLabels", tag) + " " + labelOf("filterLabels", tag);
+        }).join(" "),
+        lp.skinTypes.map(function (skin) { return skin + " " + labelOf("skinLabels", skin); }).join(" "),
+        lp.ingredients.join(" "),
+        /* English source values stay searchable in either language */
         product.category,
         product.blurb,
         product.bestFor,
-        product.tags.join(" "),
+        product.ingredients.join(" "),
         product.skinTypes.join(" "),
-        product.ingredients.join(" ")
+        product.tags.join(" ")
       ]
         .join(" ")
         .toLowerCase();
@@ -240,6 +460,7 @@
     grid.innerHTML = trip.cards
       .map(function (card) {
         if (!card.url || isUnsetLink(card.url)) return "";
+        var text = tripText(card);
         return (
           '<article class="trip-card">' +
           '<div class="trip-card-top">' +
@@ -251,20 +472,20 @@
           "</span>" +
           "</div>" +
           '<p class="trip-tag">' +
-          esc(card.tag) +
+          esc(text.tag) +
           "</p>" +
           "<h3>" +
-          esc(card.title) +
+          esc(text.title) +
           "</h3>" +
           '<p class="trip-copy">' +
-          esc(card.copy) +
+          esc(text.copy) +
           "</p>" +
           '<a class="trip-link" href="' +
           esc(card.url) +
           '" target="_blank" rel="noopener noreferrer sponsored" data-trip="' +
           esc(card.id) +
           '">' +
-          esc(card.cta) +
+          esc(text.cta) +
           "</a>" +
           "</article>"
         );
@@ -272,7 +493,12 @@
       .join("");
 
     var note = $("#trip-disclosure");
-    if (note && trip.disclosure) note.textContent = trip.disclosure;
+    if (note) {
+      var d = currentDict();
+      var e = enDict();
+      note.textContent =
+        (d.trip && d.trip.disclosure) || (e.trip && e.trip.disclosure) || trip.disclosure || "";
+    }
   }
 
   /* ------------------------------------------------------------ illustration */
@@ -360,8 +586,8 @@
       '<div class="editorial-pick' + (compact ? " editorial-pick--compact" : "") + '" role="note">' +
       '<span class="editorial-mark" aria-hidden="true">✦</span>' +
       '<span class="editorial-copy">' +
-      '<span class="editorial-title">Editorial Pick</span>' +
-      '<span class="editorial-sub">Partner link coming soon · Find at authorized retailers</span>' +
+      '<span class="editorial-title">' + esc(t("editorial.title")) + "</span>" +
+      '<span class="editorial-sub">' + esc(t("editorial.sub")) + "</span>" +
       "</span>" +
       "</div>"
     );
@@ -379,22 +605,18 @@
         .map(function (entry, index) {
           var cls =
             "store-btn" + (index === 0 ? " store-btn--primary" : "");
-          var aria =
-            entry.store.name +
-            " — check current price for " +
-            product.name +
-            " (opens in a new tab)";
+          var aria = t("store.aria", { store: entry.store.name, product: product.name });
           return (
             '<a class="' + cls + '" href="' + esc(entry.url) + '"' +
             ' data-product="' + esc(product.id) + '"' +
             ' data-store="' + esc(entry.id) + '"' +
             ' target="_blank" rel="sponsored nofollow noopener"' +
-            ' title="' + esc(entry.store.note || "") + '"' +
+            ' title="' + esc(storeNote(entry.id, entry.store)) + '"' +
             ' aria-label="' + esc(aria) + '">' +
             '<span class="store-btn-label"><span class="store-btn-dot" aria-hidden="true"></span>' +
             esc(entry.store.name) +
             "</span>" +
-            '<span class="store-cta">Check price ' + ARROW_SVG + "</span>" +
+            '<span class="store-cta">' + esc(t("store.checkPrice")) + " " + ARROW_SVG + "</span>" +
             "</a>"
           );
         })
@@ -414,7 +636,7 @@
       .join("");
     var skin = product.skinTypes
       .map(function (item) {
-        return '<li class="chip-skin">' + esc(item) + "</li>";
+        return '<li class="chip-skin">' + esc(labelOf("skinLabels", item)) + "</li>";
       })
       .join("");
     var hasLiveLink = activeStoreLinks(product).length > 0;
@@ -425,29 +647,29 @@
       packArt(product) +
       '<span class="pcard-cat">' + esc(product.category) + "</span>" +
       (hasLiveLink
-        ? '<span class="pcard-ad" title="Affiliate links — we may earn a commission">#ad</span>'
+        ? '<span class="pcard-ad" title="' + esc(t("card.adTitle")) + '">#ad</span>'
         : "") +
       "</div>" +
       '<div class="pcard-body">' +
       '<span class="pcard-brand">' + esc(product.brand) + " · " + number + "</span>" +
       '<h3 class="pcard-title" id="title-' + esc(product.id) + '">' + esc(product.name) + "</h3>" +
       '<p class="pcard-blurb">' + esc(product.blurb) + "</p>" +
-      '<p class="pcard-best"><strong>Best for:</strong> ' + esc(product.bestFor) + "</p>" +
+      '<p class="pcard-best"><strong>' + esc(t("card.bestFor")) + '</strong> ' + esc(product.bestFor) + "</p>" +
       '<div class="pcard-block">' +
-      '<span class="pcard-label">Key ingredients</span>' +
+      '<span class="pcard-label">' + esc(t("card.keyIngredients")) + "</span>" +
       '<ul class="chips">' + ingredients + "</ul>" +
       "</div>" +
       '<div class="pcard-block">' +
-      '<span class="pcard-label">Skin types</span>' +
+      '<span class="pcard-label">' + esc(t("card.skinTypes")) + "</span>" +
       '<ul class="chips">' + skin + "</ul>" +
       "</div>" +
       '<div class="pcard-buy">' +
       (hasLiveLink
-        ? '<div class="buy-head"><span>Shop at</span><span class="ad-tag">#ad · affiliate link</span></div>' +
+        ? '<div class="buy-head"><span>' + esc(t("card.shopAt")) + '</span><span class="ad-tag">' + esc(t("card.adTag")) + "</span></div>" +
           storeButtonsHtml(product) +
-          '<p class="pcard-price-note">Current price, sizes and stock are confirmed on the store page.</p>'
+          '<p class="pcard-price-note">' + esc(t("card.priceNoteLive")) + "</p>"
         : storeButtonsHtml(product) +
-          '<p class="pcard-price-note">No affiliate link is attached to this pick yet.</p>') +
+          '<p class="pcard-price-note">' + esc(t("card.priceNoteUnlinked")) + "</p>") +
       "</div>" +
       "</div>" +
       "</article>"
@@ -465,7 +687,7 @@
 
     grid.innerHTML = list
       .map(function (product) {
-        return productCardHtml(product, cfg.products.indexOf(product));
+        return productCardHtml(localizeProduct(product), cfg.products.indexOf(product));
       })
       .join("");
 
@@ -474,12 +696,12 @@
 
     if (count) {
       if (!state.query.trim() && state.filter === "All") {
-        count.textContent = "Showing all " + total + " picks";
+        count.textContent = t("count.all", { n: total });
       } else if (list.length === 0) {
-        count.textContent = "No picks found";
+        count.textContent = t("count.none");
       } else {
-        var scope = state.filter === "All" ? "all concerns" : state.filter;
-        count.textContent = "Showing " + list.length + " of " + total + " picks · " + scope;
+        var scope = state.filter === "All" ? t("count.scopeAll") : labelOf("filterLabels", state.filter);
+        count.textContent = t("count.filtered", { a: list.length, b: total, scope: scope });
       }
     }
   }
@@ -527,10 +749,10 @@
     }
 
     return [
-      { label: "Step 1 · Cleanse", product: step1, role: "cleanse" },
-      { label: "Step 2 · Treat", product: step2, role: "treat" },
+      { label: t("step.1"), product: step1, role: "cleanse" },
+      { label: t("step.2"), product: step2, role: "treat" },
       {
-        label: (step3 && step3.tags.indexOf("Sun Care") !== -1 ? "Step 3 · Protect" : "Step 3 · Seal"),
+        label: (step3 && step3.tags.indexOf("Sun Care") !== -1 ? t("step.3protect") : t("step.3seal")),
         product: step3,
         role: "seal"
       }
@@ -538,16 +760,16 @@
   }
 
   function stepWhy(product, skinType, concern) {
-    var ingredients = product.ingredients.slice(0, 3).join(", ");
-    var skin = skinType.toLowerCase();
+    var ingredients = product.ingredients
+      .slice(0, 3)
+      .join(state.lang === "ja" ? "・" : ", ");
+    var skin = labelOf("skinInline", skinType);
+    var concernText = labelOf("concernInline", concern);
 
     if (product.tags.indexOf(concern) !== -1) {
-      return (
-        "Chosen for your " + concern.toLowerCase() + " focus and " + skin +
-        " skin — built around " + ingredients + "."
-      );
+      return t("routine.whyFocus", { concern: concernText, skin: skin, ingredients: ingredients });
     }
-    return "Fits " + skin + " skin — built around " + ingredients + ".";
+    return t("routine.whyPlain", { skin: skin, ingredients: ingredients });
   }
 
   function routineStepHtml(step, skinType, concern) {
@@ -590,41 +812,47 @@
     if (resetBtn) resetBtn.hidden = !(skin || concern);
 
     if (!skin || !concern) {
-      var missing = !skin
-        ? "Pick your skin type to get started."
-        : "Now choose what you'd like to focus on.";
+      var missing = !skin ? t("routine.missingSkin") : t("routine.missingConcern");
       result.innerHTML =
         '<div class="result-placeholder">' +
         '<span class="result-placeholder-icon" aria-hidden="true">' +
         '<svg viewBox="0 0 24 24"><path d="M12 3c1.8 3.6 2.1 5.7 0 8.1-2.1-2.4-1.8-4.5 0-8.1zM12 21c-1.8-3.6-2.1-5.7 0-8.1 2.1 2.4 1.8 4.5 0 8.1zM3 12c3.6-1.8 5.7-2.1 8.1 0-2.4 2.1-4.5 1.8-8.1 0zM21 12c-3.6 1.8-5.7 2.1-8.1 0 2.4-2.1 4.5-1.8 8.1 0z" fill="currentColor"/></svg>' +
         "</span>" +
-        "<h3>" + (skin ? "One more question" : "Your 3-step routine will appear here") + "</h3>" +
+        "<h3>" + esc(skin ? t("routine.oneMore") : t("routine.placeholderTitle")) + "</h3>" +
         "<p>" + esc(missing) + "</p>" +
         "</div>";
       return;
     }
 
-    var routine = buildRoutine(skin, concern);
+    var routine = buildRoutine(skin, concern).map(function (step) {
+      return {
+        label: step.label,
+        product: step.product ? localizeProduct(step.product) : null,
+        role: step.role
+      };
+    });
     var last = routine[2].product;
     var isSunscreen = last && last.tags.indexOf("Sun Care") !== -1;
     var tip;
 
     if (isSunscreen) {
-      tip = "Tip: reapply SPF every two hours in direct sun, and patch-test any new product first.";
+      tip = t("routine.tipSun");
     } else if (skin === "Oily" || skin === "Combination") {
-      tip =
-        "Tip: this routine finishes with a lightweight sun serum. In the evening, swap step 3 for a light moisturizer if your skin feels tight.";
+      tip = t("routine.tipOily");
     } else {
-      tip = "Tip: in the morning, follow step 3 with a broad-spectrum sunscreen. Patch-test new products first.";
+      tip = t("routine.tipDefault");
     }
+
+    var skinLabel = labelOf("skinLabels", skin);
+    var concernLabel = labelOf("concernLabels", concern);
 
     result.innerHTML =
       '<div class="result-head">' +
-      '<p class="result-kicker">Your match</p>' +
-      '<h3 class="result-title">The 3-step routine for ' + esc(skin.toLowerCase()) + " skin</h3>" +
+      '<p class="result-kicker">' + esc(t("routine.kicker")) + "</p>" +
+      '<h3 class="result-title">' + esc(t("routine.titleResult", { skin: labelOf("skinInline", skin) })) + "</h3>" +
       '<div class="result-tags">' +
-      '<span class="result-tag">' + esc(skin) + " skin</span>" +
-      '<span class="result-tag result-tag--focus">' + esc(concern) + " focus</span>" +
+      '<span class="result-tag">' + esc(t("routine.tagSkin", { skin: skinLabel })) + "</span>" +
+      '<span class="result-tag result-tag--focus">' + esc(t("routine.tagFocus", { concern: concernLabel })) + "</span>" +
       "</div>" +
       "</div>" +
       routine
@@ -632,11 +860,9 @@
           return routineStepHtml(step, skin, concern);
         })
         .join("") +
-      '<p class="routine-basis"><strong>How we matched:</strong> we scored each pick for your focus (' +
-      esc(concern) +
-      ") and then your skin type (" +
-      esc(skin) +
-      "). " +
+      '<p class="routine-basis"><strong>' + esc(t("routine.howLabel")) + "</strong> " +
+      esc(t("routine.howBody", { concern: concernLabel, skin: skinLabel })) +
+      " " +
       esc(tip) +
       "</p>";
   }
@@ -681,6 +907,18 @@
       });
     }
 
+    var langToggle = $("#lang-toggle");
+    if (langToggle) {
+      langToggle.addEventListener("click", function (event) {
+        var btn = event.target.closest("[data-lang-btn]");
+        if (!btn) return;
+        var lang = btn.getAttribute("data-lang-btn");
+        if (!lang || lang === state.lang) return;
+        saveLang(lang);
+        applyLanguage(lang);
+      });
+    }
+
     var chips = $("#filter-chips");
     if (chips) {
       chips.addEventListener("click", function (event) {
@@ -715,6 +953,13 @@
     window.addEventListener("storage", function (event) {
       if (event.key === STORAGE_KEY && event.newValue) {
         setRegion(event.newValue);
+      } else if (
+        event.key === LANG_STORAGE_KEY &&
+        event.newValue &&
+        SUPPORTED_LANGS.indexOf(event.newValue) !== -1 &&
+        event.newValue !== state.lang
+      ) {
+        applyLanguage(event.newValue);
       }
     });
   }
@@ -755,15 +1000,9 @@
   /* --------------------------------------------------------------------- init */
 
   function init() {
-    applySiteName();
-    renderRegionToggle();
-    renderFilters();
-    updateRegionUI();
-    renderProducts();
-    renderRoutine();
-    renderTrip();
     wireQuiz();
     wireEvents();
+    applyLanguage(state.lang);
     setupReveal();
 
     var year = $("#year");

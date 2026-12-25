@@ -351,6 +351,102 @@ ul {
   box-shadow: 0 4px 16px -6px rgba(212, 180, 131, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
+/* Language toggle (EN | 日本語) */
+
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  flex: none;
+  padding: 3px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.lang-btn {
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  padding: 7px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.lang-btn:hover {
+  color: var(--ink);
+}
+
+.lang-btn[aria-pressed="true"] {
+  background: linear-gradient(135deg, var(--gold-2) 0%, #c9a66f 60%, var(--gold-deep) 100%);
+  color: #17130d;
+  box-shadow: 0 4px 16px -6px rgba(212, 180, 131, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.lang-sep {
+  color: var(--faint);
+  font-size: 11px;
+  opacity: 0.7;
+  user-select: none;
+}
+
+/* Japanese typography (html[lang="ja"] is set by app.js) */
+
+html[lang="ja"] {
+  --font-sans: "Inter", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", "Yu Gothic UI", Meiryo, system-ui, sans-serif;
+  --font-display: "Fraunces", "Noto Serif JP", "Noto Sans JP", "Hiragino Mincho ProN", "Yu Mincho", serif;
+}
+
+html[lang="ja"] .hero-title {
+  line-height: 1.22;
+  letter-spacing: 0.01em;
+}
+
+html[lang="ja"] .section-title {
+  line-height: 1.32;
+  letter-spacing: 0.01em;
+}
+
+html[lang="ja"] .hero-title .accent {
+  font-style: normal;
+}
+
+html[lang="ja"] .eyebrow {
+  letter-spacing: 0.16em;
+}
+
+html[lang="ja"] .brand-sub {
+  letter-spacing: 0.12em;
+  font-size: 10px;
+}
+
+html[lang="ja"] .pcard-title,
+html[lang="ja"] .step-name,
+html[lang="ja"] .trip-card h3,
+html[lang="ja"] .curate-card h3,
+html[lang="ja"] .result-title,
+html[lang="ja"] .quiz-step h3,
+html[lang="ja"] .result-placeholder h3,
+html[lang="ja"] .empty-state h3 {
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+}
+
+html[lang="ja"] .faq-list summary {
+  letter-spacing: 0.01em;
+  line-height: 1.45;
+}
+
+html[lang="ja"] .stamp-text {
+  letter-spacing: 0.08em;
+}
+
 /* --------------------------------------------------------------------------
    Buttons
    -------------------------------------------------------------------------- */
@@ -2240,13 +2336,35 @@ ul {
    Responsive
    -------------------------------------------------------------------------- */
 
+@media (max-width: 1280px) {
+  .header-inner {
+    gap: 12px;
+  }
+
+  .main-nav {
+    gap: 16px;
+  }
+
+  .region-label {
+    display: none;
+  }
+
+  .region-btn {
+    padding: 7px 10px;
+  }
+}
+
 @media (max-width: 1120px) {
   .main-nav {
     display: none;
   }
 
-  .region-wrap {
+  .lang-toggle {
     margin-left: auto;
+  }
+
+  .region-wrap {
+    margin-left: 0;
   }
 
   .product-grid {

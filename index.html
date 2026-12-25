@@ -11,23 +11,26 @@
   <meta property="og:description" content="Find your glow, wherever you are. Ten K-beauty staples matched to your skin and your region." />
   <meta property="og:image" content="assets/hero-kbeauty.jpg" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='20' fill='%230d0c10'/%3E%3Ccircle cx='20' cy='20' r='18.4' fill='none' stroke='%23d4b483' stroke-width='1.2'/%3E%3Cpath d='M20 8c2.8 5.4 3.2 8.4 0 12-3.2-3.6-2.8-6.6 0-12zM20 32c-2.8-5.4-3.2-8.4 0-12 3.2 3.6 2.8 6.6 0 12zM8 20c5.4-2.8 8.4-3.2 12 0-3.6 3.2-6.6 2.8-12 0zM32 20c-5.4 2.8-8.4 3.2-12 0 3.6-3.2 6.6-2.8 12 0z' fill='%23d4b483'/%3E%3Ccircle cx='20' cy='20' r='2.6' fill='%23e8cfa2'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&amp;family=Noto+Serif+JP:wght@400;500;600&amp;display=swap" />
   <link rel="stylesheet" href="assets/fonts/fonts.css" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
 
   <!-- FTC affiliate disclosure (top) -->
-  <div class="disclosure-bar" role="note" aria-label="Affiliate disclosure">
+  <div class="disclosure-bar" role="note" aria-label="Affiliate disclosure" data-i18n-aria-label="disclosure.aria">
     <div class="disclosure-inner">
       <span class="ad-pill" aria-hidden="true">AD</span>
-      <p>Affiliate Disclosure: As an affiliate, we earn a commission from qualifying purchases made through links on this site at no extra cost to you.</p>
+      <p data-i18n="disclosure.top">Affiliate Disclosure: As an affiliate, we earn a commission from qualifying purchases made through links on this site at no extra cost to you.</p>
     </div>
   </div>
 
   <header class="site-header" id="top">
     <div class="header-inner">
-      <a class="brand" href="#top" aria-label="K-Glow Guide home">
+      <a class="brand" href="#top" aria-label="K-Glow Guide home" data-i18n-aria-label="brand.homeAria">
         <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
           <circle cx="20" cy="20" r="19" fill="#14121a" stroke="#d4b483" stroke-width="1.2" />
           <path d="M20 8c2.8 5.4 3.2 8.4 0 12-3.2-3.6-2.8-6.6 0-12zM20 32c-2.8-5.4-3.2-8.4 0-12 3.2 3.6 2.8 6.6 0 12zM8 20c5.4-2.8 8.4-3.2 12 0-3.6 3.2-6.6 2.8-12 0zM32 20c-5.4 2.8-8.4 3.2-12 0 3.6-3.2 6.6-2.8 12 0z" fill="#d4b483" />
@@ -35,20 +38,26 @@
         </svg>
         <span class="brand-text">
           <span class="brand-name" data-site-name>K-Glow Guide</span>
-          <span class="brand-sub">K-beauty, curated</span>
+          <span class="brand-sub" data-i18n="brand.sub">K-beauty, curated</span>
         </span>
       </a>
 
-      <nav class="main-nav" aria-label="Primary">
-        <a href="#edit">The edit</a>
-        <a href="#routine">Routine builder</a>
-        <a href="#trip">Trip essentials</a>
-        <a href="#curate">How we curate</a>
-        <a href="#faq">FAQ</a>
+      <nav class="main-nav" aria-label="Primary" data-i18n-aria-label="nav.primaryAria">
+        <a href="#edit" data-i18n="nav.edit">The edit</a>
+        <a href="#routine" data-i18n="nav.routine">Routine builder</a>
+        <a href="#trip" data-i18n="nav.trip">Trip essentials</a>
+        <a href="#curate" data-i18n="nav.curate">How we curate</a>
+        <a href="#faq" data-i18n="nav.faq">FAQ</a>
       </nav>
 
+      <div class="lang-toggle" id="lang-toggle" role="group" aria-label="Language" data-i18n-aria-label="lang.aria">
+        <button type="button" class="lang-btn" data-lang-btn="en" aria-pressed="true" lang="en">EN</button>
+        <span class="lang-sep" aria-hidden="true">|</span>
+        <button type="button" class="lang-btn" data-lang-btn="ja" aria-pressed="false" lang="ja">日本語</button>
+      </div>
+
       <div class="region-wrap">
-        <span class="region-label" id="region-label">Shopping from</span>
+        <span class="region-label" id="region-label" data-i18n="region.label">Shopping from</span>
         <div class="region-toggle" id="region-toggle" role="group" aria-labelledby="region-label"></div>
       </div>
     </div>
@@ -59,37 +68,37 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-copy reveal">
-          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>K-beauty, curated for real routines</p>
-          <h1 class="hero-title" id="hero-title">Find your glow, <span class="accent">wherever you are.</span></h1>
-          <p class="hero-lede">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span data-i18n="hero.eyebrow">K-beauty, curated for real routines</span></p>
+          <h1 class="hero-title" id="hero-title"><span data-i18n="hero.title1">Find your glow,</span> <span class="accent" data-i18n="hero.title2">wherever you are.</span></h1>
+          <p class="hero-lede" data-i18n="hero.lede">
             A tight edit of Korean skincare staples — matched to your skin's needs, with honest ingredient notes and live partner links where they're available for your region. No invented prices. No made-up reviews. Just formulas, explained plainly.
           </p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#edit">
-              Explore the edit
+              <span data-i18n="hero.cta1">Explore the edit</span>
               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v10M4 8.5l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
             </a>
             <a class="btn btn-ghost" href="#routine">
-              Build a 3-step routine
+              <span data-i18n="hero.cta2">Build a 3-step routine</span>
               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
             </a>
           </div>
-          <ul class="hero-points" aria-label="What to expect">
-            <li><span class="tick" aria-hidden="true">✓</span> <span data-count="products">10</span> curated picks</li>
-            <li><span class="tick" aria-hidden="true">✓</span> Region-aware shopping guide</li>
-            <li><span class="tick" aria-hidden="true">✓</span> Ingredient-first notes</li>
+          <ul class="hero-points" aria-label="What to expect" data-i18n-aria-label="hero.pointsAria">
+            <li><span class="tick" aria-hidden="true">✓</span> <span data-count="products">10</span><span data-i18n="hero.point1"> curated picks</span></li>
+            <li><span class="tick" aria-hidden="true">✓</span> <span data-i18n="hero.point2">Region-aware shopping guide</span></li>
+            <li><span class="tick" aria-hidden="true">✓</span> <span data-i18n="hero.point3">Ingredient-first notes</span></li>
           </ul>
         </div>
 
         <div class="hero-visual reveal">
           <div class="hero-frame">
-            <img src="assets/hero-kbeauty.jpg" width="1344" height="756" alt="A frosted glass serum dropper bottle and an amber ampoule resting on dark slate and midnight silk above still water, lit by moonlight and a thin veil of mist" />
+            <img src="assets/hero-kbeauty.jpg" width="1344" height="756" alt="A frosted glass serum dropper bottle and an amber ampoule resting on dark slate and midnight silk above still water, lit by moonlight and a thin veil of mist" data-i18n-alt="hero.imgAlt" />
           </div>
           <div class="hero-float" aria-hidden="true">
             <span class="float-dot"></span>
             <div>
-              <strong>Ingredient-first edit</strong>
-              <span>No fake reviews · No invented prices</span>
+              <strong data-i18n="hero.floatTitle">Ingredient-first edit</strong>
+              <span data-i18n="hero.floatDesc">No fake reviews · No invented prices</span>
             </div>
           </div>
           <div class="hero-stamp" aria-hidden="true">
@@ -100,7 +109,7 @@
               <circle cx="40" cy="40" r="39" fill="#14121a" stroke="#d4b483" stroke-width="1" />
               <circle cx="40" cy="40" r="29" fill="none" stroke="#d4b483" stroke-width="0.5" opacity="0.45" />
               <text class="stamp-text">
-                <textPath href="#stamp-circle" startOffset="0%">CURATED K-BEAUTY · REGION-AWARE LINKS ·</textPath>
+                <textPath href="#stamp-circle" startOffset="0%" data-i18n="hero.stamp">CURATED K-BEAUTY · REGION-AWARE LINKS ·</textPath>
               </text>
               <path d="M40 30c2.4 4.6 2.7 7.2 0 10.2-2.7-3-2.4-5.6 0-10.2zM40 50c-2.4-4.6-2.7-7.2 0-10.2 2.7 3 2.4 5.6 0 10.2zM30 40c4.6-2.4 7.2-2.7 10.2 0-3 2.7-5.6 2.4-10.2 0zM50 40c-4.6 2.4-7.2 2.7-10.2 0 3-2.7 5.6-2.4 10.2 0z" fill="#d4b483" />
             </svg>
@@ -113,19 +122,19 @@
     <section class="section" id="edit" aria-labelledby="edit-title">
       <div class="container">
         <div class="section-head reveal">
-          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>01 — The Edit</p>
-          <h2 class="section-title" id="edit-title">Ten staples, one balanced shelf.</h2>
-          <p class="section-lede">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span data-i18n="edit.eyebrow">01 — The Edit</span></p>
+          <h2 class="section-title" id="edit-title" data-i18n="edit.title">Ten staples, one balanced shelf.</h2>
+          <p class="section-lede" data-i18n="edit.lede">
             Every pick earns its place on formula and texture, not on who pays the highest commission. Ingredient highlights are listed as the brands describe them — always check the full ingredient list on the product page, especially if you have allergies.
           </p>
         </div>
 
         <div class="shop-controls reveal">
-          <div class="filter-chips" id="filter-chips" role="group" aria-label="Filter picks by skin concern"></div>
+          <div class="filter-chips" id="filter-chips" role="group" aria-label="Filter picks by skin concern" data-i18n-aria-label="edit.filtersAria"></div>
           <div class="search-row">
             <label class="search-field" for="search-input">
               <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M13.2 13.2L17 17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
-              <input type="search" id="search-input" placeholder="Search product, brand, skin type or ingredient…" autocomplete="off" />
+              <input type="search" id="search-input" placeholder="Search product, brand, skin type or ingredient…" data-i18n-placeholder="edit.searchPlaceholder" autocomplete="off" />
             </label>
             <p class="result-count" id="result-count" role="status" aria-live="polite">Showing all picks</p>
           </div>
@@ -146,9 +155,9 @@
           <span class="empty-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5" /><path d="M16 16l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg>
           </span>
-          <h3>No picks match those filters.</h3>
-          <p>Try a different concern, or clear your search and start again.</p>
-          <button class="btn btn-ghost btn-small" type="button" id="clear-filters">Clear filters</button>
+          <h3 data-i18n="edit.emptyTitle">No picks match those filters.</h3>
+          <p data-i18n="edit.emptyBody">Try a different concern, or clear your search and start again.</p>
+          <button class="btn btn-ghost btn-small" type="button" id="clear-filters" data-i18n="edit.emptyBtn">Clear filters</button>
         </div>
       </div>
     </section>
@@ -158,9 +167,9 @@
       <div class="container">
         <div class="routine-shell reveal">
           <div class="section-head">
-            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>02 — Routine Builder</p>
-            <h2 class="section-title" id="routine-title">Three steps, picked for your skin.</h2>
-            <p class="section-lede">
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span data-i18n="routine.eyebrow">02 — Routine Builder</span></p>
+            <h2 class="section-title" id="routine-title" data-i18n="routine.title">Three steps, picked for your skin.</h2>
+            <p class="section-lede" data-i18n="routine.lede">
               Answer two quick questions and we'll match a simple cleanse–treat–seal routine from the edit above. It's a starting point, not a prescription — patch-test new products and introduce them one at a time.
             </p>
           </div>
@@ -170,24 +179,24 @@
               <div class="quiz-step">
                 <div class="quiz-head">
                   <span class="quiz-num" aria-hidden="true">1</span>
-                  <h3>How does your skin usually feel?</h3>
+                  <h3 data-i18n="routine.q1">How does your skin usually feel?</h3>
                 </div>
-                <div class="quiz-options" id="quiz-skin" role="group" aria-label="Question 1: your skin type">
+                <div class="quiz-options" id="quiz-skin" role="group" aria-label="Question 1: your skin type" data-i18n-aria-label="routine.q1Aria">
                   <button type="button" class="quiz-option" data-value="Dry" aria-pressed="false">
-                    <span class="quiz-option-title">Dry</span>
-                    <span class="quiz-option-desc">Tight, flaky or rough after washing</span>
+                    <span class="quiz-option-title" data-i18n="routine.skin.Dry.t">Dry</span>
+                    <span class="quiz-option-desc" data-i18n="routine.skin.Dry.d">Tight, flaky or rough after washing</span>
                   </button>
                   <button type="button" class="quiz-option" data-value="Oily" aria-pressed="false">
-                    <span class="quiz-option-title">Oily</span>
-                    <span class="quiz-option-desc">Shiny by midday, visible pores</span>
+                    <span class="quiz-option-title" data-i18n="routine.skin.Oily.t">Oily</span>
+                    <span class="quiz-option-desc" data-i18n="routine.skin.Oily.d">Shiny by midday, visible pores</span>
                   </button>
                   <button type="button" class="quiz-option" data-value="Combination" aria-pressed="false">
-                    <span class="quiz-option-title">Combination</span>
-                    <span class="quiz-option-desc">Oily T-zone, drier cheeks</span>
+                    <span class="quiz-option-title" data-i18n="routine.skin.Combination.t">Combination</span>
+                    <span class="quiz-option-desc" data-i18n="routine.skin.Combination.d">Oily T-zone, drier cheeks</span>
                   </button>
                   <button type="button" class="quiz-option" data-value="Sensitive" aria-pressed="false">
-                    <span class="quiz-option-title">Sensitive</span>
-                    <span class="quiz-option-desc">Easily red, stinging or reactive</span>
+                    <span class="quiz-option-title" data-i18n="routine.skin.Sensitive.t">Sensitive</span>
+                    <span class="quiz-option-desc" data-i18n="routine.skin.Sensitive.d">Easily red, stinging or reactive</span>
                   </button>
                 </div>
               </div>
@@ -195,33 +204,33 @@
               <div class="quiz-step">
                 <div class="quiz-head">
                   <span class="quiz-num" aria-hidden="true">2</span>
-                  <h3>What would you like to focus on?</h3>
+                  <h3 data-i18n="routine.q2">What would you like to focus on?</h3>
                 </div>
-                <div class="quiz-options" id="quiz-concern" role="group" aria-label="Question 2: your main skin concern">
+                <div class="quiz-options" id="quiz-concern" role="group" aria-label="Question 2: your main skin concern" data-i18n-aria-label="routine.q2Aria">
                   <button type="button" class="quiz-option" data-value="Hydration" aria-pressed="false">
-                    <span class="quiz-option-title">Hydration</span>
-                    <span class="quiz-option-desc">Plump, dewy moisture</span>
+                    <span class="quiz-option-title" data-i18n="routine.concern.Hydration.t">Hydration</span>
+                    <span class="quiz-option-desc" data-i18n="routine.concern.Hydration.d">Plump, dewy moisture</span>
                   </button>
                   <button type="button" class="quiz-option" data-value="Soothing" aria-pressed="false">
-                    <span class="quiz-option-title">Soothing</span>
-                    <span class="quiz-option-desc">Calm redness and irritation</span>
+                    <span class="quiz-option-title" data-i18n="routine.concern.Soothing.t">Soothing</span>
+                    <span class="quiz-option-desc" data-i18n="routine.concern.Soothing.d">Calm redness and irritation</span>
                   </button>
                   <button type="button" class="quiz-option" data-value="Brightening" aria-pressed="false">
-                    <span class="quiz-option-title">Brightening</span>
-                    <span class="quiz-option-desc">More even-looking tone</span>
+                    <span class="quiz-option-title" data-i18n="routine.concern.Brightening.t">Brightening</span>
+                    <span class="quiz-option-desc" data-i18n="routine.concern.Brightening.d">More even-looking tone</span>
                   </button>
                   <button type="button" class="quiz-option" data-value="Barrier Care" aria-pressed="false">
-                    <span class="quiz-option-title">Barrier Care</span>
-                    <span class="quiz-option-desc">Stronger, less stressed skin</span>
+                    <span class="quiz-option-title" data-i18n="routine.concern.Barrier Care.t">Barrier Care</span>
+                    <span class="quiz-option-desc" data-i18n="routine.concern.Barrier Care.d">Stronger, less stressed skin</span>
                   </button>
                   <button type="button" class="quiz-option" data-value="Sun Care" aria-pressed="false">
-                    <span class="quiz-option-title">Sun Care</span>
-                    <span class="quiz-option-desc">Daily SPF that feels good</span>
+                    <span class="quiz-option-title" data-i18n="routine.concern.Sun Care.t">Sun Care</span>
+                    <span class="quiz-option-desc" data-i18n="routine.concern.Sun Care.d">Daily SPF that feels good</span>
                   </button>
                 </div>
               </div>
 
-              <button class="text-btn" type="button" id="quiz-reset" hidden>Reset answers</button>
+              <button class="text-btn" type="button" id="quiz-reset" hidden data-i18n="routine.reset">Reset answers</button>
             </div>
 
             <div class="routine-result" id="routine-result" aria-live="polite">
@@ -229,8 +238,8 @@
                 <span class="result-placeholder-icon" aria-hidden="true">
                   <svg viewBox="0 0 24 24"><path d="M12 3c1.8 3.6 2.1 5.7 0 8.1-2.1-2.4-1.8-4.5 0-8.1zM12 21c-1.8-3.6-2.1-5.7 0-8.1 2.1 2.4 1.8 4.5 0 8.1zM3 12c3.6-1.8 5.7-2.1 8.1 0-2.4 2.1-4.5 1.8-8.1 0zM21 12c-3.6 1.8-5.7 2.1-8.1 0 2.4-2.1 4.5-1.8 8.1 0z" fill="currentColor" /></svg>
                 </span>
-                <h3>Your 3-step routine will appear here</h3>
-                <p>Pick your skin type and main focus on the left. We'll choose a cleanser, a treatment and a final step that fits you — and your selected region's stores.</p>
+                <h3 data-i18n="routine.placeholderTitle">Your 3-step routine will appear here</h3>
+                <p data-i18n="routine.placeholderBody">Pick your skin type and main focus on the left. We'll choose a cleanser, a treatment and a final step that fits you — and your selected region's stores.</p>
               </div>
             </div>
           </div>
@@ -242,9 +251,9 @@
     <section class="section section-trip" id="trip" aria-labelledby="trip-title">
       <div class="container">
         <div class="section-head reveal">
-          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Korea Trip Essentials</p>
-          <h2 class="section-title" id="trip-title">Coming to Seoul for K-Beauty?</h2>
-          <p class="section-lede">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span data-i18n="trip.eyebrow">Korea Trip Essentials</span></p>
+          <h2 class="section-title" id="trip-title" data-i18n="trip.title">Coming to Seoul for K-Beauty?</h2>
+          <p class="section-lede" data-i18n="trip.lede">
             Beyond the sheet masks — curate your stay, spa rituals, and seamless connectivity in Korea.
           </p>
         </div>
@@ -259,29 +268,29 @@
     <section class="section" id="curate" aria-labelledby="curate-title">
       <div class="container">
         <div class="section-head reveal">
-          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>03 — How We Curate</p>
-          <h2 class="section-title" id="curate-title">Honest by default.</h2>
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span data-i18n="curate.eyebrow">03 — How We Curate</span></p>
+          <h2 class="section-title" id="curate-title" data-i18n="curate.title">Honest by default.</h2>
         </div>
 
         <div class="curate-grid reveal">
           <article class="curate-card">
             <span class="curate-num" aria-hidden="true">01</span>
-            <h3>Formulas first</h3>
-            <p>Picks are chosen for their ingredient lists and textures — the formulas people actually repurchase. Every card lists the ingredients a formula is known for, without turning them into medical promises.</p>
+            <h3 data-i18n="curate.c1t">Formulas first</h3>
+            <p data-i18n="curate.c1p">Picks are chosen for their ingredient lists and textures — the formulas people actually repurchase. Every card lists the ingredients a formula is known for, without turning them into medical promises.</p>
           </article>
           <article class="curate-card">
             <span class="curate-num" aria-hidden="true">02</span>
-            <h3>No invented numbers</h3>
-            <p>We don't quote live prices, star ratings or reviews we didn't experience. Prices, sizes and stock change too quickly to keep honest, so we don't list them. When a partner link is live, its button opens the store page where you can check today's details — and a pick with no live link yet simply carries no button, never a placeholder.</p>
+            <h3 data-i18n="curate.c2t">No invented numbers</h3>
+            <p data-i18n="curate.c2p">We don't quote live prices, star ratings or reviews we didn't experience. Prices, sizes and stock change too quickly to keep honest, so we don't list them. When a partner link is live, its button opens the store page where you can check today's details — and a pick with no live link yet simply carries no button, never a placeholder.</p>
           </article>
           <article class="curate-card">
             <span class="curate-num" aria-hidden="true">03</span>
-            <h3>Region-aware links</h3>
-            <p>Where you shop changes which stores can help. Outside the U.S. our partner links cover Olive Young Global, YesStyle and StyleKorean; for the U.S. we focus on Amazon US and YesStyle, because Olive Young Global does not ship to U.S. addresses.</p>
+            <h3 data-i18n="curate.c3t">Region-aware links</h3>
+            <p data-i18n="curate.c3p">Where you shop changes which stores can help. Outside the U.S. our partner links cover Olive Young Global, YesStyle and StyleKorean; for the U.S. we focus on Amazon US and YesStyle, because Olive Young Global does not ship to U.S. addresses.</p>
           </article>
         </div>
 
-        <p class="standards-note reveal">
+        <p class="standards-note reveal" data-i18n-html="curate.note">
           <strong>A note on ingredients:</strong> highlights reflect how each formula is commonly described by its brand and retailers. They are not medical claims, and formulas can be reformulated — check the full ingredient list and patch-test before use. Some links on this site are affiliate links; see the <a href="#disclosure">affiliate disclosure</a>.
         </p>
       </div>
@@ -291,34 +300,34 @@
     <section class="section section-faq" id="faq" aria-labelledby="faq-title">
       <div class="container">
         <div class="section-head reveal">
-          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>04 — FAQ</p>
-          <h2 class="section-title" id="faq-title">Good questions, straight answers.</h2>
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span data-i18n="faq.eyebrow">04 — FAQ</span></p>
+          <h2 class="section-title" id="faq-title" data-i18n="faq.title">Good questions, straight answers.</h2>
         </div>
 
         <div class="faq-list reveal">
           <details>
-            <summary><span class="faq-q">Can I buy directly from <span data-site-name>K-Glow Guide</span>?</span></summary>
-            <p>No. We don't hold stock or process orders. Every store button takes you to a partner store that handles checkout, shipping, returns and customer service.</p>
+            <summary><span class="faq-q" data-i18n-html="faq.q1">Can I buy directly from <span data-site-name>K-Glow Guide</span>?</span></summary>
+            <p data-i18n-html="faq.a1">No. We don't hold stock or process orders. Every store button takes you to a partner store that handles checkout, shipping, returns and customer service.</p>
           </details>
           <details>
-            <summary><span class="faq-q">Why do U.S. visitors see different stores?</span></summary>
-            <p>Olive Young Global does not ship to U.S. addresses, so when "United States" is selected the site focuses on Amazon US and YesStyle. Choose another region in the header and the available stores switch to Olive Young Global, YesStyle and StyleKorean.</p>
+            <summary><span class="faq-q" data-i18n-html="faq.q2">Why do U.S. visitors see different stores?</span></summary>
+            <p data-i18n-html="faq.a2">Olive Young Global does not ship to U.S. addresses, so when "United States" is selected the site focuses on Amazon US and YesStyle. Choose another region in the header and the available stores switch to Olive Young Global, YesStyle and StyleKorean.</p>
           </details>
           <details>
-            <summary><span class="faq-q">Do you show live prices?</span></summary>
-            <p>No. Prices, discounts and stock change too fast to keep accurate on a curated page, so we don't quote them. A live "Check price" button opens the store page showing the current price and availability. A pick marked <span class="inline-ed">Editorial Pick</span> has no partner link yet, so we show no button rather than a broken one — look for the product at an authorized retailer.</p>
+            <summary><span class="faq-q" data-i18n-html="faq.q3">Do you show live prices?</span></summary>
+            <p data-i18n-html="faq.a3">No. Prices, discounts and stock change too fast to keep accurate on a curated page, so we don't quote them. A live "Check price" button opens the store page showing the current price and availability. A pick marked <span class="inline-ed">Editorial Pick</span> has no partner link yet, so we show no button rather than a broken one — look for the product at an authorized retailer.</p>
           </details>
           <details>
-            <summary><span class="faq-q">How are the products chosen?</span></summary>
-            <p>It's a small edit of widely used Korean formulas across cleansers, toners, essences, serums, creams and sunscreens. We match by key ingredients and skin type. Nothing is ranked by commission — the order of the edit is fixed, and a pick carries an <span class="inline-ad">#ad</span> label only while an affiliate link is active. Picks without a link are marked <span class="inline-ed">Editorial Pick</span>.</p>
+            <summary><span class="faq-q" data-i18n-html="faq.q4">How are the products chosen?</span></summary>
+            <p data-i18n-html="faq.a4">It's a small edit of widely used Korean formulas across cleansers, toners, essences, serums, creams and sunscreens. We match by key ingredients and skin type. Nothing is ranked by commission — the order of the edit is fixed, and a pick carries an <span class="inline-ad">#ad</span> label only while an affiliate link is active. Picks without a link are marked <span class="inline-ed">Editorial Pick</span>.</p>
           </details>
           <details>
-            <summary><span class="faq-q">Are the store links affiliate links?</span></summary>
-            <p>Some are. When a store button carries an <span class="inline-ad">#ad</span> label — and on the Korea Trip Essentials cards — we may earn a commission from qualifying purchases at no extra cost to you. Picks marked <span class="inline-ed">Editorial Pick</span> have no affiliate link attached.</p>
+            <summary><span class="faq-q" data-i18n-html="faq.q5">Are the store links affiliate links?</span></summary>
+            <p data-i18n-html="faq.a5">Some are. When a store button carries an <span class="inline-ad">#ad</span> label — and on the Korea Trip Essentials cards — we may earn a commission from qualifying purchases at no extra cost to you. Picks marked <span class="inline-ed">Editorial Pick</span> have no affiliate link attached.</p>
           </details>
           <details>
-            <summary><span class="faq-q">Is a routine builder enough for my skin concerns?</span></summary>
-            <p>It's a simple starting point built from the ten products on this page. If you have a persistent skin condition, allergies or you're using prescription treatment, ask a dermatologist or pharmacist before adding new products.</p>
+            <summary><span class="faq-q" data-i18n-html="faq.q6">Is a routine builder enough for my skin concerns?</span></summary>
+            <p data-i18n-html="faq.a6">It's a simple starting point built from the ten products on this page. If you have a persistent skin condition, allergies or you're using prescription treatment, ask a dermatologist or pharmacist before adding new products.</p>
           </details>
         </div>
       </div>
@@ -329,7 +338,7 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a class="brand brand-light" href="#top" aria-label="Back to top">
+          <a class="brand brand-light" href="#top" aria-label="Back to top" data-i18n-aria-label="footer.backTop">
             <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
               <circle cx="20" cy="20" r="19" fill="#14121a" stroke="#d4b483" stroke-width="1.2" />
               <path d="M20 8c2.8 5.4 3.2 8.4 0 12-3.2-3.6-2.8-6.6 0-12zM20 32c-2.8-5.4-3.2-8.4 0-12 3.2 3.6 2.8 6.6 0 12zM8 20c5.4-2.8 8.4-3.2 12 0-3.6 3.2-6.6 2.8-12 0zM32 20c-5.4 2.8-8.4 3.2-12 0 3.6-3.2 6.6-2.8 12 0z" fill="#d4b483" />
@@ -337,46 +346,47 @@
             </svg>
             <span class="brand-text">
               <span class="brand-name" data-site-name>K-Glow Guide</span>
-              <span class="brand-sub">K-beauty, curated</span>
+              <span class="brand-sub" data-i18n="brand.sub">K-beauty, curated</span>
             </span>
           </a>
-          <p class="footer-tagline">A small, honest edit of Korean skincare — matched to your skin and the stores that ship where you live.</p>
+          <p class="footer-tagline" data-i18n="footer.tagline">A small, honest edit of Korean skincare — matched to your skin and the stores that ship where you live.</p>
           <p class="footer-disclosure">
             <span class="ad-pill ad-pill-light">AD</span>
-            Affiliate Disclosure: As an affiliate, we earn a commission from qualifying purchases made through links on this site at no extra cost to you.
+            <span data-i18n="footer.disclosure">Affiliate Disclosure: As an affiliate, we earn a commission from qualifying purchases made through links on this site at no extra cost to you.</span>
           </p>
           <p class="footer-disclosure" id="amazon-disclosure">As an Amazon Associate, we earn from qualifying purchases.</p>
         </div>
 
         <div class="footer-col">
-          <h3>Explore</h3>
+          <h3 data-i18n="footer.explore">Explore</h3>
           <ul>
-            <li><a href="#edit">The edit</a></li>
-            <li><a href="#routine">Routine builder</a></li>
-            <li><a href="#trip">Trip essentials</a></li>
-            <li><a href="#curate">How we curate</a></li>
-            <li><a href="#faq">FAQ</a></li>
+            <li><a href="#edit" data-i18n="nav.edit">The edit</a></li>
+            <li><a href="#routine" data-i18n="nav.routine">Routine builder</a></li>
+            <li><a href="#trip" data-i18n="nav.trip">Trip essentials</a></li>
+            <li><a href="#curate" data-i18n="nav.curate">How we curate</a></li>
+            <li><a href="#faq" data-i18n="nav.faq">FAQ</a></li>
           </ul>
         </div>
 
         <div class="footer-col">
-          <h3>Good to know</h3>
+          <h3 data-i18n="footer.goodToKnow">Good to know</h3>
           <ul>
-            <li>We don't quote live prices or invent reviews.</li>
-            <li>Orders, shipping &amp; returns are handled by each partner store.</li>
-            <li>Contains affiliate links · <span class="inline-ad inline-ad-light">#ad</span></li>
+            <li data-i18n="footer.k1">We don't quote live prices or invent reviews.</li>
+            <li data-i18n="footer.k2">Orders, shipping &amp; returns are handled by each partner store.</li>
+            <li data-i18n-html="footer.k3">Contains affiliate links · <span class="inline-ad inline-ad-light">#ad</span></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <p>© <span id="year">2026</span> <span data-site-name>K-Glow Guide</span>. All rights reserved.</p>
-        <p>Made for curious skin, everywhere.</p>
+        <p>© <span id="year">2026</span> <span data-site-name>K-Glow Guide</span><span data-i18n="footer.copyrightTail">. All rights reserved.</span></p>
+        <p data-i18n="footer.madeFor">Made for curious skin, everywhere.</p>
       </div>
     </div>
   </footer>
 
   <script src="config.js"></script>
+  <script src="i18n.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
