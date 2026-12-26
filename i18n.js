@@ -20,12 +20,15 @@ window.KGG_I18N = {
   /* ====================================================================== EN */
   en: {
     meta: {
-      title: "K-Glow Travel — Curated K-Beauty & Korea Travel",
+      title: "K-Glow Travel — Korea Travel & K-Beauty, Curated",
       description:
-        "A curated edit of Korean skincare staples, filtered by skin concern and linked to the partner stores that ship to your region. Honest ingredient notes, no invented prices or reviews.",
-      ogTitle: "K-Glow Travel — Curated K-Beauty & Korea Travel",
+        "A curated editorial guide to Korea travel and K-beauty: bookable stays, head spas, tours and eSIM across Seoul, Busan, Jeju and Gangneung, plus an ingredient-first skincare edit. Honest notes, no invented prices or reviews.",
+      ogTitle: "K-Glow Travel — Korea Travel & K-Beauty, Curated",
       ogDescription:
-        "Find your glow, wherever you are. Ten K-beauty staples matched to your skin and your region."
+        "Curated stays, head spas, tours and eSIM across Korea — alongside an ingredient-first K-beauty guide.",
+      travelTitle: "Korea Travel Picks — K-Glow Travel",
+      kbeautyTitle: "K-Beauty: Ingredient & Routine Guide — K-Glow Travel",
+      aboutTitle: "About, Disclosure & FAQ — K-Glow Travel"
     },
 
     ui: {
@@ -33,9 +36,13 @@ window.KGG_I18N = {
       "disclosure.aria": "Affiliate disclosure",
       "disclosure.top":
         "Affiliate Disclosure: As an affiliate, we earn a commission from qualifying purchases made through links on this site at no extra cost to you.",
-      "brand.sub": "K-beauty, curated",
+      "brand.sub": "Korea travel & K-beauty, curated",
       "brand.homeAria": "K-Glow Travel home",
       "nav.primaryAria": "Primary",
+      "nav.home": "Home",
+      "nav.travel": "Travel",
+      "nav.kbeauty": "K-Beauty",
+      "nav.about": "About",
       "nav.edit": "The edit",
       "nav.routine": "Routine builder",
       "nav.trip": "Trip essentials",
@@ -43,6 +50,37 @@ window.KGG_I18N = {
       "nav.faq": "FAQ",
       "region.label": "Shopping from",
       "lang.aria": "Language",
+
+      /* Home — editorial landing */
+      "home.hero.eyebrow": "A curated Korea travel & K-beauty journal",
+      "home.hero.title1": "Korea, at its",
+      "home.hero.title2": "golden hour.",
+      "home.hero.lede":
+        "From dawn-lit hanok eaves to quiet coastal towns — curated stays, head spas, tours and eSIM, alongside an ingredient-first K-beauty edit. Honest picks, clearly disclosed.",
+      "home.hero.cta1": "Explore Korea Travel",
+      "home.hero.cta2": "K-Beauty Guide",
+      "home.hero.meta1": "Seoul · Busan · Jeju · Gangneung",
+      "home.hero.meta2": "{a} travel picks · {b} ingredient notes",
+      "home.showcase.eyebrow": "Choose your path",
+      "home.showcase.title": "Two ways into Korea.",
+      "home.showcase.travelKicker": "01 — Travel",
+      "home.showcase.travelTitle": "Korea Travel",
+      "home.showcase.travelDesc":
+        "Curated stays, head spas, tours & eSIM across Seoul, Busan, Jeju & Gangneung.",
+      "home.showcase.travelCta": "Explore Travel",
+      "home.showcase.travelAlt":
+        "A snowy Korean seaside pavilion and pine trees at blue hour",
+      "home.showcase.kbeautyKicker": "02 — K-Beauty",
+      "home.showcase.kbeautyTitle": "K-Beauty",
+      "home.showcase.kbeautyDesc": "Ingredient-first skincare routines & editorial guide.",
+      "home.showcase.kbeautyCta": "Read the Guide",
+      "home.showcase.kbeautyAlt":
+        "A minimalist unbranded serum bottle on dark marble in warm champagne light",
+      "home.featured.eyebrow": "Featured Travel Picks",
+      "home.featured.title": "Three ways to begin.",
+      "home.featured.lede":
+        "Bookable picks from our travel directory — each button is a live partner link, marked #ad.",
+      "home.featured.all": "View all {n} picks",
 
       "hero.eyebrow": "K-beauty, curated for real routines",
       "hero.title1": "Find your glow,",
@@ -151,7 +189,34 @@ window.KGG_I18N = {
       "trip.region.jeju": "Jeju",
       "trip.region.gangneung": "Gangneung",
 
-      "curate.eyebrow": "03 — How We Curate",
+      /* Dedicated page banners & About page */
+      "travel.eyebrow": "02 — Travel",
+      "kbeauty.eyebrow": "03 — K-Beauty",
+      "kbeauty.title": "The Ingredient & Routine Guide",
+      "kbeauty.lede":
+        "An editorial edit of ten Korean skincare staples — read each formula by its key ingredients, then build a simple cleanse–treat–seal routine. No invented prices, no made-up reviews.",
+      "about.eyebrow": "04 — About",
+      "about.lede":
+        "How K-Glow Travel chooses what to recommend, how the site earns, and what we will never make up.",
+      "about.curateEyebrow": "How We Curate",
+      "about.disclosureEyebrow": "Transparency",
+      "about.disclosureTitle": "Affiliate & AI Disclosure",
+      "about.affiliateTitle": "Affiliate links, marked #ad",
+      "about.affiliateBody":
+        "Some links on this site are affiliate links — mainly the travel picks (Klook, Yesim) and, once live, the skincare store buttons. When a link earns us a commission, the card carries an #ad badge and opens in a new tab with rel=\"sponsored\". The price you pay never changes.",
+      "about.aiTitle": "AI-generated editorial imagery",
+      "about.aiBody":
+        "Every editorial photograph on this site — hero, showcase and travel cards — is created with AI for this publication. We don't hotlink or scrape images from other sites, and we avoid brand logos, real faces and watermarks. They are mood illustrations, not photographs of a specific property; check each partner page for real room and venue photos.",
+      "about.noFakeTitle": "What we never do",
+      "about.noFakeBody":
+        "No invented prices, star ratings or reviews, no fake discounts, no claims of a partnership we don't have. Editorial imagery is always labelled as AI-generated here.",
+      "about.storesEyebrow": "Regional guide",
+      "about.storesTitle": "Where our partner links go",
+      "about.storesLede":
+        "Which stores appear depends on the shopping region you choose on the K-Beauty page. Travel picks link to Klook and Yesim worldwide.",
+      "about.storesIn": "Available in",
+
+      "curate.eyebrow": "How We Curate",
       "curate.title": "Honest by default.",
       "curate.c1t": "Formulas first",
       "curate.c1p":
@@ -165,7 +230,7 @@ window.KGG_I18N = {
       "curate.note":
         '<strong>A note on ingredients:</strong> highlights reflect how each formula is commonly described by its brand and retailers. They are not medical claims, and formulas can be reformulated — check the full ingredient list and patch-test before use. Some links on this site are affiliate links; see the <a href="#disclosure">affiliate disclosure</a>.',
 
-      "faq.eyebrow": "04 — FAQ",
+      "faq.eyebrow": "FAQ",
       "faq.title": "Good questions, straight answers.",
       "faq.q1": "Can I buy directly from {{site}}?",
       "faq.a1":
@@ -188,7 +253,7 @@ window.KGG_I18N = {
 
       "footer.backTop": "Back to top",
       "footer.tagline":
-        "A small, honest edit of Korean skincare — matched to your skin and the stores that ship where you live.",
+        "A small, honest edit of Korean skincare and Korea travel — matched to your skin and the stores that ship where you live.",
       "footer.disclosure":
         "Affiliate Disclosure: As an affiliate, we earn a commission from qualifying purchases made through links on this site at no extra cost to you.",
       "footer.explore": "Explore",
@@ -199,6 +264,7 @@ window.KGG_I18N = {
         'Contains affiliate links · <span class="inline-ad inline-ad-light">#ad</span>',
       "footer.copyrightTail": ". All rights reserved.",
       "footer.madeFor": "Made for curious skin, everywhere.",
+      "footer.ai": "Editorial photography is AI-generated.",
 
       /* dynamic strings rendered by app.js */
       "count.all": "Showing all {n} picks",
@@ -212,10 +278,12 @@ window.KGG_I18N = {
       "card.shopAt": "Shop at",
       "card.adTag": "#ad · affiliate link",
       "card.priceNoteLive": "Current price, sizes and stock are confirmed on the store page.",
-      "card.priceNoteUnlinked": "No affiliate link is attached to this pick yet.",
+      "card.priceNoteUnlinked": "Editorial entry — no partner link is attached to this pick.",
       "card.adTitle": "Affiliate links — we may earn a commission",
-      "editorial.title": "Editorial Pick",
-      "editorial.sub": "Partner link coming soon · Find at authorized retailers",
+      "editorial.title": "Editorial ingredient note",
+      "editorial.sub": "Find at an authorized retailer · check the full ingredient list",
+      "about.storesAria": "Shopping regions and the stores linked for each",
+      "about.storesListAria": "Stores available for this region",
       "store.checkPrice": "Check price",
       "store.aria": "{store} — check current price for {product} (opens in a new tab)"
     },
@@ -375,12 +443,15 @@ window.KGG_I18N = {
   /* ====================================================================== JA */
   ja: {
     meta: {
-      title: "K-Glow Travel — 韓国コスメ厳選ガイド＆韓国旅行",
+      title: "K-Glow Travel — 韓国旅行＆Kビューティー 厳選ガイド",
       description:
-        "肌悩みで絞り込める韓国スキンケアの定番を厳選し、お住まいの地域へ発送できる提携ストアへリンク。成分に正直なメモつきで、でたらめな価格や口コミは載せません。",
-      ogTitle: "K-Glow Travel — 韓国コスメ厳選ガイド＆韓国旅行",
+        "ソウル・釜山・済州・江陵の厳選した宿・ヘッドスパ・ツアー・eSIMと、成分から選ぶ韓国スキンケアのエディトリアルガイド。正直なメモつきで、でたらめな価格や口コミは載せません。",
+      ogTitle: "K-Glow Travel — 韓国旅行＆Kビューティー 厳選ガイド",
       ogDescription:
-        "自分らしいつや肌を、どこにいても。肌質と地域に合わせた韓国コスメの定番10品。"
+        "韓国の厳選した宿・ヘッドスパ・ツアー・eSIMと、成分重視のKビューティーガイド。",
+      travelTitle: "韓国トラベル・ピック — K-Glow Travel",
+      kbeautyTitle: "Kビューティー：成分とルーティンのガイド — K-Glow Travel",
+      aboutTitle: "サイトについて・開示・よくある質問 — K-Glow Travel"
     },
 
     ui: {
@@ -388,9 +459,13 @@ window.KGG_I18N = {
       "disclosure.aria": "アフィリエイト開示",
       "disclosure.top":
         "アフィリエイト開示：当サイトはアフィリエイトとして、サイト内のリンク経由で対象の購入が行われた場合、お客様の追加負担なしで報酬を受け取ることがあります。",
-      "brand.sub": "韓国コスメを厳選",
+      "brand.sub": "韓国旅行とKビューティーを厳選",
       "brand.homeAria": "K-Glow Travel ホーム",
       "nav.primaryAria": "メインメニュー",
+      "nav.home": "ホーム",
+      "nav.travel": "旅行",
+      "nav.kbeauty": "Kビューティー",
+      "nav.about": "について",
       "nav.edit": "厳選商品",
       "nav.routine": "ルーティン診断",
       "nav.trip": "韓国旅行の準備",
@@ -398,6 +473,37 @@ window.KGG_I18N = {
       "nav.faq": "よくある質問",
       "region.label": "お届け地域",
       "lang.aria": "言語",
+
+      /* ホーム — エディトリアルなランディング */
+      "home.hero.eyebrow": "韓国旅行とKビューティーの厳選ジャーナル",
+      "home.hero.title1": "韓国の、いちばん",
+      "home.hero.title2": "美しい時間へ。",
+      "home.hero.lede":
+        "夜明けの韓屋の軒先から、静かな海辺の町まで。厳選した宿・ヘッドスパ・ツアー・eSIMと、成分から選ぶKビューティー。おすすめは正直に、収益はきちんと開示します。",
+      "home.hero.cta1": "韓国旅行を見る",
+      "home.hero.cta2": "Kビューティーガイド",
+      "home.hero.meta1": "ソウル・釜山・済州・江陵",
+      "home.hero.meta2": "旅ピック{a}件・成分ノート{b}件",
+      "home.showcase.eyebrow": "ご覧になりたいテーマを",
+      "home.showcase.title": "韓国への、2つの入口。",
+      "home.showcase.travelKicker": "01 — 旅行",
+      "home.showcase.travelTitle": "韓国旅行",
+      "home.showcase.travelDesc":
+        "ソウル・釜山・済州・江陵の厳選した宿、ヘッドスパ、ツアー、eSIM。",
+      "home.showcase.travelCta": "旅行ページへ",
+      "home.showcase.travelAlt":
+        "夕暮れの静かな韓国の海辺の東屋と松",
+      "home.showcase.kbeautyKicker": "02 — Kビューティー",
+      "home.showcase.kbeautyTitle": "Kビューティー",
+      "home.showcase.kbeautyDesc": "成分から考えるスキンケアルーティンとエディトリアルガイド。",
+      "home.showcase.kbeautyCta": "ガイドを読む",
+      "home.showcase.kbeautyAlt":
+        "シャンパンゴールドの光に照らされた、黒い大理石の上のミニマルな美容液ボトル",
+      "home.featured.eyebrow": "注目の旅ピック",
+      "home.featured.title": "まずは、この3つから。",
+      "home.featured.lede":
+        "旅行ディレクトリから、今すぐ予約できる3つ。ボタンはすべて有効な提携リンク（#ad）です。",
+      "home.featured.all": "全{n}件のピックを見る",
 
       "hero.eyebrow": "毎日のスキンケアのために厳選した韓国コスメ",
       "hero.title1": "自分らしいつや肌を、",
@@ -505,7 +611,34 @@ window.KGG_I18N = {
       "trip.region.jeju": "済州",
       "trip.region.gangneung": "江陵",
 
-      "curate.eyebrow": "03 — 厳選のこだわり",
+      /* 各ページのバナーと「について」ページ */
+      "travel.eyebrow": "02 — 旅行",
+      "kbeauty.eyebrow": "03 — Kビューティー",
+      "kbeauty.title": "成分とルーティンのガイド",
+      "kbeauty.lede":
+        "韓国スキンケアの定番10品を、成分から読み解くエディトリアル。主な成分で処方を見比べ、洗う→整える→守るのシンプルな3ステップを組み立てられます。でたらめな価格も、作り話の口コミもありません。",
+      "about.eyebrow": "04 — について",
+      "about.lede":
+        "K-Glow Travel がおすすめを選ぶ基準、収益のしくみ、そして決して作り上げないことをまとめました。",
+      "about.curateEyebrow": "厳選のこだわり",
+      "about.disclosureEyebrow": "透明性について",
+      "about.disclosureTitle": "アフィリエイトとAI画像の開示",
+      "about.affiliateTitle": "アフィリエイトリンク（#ad 表示）",
+      "about.affiliateBody":
+        "当サイトの一部のリンクはアフィリエイトリンクです（主に Klook・Yesim の旅行ピックと、有効になったスキンケアのストアボタン）。報酬の対象となるリンクには #ad バッジを付け、rel=\"sponsored\" 付きで新しいタブで開きます。お客様の支払額が変わることはありません。",
+      "about.aiTitle": "AI生成のエディトリアル画像",
+      "about.aiBody":
+        "当サイトのエディトリアル写真（ヒーロー・ショーケース・旅カード）は、すべてこのサイトのためにAIで生成したイメージです。他サイトの画像を無断で借用・収集することはなく、ブランドロゴ・実在の人物の顔・透かしは使いません。雰囲気を伝えるイメージであり、特定の施設の実写ではないため、実際の客室や会場の写真は各提携ページでご確認ください。",
+      "about.noFakeTitle": "決してしないこと",
+      "about.noFakeBody":
+        "実際の価格・星評価・体験していない口コミの創作、偽の割引、提携していない相手との提携表記は一切しません。AI生成の画像は、このページで明記しています。",
+      "about.storesEyebrow": "地域別ガイド",
+      "about.storesTitle": "提携リンクの行き先",
+      "about.storesLede":
+        "表示されるストアは、Kビューティーページで選んだお届け地域によって変わります。旅行ピックは世界中どこからでも Klook と Yesim につながります。",
+      "about.storesIn": "利用できる地域",
+
+      "curate.eyebrow": "厳選のこだわり",
       "curate.title": "まず、正直であること。",
       "curate.c1t": "処方を第一に",
       "curate.c1p":
@@ -519,7 +652,7 @@ window.KGG_I18N = {
       "curate.note":
         '<strong>成分についての注意：</strong>主な成分は、各ブランドや販売店による一般的な説明をもとにしています。医療的な効能をうたうものではありません。処方が変更されることもあるため、使用前に全成分を確認し、パッチテストを行ってください。当サイトにはアフィリエイトリンクが含まれます。詳しくは<a href="#disclosure">アフィリエイト開示</a>をご覧ください。',
 
-      "faq.eyebrow": "04 — よくある質問",
+      "faq.eyebrow": "よくある質問",
       "faq.title": "よくある疑問に、まっすぐお答えします。",
       "faq.q1": "{{site}} で直接購入できますか？",
       "faq.a1":
@@ -542,7 +675,7 @@ window.KGG_I18N = {
 
       "footer.backTop": "ページ上部へ戻る",
       "footer.tagline":
-        "韓国スキンケアの、小さくて正直なセレクト。あなたの肌と、お住まいの地域へ発送できるストアに合わせて。",
+        "韓国スキンケアと韓国旅行の、小さくて正直なセレクト。あなたの肌と、お住まいの地域へ発送できるストアに合わせて。",
       "footer.disclosure":
         "アフィリエイト開示：当サイトはアフィリエイトとして、サイト内のリンク経由で対象の購入が行われた場合、お客様の追加負担なしで報酬を受け取ることがあります。",
       "footer.explore": "メニュー",
@@ -553,6 +686,7 @@ window.KGG_I18N = {
         'アフィリエイトリンクを含みます · <span class="inline-ad inline-ad-light">#ad</span>',
       "footer.copyrightTail": "。無断転載・複製を禁じます。",
       "footer.madeFor": "肌の好奇心が、どこにいても満たされますように。",
+      "footer.ai": "エディトリアル写真はAI生成です。",
 
       /* dynamic strings rendered by app.js */
       "count.all": "全{n}件を表示中",
@@ -566,10 +700,12 @@ window.KGG_I18N = {
       "card.shopAt": "購入先",
       "card.adTag": "#ad・アフィリエイトリンク",
       "card.priceNoteLive": "現在の価格・容量・在庫は各ストアのページでご確認ください。",
-      "card.priceNoteUnlinked": "この商品にはまだアフィリエイトリンクがありません。",
+      "card.priceNoteUnlinked": "エディトリアル掲載 — この商品にはまだ提携リンクがありません。",
       "card.adTitle": "アフィリエイトリンク — 購入により報酬を受け取ることがあります",
-      "editorial.title": "エディトリアル・ピック",
-      "editorial.sub": "パートナーリンク準備中 · 正規販売店でお求めください",
+      "editorial.title": "成分ノート",
+      "editorial.sub": "正規販売店でお求めください・全成分のご確認を",
+      "about.storesAria": "お届け地域ごとの提携ストア",
+      "about.storesListAria": "この地域で利用できるストア",
       "store.checkPrice": "価格を見る",
       "store.aria": "{store} — {product}の現在の価格を見る（新しいタブで開きます）"
     },

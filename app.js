@@ -27,9 +27,19 @@
   var TRIP_CATEGORIES = ["all", "stays", "spa", "tours", "esim"];
   var TRIP_REGIONS = ["all", "seoul", "busan", "jeju", "gangneung"];
 
+  var VIEWS = ["home", "travel", "kbeauty", "about"];
+  var LEGACY_ROUTES = {
+    edit: "kbeauty",
+    routine: "kbeauty",
+    trip: "travel",
+    curate: "about",
+    faq: "about"
+  };
+
   var state = {
     region: loadRegion(),
     lang: loadLang(),
+    route: "home",
     filter: "All",
     query: "",
     quiz: { skin: null, concern: null },
@@ -358,6 +368,92 @@
     renderRoutine();
     renderTripControls();
     renderTrip();
+    renderFeatured();
+    renderAboutStores();
+    updateHeroMeta();
+    applyRouteTitle();
+  }
+
+  /* ------------------------------------------------------------ hash routing */
+
+  function hashName() {
+    return String(window.location.hash || "")
+      .replace(/^#/, "")
+      .toLowerCase();
+  }
+
+  function routeFromHash() {
+    var h = hashName();
+    if (!h || h === "top") return "home";
+    if (VIEWS.indexOf(h) !== -1) return h;
+    if (LEGACY_ROUTES[h]) return LEGACY_ROUTES[h];
+    return null;
+  }
+
+  function showView(route) {
+    $$("[data-view]").forEach(function (el) {
+      el.hidden = el.getAttribute("data-view") !== route;
+    });
+    $$("[data-route]").forEach(function (link) {
+      if (link.getAttribute("data-route") === route) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    });
+    document.body.setAttribute("data-view", route);
+    state.route = route;
+  }
+
+  function applyRouteTitle() {
+    var route = state.route || "home";
+    var d = currentDict();
+    var meta = d.meta || {};
+    var titles = {
+      home: meta.title,
+      travel: meta.travelTitle,
+      kbeauty: meta.kbeautyTitle,
+      about: meta.aboutTitle
+    };
+    document.title = titles[route] || meta.title || cfg.siteName;
+  }
+
+  function scrollToTarget(el) {
+    if (!el) return;
+    var reduce =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    try {
+      el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    } catch (err) {
+      el.scrollIntoView();
+    }
+  }
+
+  function applyRoute() {
+    var h = hashName();
+    var route = routeFromHash();
+
+    if (route === null) {
+      /* In-page anchor such as the skip link or the footer disclosure */
+      var anchor = document.getElementById(h);
+      if (anchor) {
+        var owner = anchor.closest ? anchor.closest("[data-view]") : null;
+        if (owner && owner.hidden) showView(owner.getAttribute("data-view"));
+        scrollToTarget(anchor);
+      }
+      return;
+    }
+
+    showView(route);
+    applyRouteTitle();
+
+    /* Legacy section links (#edit, #routine, #faq…) open their new page and scroll to the block */
+    if (h && h !== route && LEGACY_ROUTES[h] && document.getElementById(h)) {
+      var target = document.getElementById(h);
+      window.setTimeout(function () {
+        scrollToTarget(target);
+      }, 60);
+      return;
+    }
+
+    window.scrollTo(0, 0);
   }
 
   /* ----------------------------------------------------------- region toggle */
@@ -551,6 +647,29 @@
     var featured = item.featured
       ? '<span class="trip-featured">' + esc(t("trip.featured")) + "</span>"
       : "";
+    var badges =
+      '<span class="trip-card-badges">' +
+      featured +
+      '<span class="trip-ad" title="' +
+      esc(t("trip.adTitle")) +
+      '">#ad</span>' +
+      '<span class="trip-partner">' +
+      esc(tripPartnerName(item.partner)) +
+      "</span>" +
+      "</span>";
+    var media = item.image
+      ? '<div class="trip-media">' +
+        '<img src="' +
+        esc(item.image) +
+        '" alt="' +
+        esc(text.title) +
+        '" width="1080" height="720" loading="lazy" decoding="async" />' +
+        badges +
+        '<span class="trip-num" aria-hidden="true">' +
+        esc(number) +
+        "</span>" +
+        "</div>"
+      : "";
 
     return (
       '<article class="trip-card" data-trip-card="' +
@@ -560,20 +679,16 @@
       '" data-region="' +
       esc(item.region) +
       '">' +
-      '<div class="trip-card-top">' +
-      '<span class="trip-num" aria-hidden="true">' +
-      esc(number) +
-      "</span>" +
-      '<span class="trip-card-badges">' +
-      featured +
-      '<span class="trip-ad" title="' +
-      esc(t("trip.adTitle")) +
-      '">#ad</span>' +
-      '<span class="trip-partner">' +
-      esc(tripPartnerName(item.partner)) +
-      "</span>" +
-      "</span>" +
-      "</div>" +
+      media +
+      '<div class="trip-body">' +
+      (item.image
+        ? ""
+        : '<div class="trip-card-top">' +
+          '<span class="trip-num" aria-hidden="true">' +
+          esc(number) +
+          "</span>" +
+          badges +
+          "</div>") +
       '<p class="trip-tag">' +
       esc(text.badge) +
       "</p>" +
@@ -598,6 +713,7 @@
       '">' +
       esc(text.cta) +
       "</a>" +
+      "</div>" +
       "</article>"
     );
   }
@@ -649,6 +765,72 @@
     state.trip.visible = TRIP_PAGE_SIZE;
     renderTripControls();
     renderTrip();
+  }
+
+  /* ------------------------------------------------- home featured & about */
+
+  function renderFeatured() {
+    var grid = $("#featured-travel-grid");
+    if (grid) {
+      var featured = tripItems()
+        .filter(function (item) {
+          return item.featured;
+        })
+        .slice(0, 3);
+      grid.innerHTML = featured
+        .map(function (item, index) {
+          return tripCardHtml(item, index);
+        })
+        .join("");
+    }
+    var all = $("#featured-all-label");
+    if (all) all.textContent = t("home.featured.all", { n: tripItems().length });
+  }
+
+  function updateHeroMeta() {
+    var el = $("#hero-meta-counts");
+    if (el) {
+      el.textContent = t("home.hero.meta2", {
+        a: tripItems().length,
+        b: cfg.products.length
+      });
+    }
+  }
+
+  function renderAboutStores() {
+    var wrap = $("#store-guide");
+    if (!wrap) return;
+    wrap.innerHTML = cfg.regions
+      .map(function (region) {
+        var info = regionInfo(region);
+        var stores = region.stores
+          .map(function (storeId) {
+            var store = cfg.stores[storeId];
+            if (!store) return "";
+            return (
+              '<li class="store-row"><span class="store-row-name">' +
+              esc(store.name) +
+              '</span><span class="store-row-note">' +
+              esc(storeNote(storeId, store)) +
+              "</span></li>"
+            );
+          })
+          .join("");
+        return (
+          '<article class="store-card">' +
+          '<span class="store-card-kicker">' +
+          esc(t("about.storesIn")) +
+          "</span>" +
+          '<h3 class="store-card-title">' +
+          esc(info.label) +
+          "</h3>" +
+          '<ul class="store-list">' +
+          stores +
+          "</ul>" +
+          "</article>"
+        );
+      })
+      .join("");
   }
 
   /* ------------------------------------------------------------ illustration */
@@ -818,8 +1000,7 @@
         ? '<div class="buy-head"><span>' + esc(t("card.shopAt")) + '</span><span class="ad-tag">' + esc(t("card.adTag")) + "</span></div>" +
           storeButtonsHtml(product) +
           '<p class="pcard-price-note">' + esc(t("card.priceNoteLive")) + "</p>"
-        : storeButtonsHtml(product) +
-          '<p class="pcard-price-note">' + esc(t("card.priceNoteUnlinked")) + "</p>") +
+        : storeButtonsHtml(product)) +
       "</div>" +
       "</div>" +
       "</article>"
@@ -1049,6 +1230,22 @@
   /* ------------------------------------------------------------------- wiring */
 
   function wireEvents() {
+    window.addEventListener("hashchange", function () {
+      applyRoute();
+    });
+
+    var nav = $("#main-nav");
+    if (nav) {
+      nav.addEventListener("click", function (event) {
+        var link = event.target.closest("a[data-route]");
+        if (!link) return;
+        if (link.getAttribute("data-route") === state.route) {
+          event.preventDefault();
+          window.scrollTo(0, 0);
+        }
+      });
+    }
+
     var toggle = $("#region-toggle");
     if (toggle) {
       toggle.addEventListener("click", function (event) {
@@ -1202,6 +1399,7 @@
     wireQuiz();
     wireEvents();
     applyLanguage(state.lang);
+    applyRoute();
     setupReveal();
 
     var year = $("#year");

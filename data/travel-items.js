@@ -17,6 +17,7 @@
        desc_en  / desc_ja  : 카드 설명 (가격·할인·가짜 리뷰 금지)
        cta_en   / cta_ja   : 버튼 문구
        url       : Travelpayouts 추적 링크 (klook.tpx.gr / yesim.tpx.gr)
+       image     : assets/editorial/ 아래 카드 비주얼 (AI 생성 이미지, 3:2)
        featured  : true | false  ("Featured" 배지 표시)
        addedDate : "YYYY-MM-DD"
    * Travelpayouts 링크는 파트너 ID 829623으로 발급된 링크만 넣으세요.
@@ -31,6 +32,7 @@ window.KGG_TRAVEL_ITEMS = [
      ---------------------------------------------------------------------- */
   {
     id: "seoul-stays",
+    image: "assets/editorial/trip-stays-seoul.jpg",
     category: "stays",
     region: "seoul",
     partner: "klook",
@@ -50,6 +52,7 @@ window.KGG_TRAVEL_ITEMS = [
   },
   {
     id: "seoul-spa",
+    image: "assets/editorial/trip-spa.jpg",
     category: "spa",
     region: "seoul",
     partner: "klook",
@@ -69,6 +72,7 @@ window.KGG_TRAVEL_ITEMS = [
   },
   {
     id: "korea-esim",
+    image: "assets/editorial/trip-esim.jpg",
     category: "esim",
     region: "all",
     partner: "yesim",
@@ -92,6 +96,7 @@ window.KGG_TRAVEL_ITEMS = [
      ---------------------------------------------------------------------- */
   {
     id: "seoul-arex",
+    image: "assets/editorial/trip-stays-seoul.jpg",
     category: "tours",
     region: "seoul",
     partner: "klook",
@@ -111,6 +116,7 @@ window.KGG_TRAVEL_ITEMS = [
   },
   {
     id: "busan-stays",
+    image: "assets/editorial/trip-busan.jpg",
     category: "stays",
     region: "busan",
     partner: "klook",
@@ -130,6 +136,7 @@ window.KGG_TRAVEL_ITEMS = [
   },
   {
     id: "jeju-stays",
+    image: "assets/editorial/trip-jeju.jpg",
     category: "stays",
     region: "jeju",
     partner: "klook",
@@ -149,6 +156,7 @@ window.KGG_TRAVEL_ITEMS = [
   },
   {
     id: "busan-sky-capsule",
+    image: "assets/editorial/trip-busan.jpg",
     category: "tours",
     region: "busan",
     partner: "klook",
@@ -168,6 +176,7 @@ window.KGG_TRAVEL_ITEMS = [
   },
   {
     id: "jeju-day-trips",
+    image: "assets/editorial/trip-jeju.jpg",
     category: "tours",
     region: "jeju",
     partner: "klook",
@@ -187,6 +196,7 @@ window.KGG_TRAVEL_ITEMS = [
   },
   {
     id: "seoul-personal-color",
+    image: "assets/editorial/card-kbeauty.jpg",
     category: "spa",
     region: "seoul",
     partner: "klook",
@@ -206,6 +216,7 @@ window.KGG_TRAVEL_ITEMS = [
   },
   {
     id: "gangneung-stays",
+    image: "assets/editorial/trip-gangneung.jpg",
     category: "stays",
     region: "gangneung",
     partner: "klook",
@@ -225,6 +236,7 @@ window.KGG_TRAVEL_ITEMS = [
   },
   {
     id: "gangneung-tours",
+    image: "assets/editorial/trip-gangneung.jpg",
     category: "tours",
     region: "gangneung",
     partner: "klook",
@@ -244,6 +256,7 @@ window.KGG_TRAVEL_ITEMS = [
   },
   {
     id: "seoul-hanbok",
+    image: "assets/editorial/trip-hanbok.jpg",
     category: "tours",
     region: "seoul",
     partner: "klook",
@@ -263,6 +276,7 @@ window.KGG_TRAVEL_ITEMS = [
   },
   {
     id: "seoul-tours",
+    image: "assets/editorial/hero-korea.jpg",
     category: "tours",
     region: "seoul",
     partner: "klook",
@@ -282,6 +296,7 @@ window.KGG_TRAVEL_ITEMS = [
   },
   {
     id: "korea-esim-klook",
+    image: "assets/editorial/trip-esim.jpg",
     category: "esim",
     region: "all",
     partner: "klook",
