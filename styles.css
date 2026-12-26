@@ -1,42 +1,55 @@
 /* ==========================================================================
    K-Glow Travel — Styles
-   Midnight Botanical · luxury dark apothecary theme
-   Obsidian / midnight plum base · champagne-gold hairlines · pearl text
+   Joseon ink · hanji ivory · bangjja brass · Goryeo celadon
+   Deep ink-black base (#0D0E11 / #131419) · warm hanji ivory text (#F2ECE0)
+   Muted forged-brass hairlines (#C9AA71) · restrained celadon accents (#6C8E86)
    ========================================================================== */
 
 :root {
-  --bg: #0d0c10;
-  --bg-deep: #08070a;
-  --bg-warm: #15131a;
-  --surface: #131218;
-  --surface-2: #1a1821;
-  --glass: rgba(24, 22, 31, 0.62);
-  --glass-strong: rgba(19, 18, 25, 0.86);
+  --bg: #0d0e11;
+  --bg-deep: #08090c;
+  --bg-warm: #14151a;
+  --surface: #131419;
+  --surface-2: #1a1c22;
+  --glass: rgba(20, 21, 26, 0.62);
+  --glass-strong: rgba(19, 20, 25, 0.86);
 
-  --ink: #f3eee6;
-  --ink-2: #cfc7ba;
-  --muted: #b3ab9f;
-  --faint: #9a9286;
+  /* Warm hanji ivory (washi paper) */
+  --ink: #f2ece0;
+  --ink-2: #cfc9bb;
+  --muted: #b2ab9b;
+  --faint: #999384;
 
-  --gold: #d4b483;
-  --gold-2: #e8cfa2;
-  --gold-deep: #b08c54;
-  --gold-soft: rgba(212, 180, 131, 0.12);
-  --gold-glow: rgba(212, 180, 131, 0.32);
+  /* Bangjja (forged brass) — warm, aged, never flashy */
+  --gold: #c9aa71;
+  --gold-2: #e2c992;
+  --gold-deep: #9d8252;
+  --gold-soft: rgba(201, 170, 113, 0.12);
+  --gold-glow: rgba(201, 170, 113, 0.32);
 
-  --line: rgba(212, 180, 131, 0.16);
-  --line-strong: rgba(212, 180, 131, 0.32);
+  /* Goryeo celadon jade — used only in tiny accents, badges and hairlines */
+  --celadon: #6c8e86;
+  --celadon-2: #93b3aa;
+  --celadon-deep: #4d6b64;
+  --celadon-soft: rgba(108, 142, 134, 0.14);
+  --celadon-line: rgba(108, 142, 134, 0.34);
+
+  --line: rgba(201, 170, 113, 0.16);
+  --line-strong: rgba(201, 170, 113, 0.32);
+
+  /* Hanok changho window lattice — a 1px mullion motif (SVG data URI, celadon) */
+  --lattice-motif: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='9' viewBox='0 0 56 9'%3E%3Cg fill='none' stroke='%236c8e86' stroke-width='0.7' stroke-opacity='0.8'%3E%3Cpath d='M1 4.5h54M14 0v9M28 0v9M42 0v9'/%3E%3C/g%3E%3C/svg%3E");
 
   /* Legacy accent names kept so component rules stay readable */
   --sage: #9db8a5;
-  --sage-dark: #e8cfa2;
-  --sage-soft: rgba(212, 180, 131, 0.12);
+  --sage-dark: #e2c992;
+  --sage-soft: rgba(201, 170, 113, 0.12);
   --rose: #c99a9e;
   --rose-dark: #e0b5b2;
   --rose-soft: rgba(201, 154, 158, 0.14);
-  --honey: #d4b483;
-  --honey-soft: rgba(212, 180, 131, 0.14);
-  --charcoal: #14121a;
+  --honey: #c9aa71;
+  --honey-soft: rgba(201, 170, 113, 0.14);
+  --charcoal: #12141a;
   --charcoal-2: #1f1c27;
 
   --radius-xl: 30px;
@@ -45,7 +58,7 @@
   --radius-sm: 12px;
   --shadow-sm: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 18px 44px -28px rgba(0, 0, 0, 0.85);
   --shadow-md: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 34px 70px -34px rgba(0, 0, 0, 0.95),
-    0 24px 60px -36px rgba(212, 180, 131, 0.28);
+    0 24px 60px -36px rgba(201, 170, 113, 0.28);
   --font-display: "Cormorant Garamond", "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", Georgia, "Times New Roman", serif;
   --font-sans: "Plus Jakarta Sans", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --container: 1200px;
@@ -81,7 +94,7 @@ body {
   position: relative;
 }
 
-/* Ambient moonlight: slow plum / emerald / amber auras behind the page */
+/* Ambient ink-wash: slow celadon / pine / hanji-amber auras behind the page */
 body::before {
   content: "";
   position: fixed;
@@ -89,9 +102,9 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(900px 640px at 88% -6%, rgba(118, 84, 128, 0.16), transparent 64%),
-    radial-gradient(820px 620px at -8% 16%, rgba(34, 92, 80, 0.18), transparent 64%),
-    radial-gradient(900px 720px at 50% 110%, rgba(128, 98, 60, 0.12), transparent 62%);
+    radial-gradient(900px 640px at 88% -6%, rgba(62, 98, 90, 0.15), transparent 64%),
+    radial-gradient(820px 620px at -8% 16%, rgba(48, 88, 80, 0.16), transparent 64%),
+    radial-gradient(900px 720px at 50% 110%, rgba(150, 120, 74, 0.10), transparent 62%);
 }
 
 img,
@@ -124,8 +137,8 @@ ul {
 }
 
 ::selection {
-  background: rgba(212, 180, 131, 0.32);
-  color: #fffaf0;
+  background: rgba(201, 170, 113, 0.32);
+  color: #fbf6ea;
 }
 
 :focus-visible {
@@ -165,9 +178,9 @@ ul {
    -------------------------------------------------------------------------- */
 
 .disclosure-bar {
-  background: linear-gradient(90deg, #09080b 0%, #16131b 50%, #09080b 100%);
+  background: linear-gradient(90deg, #090b0e 0%, #16131b 50%, #090b0e 100%);
   color: #e6dfd3;
-  border-bottom: 1px solid rgba(212, 180, 131, 0.2);
+  border-bottom: 1px solid rgba(201, 170, 113, 0.2);
 }
 
 .disclosure-inner {
@@ -207,9 +220,9 @@ ul {
 }
 
 .ad-pill-light {
-  background: rgba(212, 180, 131, 0.2);
+  background: rgba(201, 170, 113, 0.2);
   color: var(--gold-2);
-  box-shadow: inset 0 0 0 1px rgba(212, 180, 131, 0.35);
+  box-shadow: inset 0 0 0 1px rgba(201, 170, 113, 0.35);
 }
 
 /* --------------------------------------------------------------------------
@@ -248,7 +261,7 @@ ul {
   width: 38px;
   height: 38px;
   flex: none;
-  filter: drop-shadow(0 0 14px rgba(212, 180, 131, 0.28));
+  filter: drop-shadow(0 0 14px rgba(201, 170, 113, 0.28));
 }
 
 .brand-text {
@@ -354,9 +367,9 @@ ul {
 }
 
 .region-btn[aria-pressed="true"] {
-  background: linear-gradient(135deg, var(--gold-2) 0%, #c9a66f 60%, var(--gold-deep) 100%);
+  background: linear-gradient(135deg, var(--gold-2) 0%, #b89a63 60%, var(--gold-deep) 100%);
   color: #17130d;
-  box-shadow: 0 4px 16px -6px rgba(212, 180, 131, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  box-shadow: 0 4px 16px -6px rgba(201, 170, 113, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
 /* Language toggle (EN | 日本語) */
@@ -392,9 +405,9 @@ ul {
 }
 
 .lang-btn[aria-pressed="true"] {
-  background: linear-gradient(135deg, var(--gold-2) 0%, #c9a66f 60%, var(--gold-deep) 100%);
+  background: linear-gradient(135deg, var(--gold-2) 0%, #b89a63 60%, var(--gold-deep) 100%);
   color: #17130d;
-  box-shadow: 0 4px 16px -6px rgba(212, 180, 131, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  box-shadow: 0 4px 16px -6px rgba(201, 170, 113, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
 .lang-sep {
@@ -497,15 +510,15 @@ html[lang="ja"] .stamp-text {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--gold-2) 0%, #cfae78 52%, var(--gold-deep) 100%);
+  background: linear-gradient(135deg, var(--gold-2) 0%, #c2a56f 52%, var(--gold-deep) 100%);
   color: #17130d;
-  box-shadow: 0 14px 34px -16px rgba(212, 180, 131, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  box-shadow: 0 14px 34px -16px rgba(201, 170, 113, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.4);
 }
 
 .btn-primary:hover {
   color: #17130d;
   transform: translateY(-1px);
-  box-shadow: 0 18px 44px -16px rgba(232, 207, 162, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  box-shadow: 0 18px 44px -16px rgba(226, 201, 146, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
 .btn-ghost {
@@ -515,9 +528,9 @@ html[lang="ja"] .stamp-text {
 }
 
 .btn-ghost:hover {
-  border-color: rgba(212, 180, 131, 0.6);
+  border-color: rgba(201, 170, 113, 0.6);
   color: var(--gold-2);
-  box-shadow: 0 0 28px -10px rgba(212, 180, 131, 0.45);
+  box-shadow: 0 0 28px -10px rgba(201, 170, 113, 0.45);
   transform: translateY(-1px);
 }
 
@@ -563,11 +576,23 @@ html[lang="ja"] .stamp-text {
   position: relative;
   width: 36px;
   height: 1px;
-  background: linear-gradient(90deg, rgba(212, 180, 131, 0.05), var(--gold));
+  background: linear-gradient(90deg, rgba(201, 170, 113, 0.05), var(--gold));
   display: inline-block;
   flex: none;
 }
 
+/* A single changho mullion tick on the hairline — the whisper of a window frame */
+.eyebrow-line::before {
+  content: "";
+  position: absolute;
+  left: 10px;
+  top: -3px;
+  width: 1px;
+  height: 7px;
+  background: rgba(201, 170, 113, 0.6);
+}
+
+/* Restrained Goryeo celadon diamond at the tip */
 .eyebrow-line::after {
   content: "";
   position: absolute;
@@ -576,8 +601,8 @@ html[lang="ja"] .stamp-text {
   width: 5px;
   height: 5px;
   transform: rotate(45deg);
-  background: var(--gold-2);
-  box-shadow: 0 0 8px rgba(232, 207, 162, 0.7);
+  background: var(--celadon);
+  box-shadow: 0 0 8px rgba(108, 142, 134, 0.6);
 }
 
 .section {
@@ -586,6 +611,7 @@ html[lang="ja"] .stamp-text {
   scroll-margin-top: 90px;
 }
 
+/* Section rule: hairline with a tiny celadon changho lattice at its centre */
 .section::before {
   content: "";
   position: absolute;
@@ -593,8 +619,10 @@ html[lang="ja"] .stamp-text {
   left: 50%;
   transform: translateX(-50%);
   width: min(1180px, calc(100% - 48px));
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(212, 180, 131, 0.3) 50%, transparent);
+  height: 9px;
+  background:
+    var(--lattice-motif) center / 56px 9px no-repeat,
+    linear-gradient(90deg, transparent, rgba(201, 170, 113, 0.3) 50%, transparent) center / 100% 1px no-repeat;
   pointer-events: none;
 }
 
@@ -640,9 +668,9 @@ html[lang="ja"] .stamp-text {
   padding: 64px 0 56px;
   overflow: hidden;
   background:
-    radial-gradient(640px 460px at 78% 44%, rgba(232, 207, 162, 0.13) 0%, rgba(232, 207, 162, 0) 66%),
-    radial-gradient(560px 460px at 86% 2%, rgba(118, 84, 128, 0.26) 0%, rgba(118, 84, 128, 0) 66%),
-    radial-gradient(620px 480px at 0% 46%, rgba(34, 92, 80, 0.26) 0%, rgba(34, 92, 80, 0) 66%);
+    radial-gradient(640px 460px at 78% 44%, rgba(226, 201, 146, 0.13) 0%, rgba(226, 201, 146, 0) 66%),
+    radial-gradient(560px 460px at 86% 2%, rgba(62, 98, 90, 0.26) 0%, rgba(62, 98, 90, 0) 66%),
+    radial-gradient(620px 480px at 0% 46%, rgba(48, 88, 80, 0.26) 0%, rgba(48, 88, 80, 0) 66%);
 }
 
 .hero::before {
@@ -652,14 +680,14 @@ html[lang="ja"] .stamp-text {
   pointer-events: none;
   opacity: 0.55;
   background-image:
-    radial-gradient(1.4px 1.4px at 9% 18%, rgba(232, 207, 162, 0.7), transparent 60%),
-    radial-gradient(1px 1px at 22% 8%, rgba(232, 207, 162, 0.55), transparent 60%),
-    radial-gradient(1.2px 1.2px at 41% 14%, rgba(243, 238, 230, 0.45), transparent 60%),
-    radial-gradient(1px 1px at 57% 6%, rgba(232, 207, 162, 0.55), transparent 60%),
-    radial-gradient(1.6px 1.6px at 93% 26%, rgba(232, 207, 162, 0.65), transparent 60%),
-    radial-gradient(1px 1px at 69% 30%, rgba(243, 238, 230, 0.4), transparent 60%),
-    radial-gradient(1.2px 1.2px at 5% 62%, rgba(232, 207, 162, 0.45), transparent 60%),
-    radial-gradient(1px 1px at 96% 78%, rgba(232, 207, 162, 0.4), transparent 60%);
+    radial-gradient(1.4px 1.4px at 9% 18%, rgba(226, 201, 146, 0.7), transparent 60%),
+    radial-gradient(1px 1px at 22% 8%, rgba(226, 201, 146, 0.55), transparent 60%),
+    radial-gradient(1.2px 1.2px at 41% 14%, rgba(242, 236, 224, 0.45), transparent 60%),
+    radial-gradient(1px 1px at 57% 6%, rgba(226, 201, 146, 0.55), transparent 60%),
+    radial-gradient(1.6px 1.6px at 93% 26%, rgba(226, 201, 146, 0.65), transparent 60%),
+    radial-gradient(1px 1px at 69% 30%, rgba(242, 236, 224, 0.4), transparent 60%),
+    radial-gradient(1.2px 1.2px at 5% 62%, rgba(226, 201, 146, 0.45), transparent 60%),
+    radial-gradient(1px 1px at 96% 78%, rgba(226, 201, 146, 0.4), transparent 60%);
 }
 
 .hero-grid {
@@ -686,7 +714,7 @@ html[lang="ja"] .stamp-text {
   font-style: italic;
   font-weight: 300;
   letter-spacing: -0.02em;
-  background: linear-gradient(100deg, #f6e7c8 0%, var(--gold) 45%, #b9965f 100%);
+  background: linear-gradient(100deg, #f1e3c6 0%, var(--gold) 45%, #a98a55 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -730,12 +758,12 @@ html[lang="ja"] .stamp-text {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: rgba(212, 180, 131, 0.12);
-  border: 1px solid rgba(212, 180, 131, 0.35);
+  background: rgba(201, 170, 113, 0.12);
+  border: 1px solid rgba(201, 170, 113, 0.35);
   color: var(--gold-2);
   font-size: 9px;
   font-weight: 700;
-  box-shadow: 0 0 12px -4px rgba(212, 180, 131, 0.5);
+  box-shadow: 0 0 12px -4px rgba(201, 170, 113, 0.5);
 }
 
 .hero-visual {
@@ -746,8 +774,8 @@ html[lang="ja"] .stamp-text {
   position: relative;
   border-radius: var(--radius-xl);
   overflow: hidden;
-  box-shadow: 0 40px 90px -40px rgba(0, 0, 0, 0.95), 0 0 80px -30px rgba(212, 180, 131, 0.3);
-  border: 1px solid rgba(212, 180, 131, 0.32);
+  box-shadow: 0 40px 90px -40px rgba(0, 0, 0, 0.95), 0 0 80px -30px rgba(201, 170, 113, 0.3);
+  border: 1px solid rgba(201, 170, 113, 0.32);
   aspect-ratio: 5 / 4;
   background: #0a090d;
 }
@@ -756,7 +784,7 @@ html[lang="ja"] .stamp-text {
   content: "";
   position: absolute;
   inset: 10px;
-  border: 1px solid rgba(212, 180, 131, 0.22);
+  border: 1px solid rgba(201, 170, 113, 0.22);
   border-radius: calc(var(--radius-xl) - 10px);
   z-index: 2;
   pointer-events: none;
@@ -775,8 +803,8 @@ html[lang="ja"] .stamp-text {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(8, 7, 10, 0) 58%, rgba(8, 7, 10, 0.6) 100%),
-    linear-gradient(90deg, rgba(8, 7, 10, 0.32) 0%, rgba(8, 7, 10, 0) 32%);
+    linear-gradient(180deg, rgba(8, 9, 12, 0) 58%, rgba(8, 9, 12, 0.6) 100%),
+    linear-gradient(90deg, rgba(8, 9, 12, 0.32) 0%, rgba(8, 9, 12, 0) 32%);
   pointer-events: none;
 }
 
@@ -788,10 +816,10 @@ html[lang="ja"] .stamp-text {
   display: flex;
   align-items: center;
   gap: 11px;
-  background: rgba(13, 12, 17, 0.72);
+  background: rgba(13, 14, 18, 0.72);
   -webkit-backdrop-filter: blur(14px) saturate(130%);
   backdrop-filter: blur(14px) saturate(130%);
-  border: 1px solid rgba(212, 180, 131, 0.3);
+  border: 1px solid rgba(201, 170, 113, 0.3);
   border-radius: 16px;
   padding: 11px 16px;
   box-shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.9);
@@ -820,7 +848,7 @@ html[lang="ja"] .stamp-text {
   flex: none;
   border-radius: 50%;
   background: var(--gold-2);
-  box-shadow: 0 0 0 4px rgba(212, 180, 131, 0.16), 0 0 12px rgba(232, 207, 162, 0.8);
+  box-shadow: 0 0 0 4px rgba(201, 170, 113, 0.16), 0 0 12px rgba(226, 201, 146, 0.8);
 }
 
 .hero-stamp {
@@ -830,7 +858,7 @@ html[lang="ja"] .stamp-text {
   width: 96px;
   height: 96px;
   z-index: 4;
-  filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 16px rgba(212, 180, 131, 0.25));
+  filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 16px rgba(201, 170, 113, 0.25));
   animation: stamp-spin 60s linear infinite;
 }
 
@@ -871,7 +899,7 @@ html[lang="ja"] .stamp-text {
 
 .chip {
   appearance: none;
-  border: 1px solid rgba(212, 180, 131, 0.22);
+  border: 1px solid rgba(201, 170, 113, 0.22);
   background: rgba(255, 255, 255, 0.03);
   color: var(--ink-2);
   font-size: 12.5px;
@@ -886,17 +914,17 @@ html[lang="ja"] .stamp-text {
 }
 
 .chip:hover {
-  border-color: rgba(212, 180, 131, 0.55);
+  border-color: rgba(201, 170, 113, 0.55);
   color: var(--ink);
-  background: rgba(212, 180, 131, 0.07);
+  background: rgba(201, 170, 113, 0.07);
 }
 
 .chip[aria-pressed="true"] {
-  background: linear-gradient(135deg, var(--gold-2) 0%, #cfae78 55%, var(--gold-deep) 100%);
+  background: linear-gradient(135deg, var(--gold-2) 0%, #c2a56f 55%, var(--gold-deep) 100%);
   border-color: transparent;
   color: #17130d;
   font-weight: 600;
-  box-shadow: 0 10px 26px -14px rgba(212, 180, 131, 0.75);
+  box-shadow: 0 10px 26px -14px rgba(201, 170, 113, 0.75);
 }
 
 .search-row {
@@ -926,7 +954,7 @@ html[lang="ja"] .stamp-text {
 
 .search-field input {
   width: 100%;
-  border: 1px solid rgba(212, 180, 131, 0.22);
+  border: 1px solid rgba(201, 170, 113, 0.22);
   background: rgba(255, 255, 255, 0.035);
   border-radius: 999px;
   padding: 11px 18px 11px 44px;
@@ -941,14 +969,14 @@ html[lang="ja"] .stamp-text {
 }
 
 .search-field input:hover {
-  border-color: rgba(212, 180, 131, 0.4);
+  border-color: rgba(201, 170, 113, 0.4);
 }
 
 .search-field input:focus {
   outline: none;
-  border-color: rgba(212, 180, 131, 0.7);
+  border-color: rgba(201, 170, 113, 0.7);
   background: rgba(255, 255, 255, 0.05);
-  box-shadow: 0 0 0 4px rgba(212, 180, 131, 0.14);
+  box-shadow: 0 0 0 4px rgba(201, 170, 113, 0.14);
 }
 
 .result-count {
@@ -966,9 +994,9 @@ html[lang="ja"] .stamp-text {
   padding: 15px 18px;
   margin-bottom: 8px;
   border-radius: 16px;
-  border: 1px solid rgba(212, 180, 131, 0.2);
+  border: 1px solid rgba(201, 170, 113, 0.2);
   background:
-    linear-gradient(120deg, rgba(30, 52, 45, 0.6) 0%, rgba(24, 22, 32, 0.7) 55%, rgba(38, 28, 44, 0.55) 100%);
+    linear-gradient(120deg, rgba(36, 56, 52, 0.6) 0%, rgba(24, 22, 32, 0.7) 55%, rgba(30, 34, 36, 0.55) 100%);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   color: #d2dbd2;
@@ -981,8 +1009,8 @@ html[lang="ja"] .stamp-text {
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: rgba(212, 180, 131, 0.12);
-  border: 1px solid rgba(212, 180, 131, 0.3);
+  background: rgba(201, 170, 113, 0.12);
+  border: 1px solid rgba(201, 170, 113, 0.3);
   color: var(--gold-2);
 }
 
@@ -1015,10 +1043,10 @@ html[lang="ja"] .stamp-text {
 
 .pcard {
   position: relative;
-  background: linear-gradient(168deg, rgba(31, 28, 38, 0.86) 0%, rgba(19, 18, 25, 0.9) 55%, rgba(14, 13, 18, 0.94) 100%);
+  background: linear-gradient(168deg, rgba(31, 28, 38, 0.86) 0%, rgba(19, 18, 25, 0.9) 55%, rgba(14, 15, 19, 0.94) 100%);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
-  border: 1px solid rgba(212, 180, 131, 0.16);
+  border: 1px solid rgba(201, 170, 113, 0.16);
   border-radius: var(--radius-lg);
   overflow: hidden;
   display: flex;
@@ -1041,7 +1069,7 @@ html[lang="ja"] .stamp-text {
   right: 10%;
   top: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(232, 207, 162, 0.55), transparent);
+  background: linear-gradient(90deg, transparent, rgba(226, 201, 146, 0.55), transparent);
   opacity: 0;
   transition: opacity 0.35s ease;
   z-index: 2;
@@ -1050,8 +1078,8 @@ html[lang="ja"] .stamp-text {
 
 .pcard:hover {
   transform: translateY(-4px);
-  border-color: rgba(212, 180, 131, 0.42);
-  box-shadow: 0 0 0 1px rgba(212, 180, 131, 0.1), 0 26px 60px -30px rgba(212, 180, 131, 0.32),
+  border-color: rgba(201, 170, 113, 0.42);
+  box-shadow: 0 0 0 1px rgba(201, 170, 113, 0.1), 0 26px 60px -30px rgba(201, 170, 113, 0.32),
     0 34px 70px -32px rgba(0, 0, 0, 0.95);
 }
 
@@ -1063,7 +1091,7 @@ html[lang="ja"] .stamp-text {
   position: relative;
   aspect-ratio: 3 / 2;
   overflow: hidden;
-  background: #121118;
+  background: #121419;
 }
 
 .pcard-art::before {
@@ -1073,10 +1101,10 @@ html[lang="ja"] .stamp-text {
   z-index: 1;
   background: linear-gradient(
     180deg,
-    rgba(8, 7, 10, 0.55) 0%,
-    rgba(8, 7, 10, 0) 34%,
-    rgba(8, 7, 10, 0) 58%,
-    rgba(8, 7, 10, 0.62) 100%
+    rgba(8, 9, 12, 0.55) 0%,
+    rgba(8, 9, 12, 0) 34%,
+    rgba(8, 9, 12, 0) 58%,
+    rgba(8, 9, 12, 0.62) 100%
   );
   pointer-events: none;
 }
@@ -1099,7 +1127,7 @@ html[lang="ja"] .stamp-text {
   z-index: 2;
   left: 14px;
   top: 14px;
-  background: rgba(13, 12, 17, 0.68);
+  background: rgba(13, 14, 18, 0.68);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   color: var(--gold-2);
@@ -1109,7 +1137,7 @@ html[lang="ja"] .stamp-text {
   text-transform: uppercase;
   padding: 5px 10px;
   border-radius: 999px;
-  border: 1px solid rgba(212, 180, 131, 0.32);
+  border: 1px solid rgba(201, 170, 113, 0.32);
 }
 
 .pcard-ad {
@@ -1117,7 +1145,7 @@ html[lang="ja"] .stamp-text {
   z-index: 2;
   right: 14px;
   top: 14px;
-  background: rgba(13, 12, 17, 0.68);
+  background: rgba(13, 14, 18, 0.68);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   color: var(--gold);
@@ -1126,7 +1154,7 @@ html[lang="ja"] .stamp-text {
   letter-spacing: 0.14em;
   padding: 5px 9px;
   border-radius: 999px;
-  border: 1px solid rgba(212, 180, 131, 0.4);
+  border: 1px solid rgba(201, 170, 113, 0.4);
 }
 
 .pcard-body {
@@ -1164,9 +1192,9 @@ html[lang="ja"] .stamp-text {
 .pcard-best {
   font-size: 12px;
   line-height: 1.52;
-  color: #b3ab9f;
+  color: #b2ab9b;
   background: rgba(255, 255, 255, 0.035);
-  border: 1px solid rgba(212, 180, 131, 0.12);
+  border: 1px solid rgba(201, 170, 113, 0.12);
   border-radius: 10px;
   padding: 8px 11px;
   margin-bottom: 15px;
@@ -1216,14 +1244,14 @@ html[lang="ja"] .stamp-text {
 
 .chip-skin {
   background: transparent;
-  border: 1px solid rgba(212, 180, 131, 0.22);
+  border: 1px solid rgba(201, 170, 113, 0.22);
   color: var(--ink-2);
 }
 
 .pcard-buy {
   margin-top: auto;
   padding-top: 15px;
-  border-top: 1px dashed rgba(212, 180, 131, 0.24);
+  border-top: 1px dashed rgba(201, 170, 113, 0.24);
 }
 
 .buy-head {
@@ -1256,9 +1284,9 @@ html[lang="ja"] .stamp-text {
   gap: 10px;
   padding: 10px 14px;
   border-radius: 12px;
-  border: 1px solid rgba(212, 180, 131, 0.22);
+  border: 1px solid rgba(201, 170, 113, 0.22);
   background: rgba(255, 255, 255, 0.03);
-  color: #ece5da;
+  color: #ece6d9;
   text-decoration: none;
   font-size: 12.5px;
   font-weight: 600;
@@ -1268,25 +1296,25 @@ html[lang="ja"] .stamp-text {
 }
 
 .store-btn:hover {
-  border-color: rgba(212, 180, 131, 0.6);
-  background: rgba(212, 180, 131, 0.08);
+  border-color: rgba(201, 170, 113, 0.6);
+  background: rgba(201, 170, 113, 0.08);
   color: #fff8ea;
   transform: translateY(-1px);
-  box-shadow: 0 0 24px -12px rgba(212, 180, 131, 0.55);
+  box-shadow: 0 0 24px -12px rgba(201, 170, 113, 0.55);
 }
 
 .store-btn--primary {
-  background: linear-gradient(135deg, var(--gold-2) 0%, #cfae78 55%, var(--gold-deep) 100%);
+  background: linear-gradient(135deg, var(--gold-2) 0%, #c2a56f 55%, var(--gold-deep) 100%);
   border-color: transparent;
   color: #17130d;
-  box-shadow: 0 10px 26px -16px rgba(212, 180, 131, 0.7);
+  box-shadow: 0 10px 26px -16px rgba(201, 170, 113, 0.7);
 }
 
 .store-btn--primary:hover {
-  background: linear-gradient(135deg, #f3dfb8 0%, #d8b985 55%, #bd9a63 100%);
+  background: linear-gradient(135deg, #f3dfb8 0%, #d8b985 55%, #ad8e58 100%);
   border-color: transparent;
   color: #17130d;
-  box-shadow: 0 12px 30px -14px rgba(232, 207, 162, 0.8);
+  box-shadow: 0 12px 30px -14px rgba(226, 201, 146, 0.8);
 }
 
 .store-btn-label {
@@ -1302,7 +1330,7 @@ html[lang="ja"] .stamp-text {
   border-radius: 50%;
   background: var(--gold);
   flex: none;
-  box-shadow: 0 0 8px rgba(212, 180, 131, 0.8);
+  box-shadow: 0 0 8px rgba(201, 170, 113, 0.8);
 }
 
 .store-btn--primary .store-btn-dot {
@@ -1333,9 +1361,9 @@ html[lang="ja"] .stamp-text {
   gap: 11px;
   padding: 11px 14px;
   border-radius: 12px;
-  border: 1px solid rgba(212, 180, 131, 0.26);
-  background: linear-gradient(135deg, rgba(212, 180, 131, 0.11) 0%, rgba(255, 255, 255, 0.02) 100%);
-  color: #ece5da;
+  border: 1px solid rgba(201, 170, 113, 0.26);
+  background: linear-gradient(135deg, rgba(201, 170, 113, 0.11) 0%, rgba(255, 255, 255, 0.02) 100%);
+  color: #ece6d9;
   cursor: default;
   user-select: none;
 }
@@ -1347,8 +1375,8 @@ html[lang="ja"] .stamp-text {
   display: grid;
   place-items: center;
   border-radius: 50%;
-  border: 1px solid rgba(212, 180, 131, 0.4);
-  background: rgba(212, 180, 131, 0.1);
+  border: 1px solid rgba(201, 170, 113, 0.4);
+  background: rgba(201, 170, 113, 0.1);
   color: var(--gold-2);
   font-size: 11px;
   line-height: 1;
@@ -1397,7 +1425,7 @@ html[lang="ja"] .stamp-text {
 
 .pcard-price-note {
   font-size: 10.5px;
-  color: #9a9286;
+  color: #999384;
   line-height: 1.45;
   margin-top: 8px;
 }
@@ -1410,12 +1438,12 @@ html[lang="ja"] .stamp-text {
   --art-blob: #1d3a30;
   --art-ring: #8a7448;
   --art-body: #efe8d8;
-  --art-stroke: #d4b483;
+  --art-stroke: #c9aa71;
   --art-cap: #dcc59a;
   --art-cap-dark: #a98b5c;
   --art-label: #17151c;
-  --art-ink: #e8cfa2;
-  --art-accent: #d4b483;
+  --art-ink: #e2c992;
+  --art-accent: #c9aa71;
   --art-shadow: #05070a;
   --art-glow: rgba(120, 178, 152, 0.2);
 }
@@ -1426,12 +1454,12 @@ html[lang="ja"] .stamp-text {
   --art-blob: #1a3045;
   --art-ring: #7f8296;
   --art-body: #eee9dd;
-  --art-stroke: #d4b483;
+  --art-stroke: #c9aa71;
   --art-cap: #d9c49b;
   --art-cap-dark: #a58c62;
   --art-label: #14161d;
-  --art-ink: #e8cfa2;
-  --art-accent: #d4b483;
+  --art-ink: #e2c992;
+  --art-accent: #c9aa71;
   --art-shadow: #04070b;
   --art-glow: rgba(122, 162, 200, 0.2);
 }
@@ -1440,14 +1468,14 @@ html[lang="ja"] .stamp-text {
 .routine-step[data-palette="honey"] {
   --art-bg: #17110a;
   --art-blob: #3a2a12;
-  --art-ring: #c09a5e;
+  --art-ring: #b08e55;
   --art-body: #f4ead6;
   --art-stroke: #d9b476;
-  --art-cap: #e0c592;
-  --art-cap-dark: #b08a4c;
+  --art-cap: #dcc28c;
+  --art-cap-dark: #9e8048;
   --art-label: #1a130c;
   --art-ink: #f0d7a4;
-  --art-accent: #e8cfa2;
+  --art-accent: #e2c992;
   --art-shadow: #080502;
   --art-glow: rgba(224, 178, 100, 0.24);
 }
@@ -1458,7 +1486,7 @@ html[lang="ja"] .stamp-text {
   --art-blob: #3a1e2b;
   --art-ring: #a37b7f;
   --art-body: #f2e9df;
-  --art-stroke: #d4b483;
+  --art-stroke: #c9aa71;
   --art-cap: #e0c7bd;
   --art-cap-dark: #a87a7a;
   --art-label: #1a1116;
@@ -1478,8 +1506,8 @@ html[lang="ja"] .stamp-text {
   --art-cap: #d3c4a8;
   --art-cap-dark: #9c8f78;
   --art-label: #14151a;
-  --art-ink: #e8cfa2;
-  --art-accent: #d4b483;
+  --art-ink: #e2c992;
+  --art-accent: #c9aa71;
   --art-shadow: #050609;
   --art-glow: rgba(150, 166, 190, 0.18);
 }
@@ -1490,12 +1518,12 @@ html[lang="ja"] .stamp-text {
   --art-blob: #322b1c;
   --art-ring: #97825a;
   --art-body: #f1e8d5;
-  --art-stroke: #d4b483;
+  --art-stroke: #c9aa71;
   --art-cap: #ddc99f;
   --art-cap-dark: #a98f60;
   --art-label: #18140e;
   --art-ink: #edd5a8;
-  --art-accent: #e0c592;
+  --art-accent: #dcc28c;
   --art-shadow: #070503;
   --art-glow: rgba(206, 178, 124, 0.2);
 }
@@ -1513,7 +1541,7 @@ html[lang="ja"] .stamp-text {
 .empty-state {
   margin-top: 24px;
   background: rgba(255, 255, 255, 0.03);
-  border: 1px dashed rgba(212, 180, 131, 0.32);
+  border: 1px dashed rgba(201, 170, 113, 0.32);
   border-radius: var(--radius-lg);
   padding: 48px 24px;
   text-align: center;
@@ -1526,8 +1554,8 @@ html[lang="ja"] .stamp-text {
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background: rgba(212, 180, 131, 0.1);
-  border: 1px solid rgba(212, 180, 131, 0.25);
+  background: rgba(201, 170, 113, 0.1);
+  border: 1px solid rgba(201, 170, 113, 0.25);
   color: var(--gold);
   margin-bottom: 12px;
 }
@@ -1567,12 +1595,12 @@ html[lang="ja"] .stamp-text {
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(520px 340px at 96% 0%, rgba(118, 84, 128, 0.24) 0%, rgba(118, 84, 128, 0) 62%),
-    radial-gradient(520px 340px at 0% 100%, rgba(34, 92, 80, 0.26) 0%, rgba(34, 92, 80, 0) 62%),
+    radial-gradient(520px 340px at 96% 0%, rgba(62, 98, 90, 0.24) 0%, rgba(62, 98, 90, 0) 62%),
+    radial-gradient(520px 340px at 0% 100%, rgba(48, 88, 80, 0.26) 0%, rgba(48, 88, 80, 0) 62%),
     linear-gradient(155deg, rgba(29, 26, 37, 0.9) 0%, rgba(13, 16, 18, 0.92) 100%);
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
-  border: 1px solid rgba(212, 180, 131, 0.22);
+  border: 1px solid rgba(201, 170, 113, 0.22);
   border-radius: var(--radius-xl);
   padding: clamp(22px, 4.2vw, 50px);
   box-shadow: 0 40px 90px -50px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.05);
@@ -1585,7 +1613,7 @@ html[lang="ja"] .stamp-text {
   right: 8%;
   top: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(232, 207, 162, 0.55), transparent);
+  background: linear-gradient(90deg, transparent, rgba(226, 201, 146, 0.55), transparent);
   pointer-events: none;
 }
 
@@ -1603,10 +1631,10 @@ html[lang="ja"] .stamp-text {
 }
 
 .quiz-panel {
-  background: rgba(12, 11, 16, 0.55);
+  background: rgba(12, 13, 17, 0.55);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
-  border: 1px solid rgba(212, 180, 131, 0.16);
+  border: 1px solid rgba(201, 170, 113, 0.16);
   border-radius: 22px;
   padding: 22px;
   display: flex;
@@ -1626,14 +1654,14 @@ html[lang="ja"] .stamp-text {
   width: 27px;
   height: 27px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--gold-2), #c9a66f 60%, var(--gold-deep));
+  background: linear-gradient(135deg, var(--gold-2), #b89a63 60%, var(--gold-deep));
   color: #17130d;
   font-family: var(--font-display);
   font-size: 14px;
   font-weight: 600;
   display: grid;
   place-items: center;
-  box-shadow: 0 0 16px -4px rgba(212, 180, 131, 0.55);
+  box-shadow: 0 0 16px -4px rgba(201, 170, 113, 0.55);
 }
 
 .quiz-step h3 {
@@ -1658,22 +1686,22 @@ html[lang="ja"] .stamp-text {
   text-align: left;
   padding: 10px 12px;
   border-radius: 13px;
-  border: 1px solid rgba(212, 180, 131, 0.18);
+  border: 1px solid rgba(201, 170, 113, 0.18);
   background: rgba(255, 255, 255, 0.03);
   cursor: pointer;
   transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
 .quiz-option:hover {
-  border-color: rgba(212, 180, 131, 0.5);
-  background: rgba(212, 180, 131, 0.06);
+  border-color: rgba(201, 170, 113, 0.5);
+  background: rgba(201, 170, 113, 0.06);
   transform: translateY(-1px);
 }
 
 .quiz-option[aria-pressed="true"] {
-  border-color: rgba(212, 180, 131, 0.75);
-  background: linear-gradient(135deg, rgba(212, 180, 131, 0.2) 0%, rgba(212, 180, 131, 0.07) 100%);
-  box-shadow: inset 0 0 0 1px rgba(212, 180, 131, 0.45), 0 0 26px -14px rgba(232, 207, 162, 0.7);
+  border-color: rgba(201, 170, 113, 0.75);
+  background: linear-gradient(135deg, rgba(201, 170, 113, 0.2) 0%, rgba(201, 170, 113, 0.07) 100%);
+  box-shadow: inset 0 0 0 1px rgba(201, 170, 113, 0.45), 0 0 26px -14px rgba(226, 201, 146, 0.7);
 }
 
 .quiz-option-title {
@@ -1689,10 +1717,10 @@ html[lang="ja"] .stamp-text {
 }
 
 .routine-result {
-  background: linear-gradient(172deg, rgba(23, 21, 29, 0.9) 0%, rgba(13, 12, 17, 0.94) 100%);
+  background: linear-gradient(172deg, rgba(23, 21, 29, 0.9) 0%, rgba(13, 14, 18, 0.94) 100%);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
-  border: 1px solid rgba(212, 180, 131, 0.2);
+  border: 1px solid rgba(201, 170, 113, 0.2);
   border-radius: 22px;
   padding: 22px;
   min-height: 320px;
@@ -1715,11 +1743,11 @@ html[lang="ja"] .stamp-text {
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background: rgba(212, 180, 131, 0.1);
-  border: 1px solid rgba(212, 180, 131, 0.32);
+  background: rgba(201, 170, 113, 0.1);
+  border: 1px solid rgba(201, 170, 113, 0.32);
   color: var(--gold-2);
   margin-bottom: 14px;
-  box-shadow: 0 0 24px -8px rgba(212, 180, 131, 0.5);
+  box-shadow: 0 0 24px -8px rgba(201, 170, 113, 0.5);
 }
 
 .result-placeholder-icon svg {
@@ -1744,7 +1772,7 @@ html[lang="ja"] .stamp-text {
 
 .result-head {
   padding-bottom: 14px;
-  border-bottom: 1px solid rgba(212, 180, 131, 0.16);
+  border-bottom: 1px solid rgba(201, 170, 113, 0.16);
   margin-bottom: 4px;
 }
 
@@ -1778,14 +1806,14 @@ html[lang="ja"] .stamp-text {
   font-weight: 600;
   color: var(--ink-2);
   background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(212, 180, 131, 0.18);
+  border: 1px solid rgba(201, 170, 113, 0.18);
   padding: 4px 10px;
   border-radius: 999px;
 }
 
 .result-tag--focus {
-  background: rgba(212, 180, 131, 0.14);
-  border-color: rgba(212, 180, 131, 0.42);
+  background: rgba(201, 170, 113, 0.14);
+  border-color: rgba(201, 170, 113, 0.42);
   color: var(--gold-2);
 }
 
@@ -1793,7 +1821,7 @@ html[lang="ja"] .stamp-text {
   display: flex;
   gap: 14px;
   padding: 16px 0;
-  border-top: 1px solid rgba(212, 180, 131, 0.13);
+  border-top: 1px solid rgba(201, 170, 113, 0.13);
 }
 
 .routine-step:first-of-type {
@@ -1813,15 +1841,15 @@ html[lang="ja"] .stamp-text {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: var(--art-bg, rgba(212, 180, 131, 0.1));
-  border: 1px solid var(--art-ring, rgba(212, 180, 131, 0.4));
+  background: var(--art-bg, rgba(201, 170, 113, 0.1));
+  border: 1px solid var(--art-ring, rgba(201, 170, 113, 0.4));
   color: var(--art-ink, var(--gold-2));
   font-family: var(--font-display);
   font-size: 16px;
   font-weight: 500;
   display: grid;
   place-items: center;
-  box-shadow: 0 0 18px -8px rgba(212, 180, 131, 0.65);
+  box-shadow: 0 0 18px -8px rgba(201, 170, 113, 0.65);
 }
 
 .step-thumb {
@@ -1829,8 +1857,8 @@ html[lang="ja"] .stamp-text {
   height: 28px;
   border-radius: 8px;
   overflow: hidden;
-  background: #121118;
-  border: 1px solid rgba(212, 180, 131, 0.25);
+  background: #121419;
+  border: 1px solid rgba(201, 170, 113, 0.25);
 }
 
 .step-thumb img {
@@ -1900,7 +1928,7 @@ html[lang="ja"] .stamp-text {
   padding: 12px 15px;
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.035);
-  border: 1px solid rgba(212, 180, 131, 0.14);
+  border: 1px solid rgba(201, 170, 113, 0.14);
   font-size: 12px;
   line-height: 1.6;
   color: var(--muted);
@@ -1927,7 +1955,7 @@ html[lang="ja"] .stamp-text {
   background: linear-gradient(168deg, rgba(31, 28, 38, 0.78) 0%, rgba(16, 15, 21, 0.88) 100%);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
-  border: 1px solid rgba(212, 180, 131, 0.16);
+  border: 1px solid rgba(201, 170, 113, 0.16);
   border-radius: var(--radius-lg);
   padding: 28px 26px 26px;
   box-shadow: var(--shadow-sm);
@@ -1937,8 +1965,8 @@ html[lang="ja"] .stamp-text {
 
 .curate-card:hover {
   transform: translateY(-3px);
-  border-color: rgba(212, 180, 131, 0.4);
-  box-shadow: 0 26px 60px -32px rgba(212, 180, 131, 0.28), 0 30px 70px -34px rgba(0, 0, 0, 0.9);
+  border-color: rgba(201, 170, 113, 0.4);
+  box-shadow: 0 26px 60px -32px rgba(201, 170, 113, 0.28), 0 30px 70px -34px rgba(0, 0, 0, 0.9);
 }
 
 .curate-num {
@@ -1969,7 +1997,7 @@ html[lang="ja"] .stamp-text {
 }
 
 .curate-card:nth-child(3)::before {
-  background: radial-gradient(circle at 50% 50%, rgba(212, 180, 131, 0.38) 0%, rgba(212, 180, 131, 0) 70%);
+  background: radial-gradient(circle at 50% 50%, rgba(201, 170, 113, 0.38) 0%, rgba(201, 170, 113, 0) 70%);
 }
 
 .curate-card h3 {
@@ -1994,7 +2022,7 @@ html[lang="ja"] .stamp-text {
   line-height: 1.68;
   color: var(--muted);
   background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(212, 180, 131, 0.14);
+  border: 1px solid rgba(201, 170, 113, 0.14);
   border-radius: var(--radius);
   padding: 15px 19px;
   max-width: 980px;
@@ -2024,10 +2052,10 @@ html[lang="ja"] .stamp-text {
   position: relative;
   display: flex;
   flex-direction: column;
-  background: linear-gradient(168deg, rgba(31, 28, 38, 0.82) 0%, rgba(14, 13, 18, 0.94) 100%);
+  background: linear-gradient(168deg, rgba(31, 28, 38, 0.82) 0%, rgba(14, 15, 19, 0.94) 100%);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
-  border: 1px solid rgba(212, 180, 131, 0.18);
+  border: 1px solid rgba(201, 170, 113, 0.18);
   border-radius: var(--radius-lg);
   padding: 26px 26px 24px;
   box-shadow: var(--shadow-sm);
@@ -2040,7 +2068,7 @@ html[lang="ja"] .stamp-text {
   position: absolute;
   inset: 0 0 auto 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(232, 207, 162, 0.65), transparent);
+  background: linear-gradient(90deg, transparent, rgba(226, 201, 146, 0.65), transparent);
   opacity: 0.7;
   pointer-events: none;
 }
@@ -2053,7 +2081,7 @@ html[lang="ja"] .stamp-text {
   width: 190px;
   height: 190px;
   border-radius: 50%;
-  background: radial-gradient(circle at 50% 50%, rgba(212, 180, 131, 0.26) 0%, rgba(212, 180, 131, 0) 70%);
+  background: radial-gradient(circle at 50% 50%, rgba(201, 170, 113, 0.26) 0%, rgba(201, 170, 113, 0) 70%);
   opacity: 0.7;
   pointer-events: none;
 }
@@ -2064,8 +2092,8 @@ html[lang="ja"] .stamp-text {
 
 .trip-card:hover {
   transform: translateY(-3px);
-  border-color: rgba(212, 180, 131, 0.42);
-  box-shadow: 0 26px 60px -32px rgba(212, 180, 131, 0.28), 0 30px 70px -34px rgba(0, 0, 0, 0.9);
+  border-color: rgba(201, 170, 113, 0.42);
+  box-shadow: 0 26px 60px -32px rgba(201, 170, 113, 0.28), 0 30px 70px -34px rgba(0, 0, 0, 0.9);
 }
 
 .trip-card-top {
@@ -2091,10 +2119,10 @@ html[lang="ja"] .stamp-text {
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--gold-2);
-  border: 1px solid rgba(212, 180, 131, 0.34);
+  border: 1px solid rgba(201, 170, 113, 0.34);
   border-radius: 999px;
   padding: 4px 11px;
-  background: rgba(212, 180, 131, 0.08);
+  background: rgba(201, 170, 113, 0.08);
   white-space: nowrap;
 }
 
@@ -2134,8 +2162,8 @@ html[lang="ja"] .stamp-text {
   margin-top: auto;
   padding: 11px 20px;
   border-radius: 999px;
-  border: 1px solid rgba(212, 180, 131, 0.45);
-  background: linear-gradient(180deg, rgba(212, 180, 131, 0.18) 0%, rgba(212, 180, 131, 0.06) 100%);
+  border: 1px solid rgba(201, 170, 113, 0.45);
+  background: linear-gradient(180deg, rgba(201, 170, 113, 0.18) 0%, rgba(201, 170, 113, 0.06) 100%);
   color: var(--gold-2);
   font-size: 12.5px;
   font-weight: 600;
@@ -2146,10 +2174,10 @@ html[lang="ja"] .stamp-text {
 
 .trip-link:hover,
 .trip-link:focus-visible {
-  color: #14121a;
+  color: #12141a;
   background: linear-gradient(180deg, var(--gold-2) 0%, var(--gold) 100%);
   border-color: var(--gold-2);
-  box-shadow: 0 14px 34px -18px rgba(212, 180, 131, 0.75);
+  box-shadow: 0 14px 34px -18px rgba(201, 170, 113, 0.75);
 }
 
 .trip-disclosure {
@@ -2157,7 +2185,7 @@ html[lang="ja"] .stamp-text {
   line-height: 1.68;
   color: var(--muted);
   background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(212, 180, 131, 0.14);
+  border: 1px solid rgba(201, 170, 113, 0.14);
   border-radius: var(--radius);
   padding: 14px 19px;
   max-width: 980px;
@@ -2176,7 +2204,7 @@ html[lang="ja"] .stamp-text {
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
-  border-bottom: 1px solid rgba(212, 180, 131, 0.18);
+  border-bottom: 1px solid rgba(201, 170, 113, 0.18);
 }
 
 .trip-tab {
@@ -2198,7 +2226,7 @@ html[lang="ja"] .stamp-text {
 
 .trip-tab:hover {
   color: var(--ink);
-  background: rgba(212, 180, 131, 0.06);
+  background: rgba(201, 170, 113, 0.06);
 }
 
 .trip-tab[aria-pressed="true"] {
@@ -2261,10 +2289,10 @@ html[lang="ja"] .stamp-text {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--gold-2);
-  border: 1px solid rgba(212, 180, 131, 0.32);
+  border: 1px solid rgba(201, 170, 113, 0.32);
   border-radius: 999px;
   padding: 4px 9px;
-  background: rgba(212, 180, 131, 0.08);
+  background: rgba(201, 170, 113, 0.08);
   white-space: nowrap;
 }
 
@@ -2294,7 +2322,7 @@ html[lang="ja"] .stamp-text {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--ink-2);
-  border: 1px solid rgba(212, 180, 131, 0.18);
+  border: 1px solid rgba(201, 170, 113, 0.18);
   border-radius: 999px;
   padding: 4px 9px;
   background: rgba(255, 255, 255, 0.025);
@@ -2328,11 +2356,11 @@ html[lang="ja"] .stamp-text {
 
 .faq-list {
   max-width: 880px;
-  border-top: 1px solid rgba(212, 180, 131, 0.32);
+  border-top: 1px solid rgba(201, 170, 113, 0.32);
 }
 
 .faq-list details {
-  border-bottom: 1px solid rgba(212, 180, 131, 0.14);
+  border-bottom: 1px solid rgba(201, 170, 113, 0.14);
 }
 
 .faq-list summary {
@@ -2372,7 +2400,7 @@ html[lang="ja"] .stamp-text {
   height: 28px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(212, 180, 131, 0.28);
+  border: 1px solid rgba(201, 170, 113, 0.28);
   color: var(--gold);
   font-family: var(--font-sans);
   font-size: 15px;
@@ -2402,15 +2430,15 @@ html[lang="ja"] .stamp-text {
   font-weight: 700;
   letter-spacing: 0.1em;
   color: var(--gold-2);
-  background: rgba(212, 180, 131, 0.16);
-  border: 1px solid rgba(212, 180, 131, 0.3);
+  background: rgba(201, 170, 113, 0.16);
+  border: 1px solid rgba(201, 170, 113, 0.3);
   padding: 1px 6px;
   border-radius: 999px;
   white-space: nowrap;
 }
 
 .inline-ad-light {
-  background: rgba(212, 180, 131, 0.16);
+  background: rgba(201, 170, 113, 0.16);
   color: var(--gold-2);
 }
 
@@ -2420,7 +2448,7 @@ html[lang="ja"] .stamp-text {
   letter-spacing: 0.08em;
   color: #e2d8c6;
   background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(212, 180, 131, 0.24);
+  border: 1px solid rgba(201, 170, 113, 0.24);
   padding: 1px 6px;
   border-radius: 999px;
   white-space: nowrap;
@@ -2433,11 +2461,11 @@ html[lang="ja"] .stamp-text {
 .site-footer {
   position: relative;
   background:
-    radial-gradient(700px 300px at 50% 0%, rgba(212, 180, 131, 0.1) 0%, rgba(212, 180, 131, 0) 70%),
+    radial-gradient(700px 300px at 50% 0%, rgba(201, 170, 113, 0.1) 0%, rgba(201, 170, 113, 0) 70%),
     var(--bg-deep);
-  color: #b3ab9f;
+  color: #b2ab9b;
   padding: 48px 0 24px;
-  border-top: 1px solid rgba(212, 180, 131, 0.22);
+  border-top: 1px solid rgba(201, 170, 113, 0.22);
 }
 
 .footer-grid {
@@ -2445,7 +2473,7 @@ html[lang="ja"] .stamp-text {
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.55fr) minmax(0, 0.9fr) minmax(0, 0.6fr);
   gap: 32px;
   padding-bottom: 28px;
-  border-bottom: 1px solid rgba(212, 180, 131, 0.14);
+  border-bottom: 1px solid rgba(201, 170, 113, 0.14);
 }
 
 .brand-light .brand-name {
@@ -2459,7 +2487,7 @@ html[lang="ja"] .stamp-text {
 .footer-tagline {
   font-size: 13px;
   line-height: 1.66;
-  color: #b3ab9f;
+  color: #b2ab9b;
   max-width: 42ch;
   margin: 14px 0 16px;
 }
@@ -2494,11 +2522,11 @@ html[lang="ja"] .stamp-text {
 .footer-col li {
   font-size: 13px;
   line-height: 1.52;
-  color: #b3ab9f;
+  color: #b2ab9b;
 }
 
 .footer-col a {
-  color: #ece5da;
+  color: #ece6d9;
   text-decoration: none;
   transition: color 0.2s ease;
 }
@@ -2517,7 +2545,7 @@ html[lang="ja"] .stamp-text {
   padding-top: 18px;
   font-size: 11.5px;
   letter-spacing: 0.02em;
-  color: #9a9286;
+  color: #999384;
 }
 
 /* --------------------------------------------------------------------------
@@ -2862,7 +2890,7 @@ body {
 /* ---- Header & primary navigation ---- */
 
 .site-header {
-  background: rgba(11, 10, 14, 0.82);
+  background: rgba(11, 12, 15, 0.82);
 }
 
 .header-inner {
@@ -2902,9 +2930,9 @@ body {
 }
 
 .lang-btn[aria-pressed="true"] {
-  background: linear-gradient(135deg, rgba(232, 207, 162, 0.95), rgba(196, 161, 106, 0.95));
+  background: linear-gradient(135deg, rgba(226, 201, 146, 0.95), rgba(196, 161, 106, 0.95));
   color: #17130d;
-  box-shadow: 0 6px 16px -10px rgba(212, 180, 131, 0.7);
+  box-shadow: 0 6px 16px -10px rgba(201, 170, 113, 0.7);
 }
 
 /* ---- Dedicated views ---- */
@@ -2962,8 +2990,8 @@ body {
   z-index: -1;
   pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(11, 10, 14, 0.62) 0%, rgba(11, 10, 14, 0.12) 30%, rgba(11, 10, 14, 0.55) 62%, rgba(11, 10, 14, 0.96) 100%),
-    linear-gradient(90deg, rgba(11, 10, 14, 0.86) 0%, rgba(11, 10, 14, 0.42) 46%, rgba(11, 10, 14, 0.05) 100%);
+    linear-gradient(180deg, rgba(11, 12, 15, 0.62) 0%, rgba(11, 12, 15, 0.12) 30%, rgba(11, 12, 15, 0.55) 62%, rgba(11, 12, 15, 0.96) 100%),
+    linear-gradient(90deg, rgba(11, 12, 15, 0.86) 0%, rgba(11, 12, 15, 0.42) 46%, rgba(11, 12, 15, 0.05) 100%);
 }
 
 .home-hero-inner {
@@ -2985,7 +3013,7 @@ body {
   letter-spacing: -0.022em;
   max-width: 14ch;
   margin-bottom: 18px;
-  color: #f6f1e8;
+  color: #f2ece0;
   text-wrap: balance;
 }
 
@@ -2993,7 +3021,7 @@ body {
   display: block;
   font-style: italic;
   font-weight: 500;
-  background: linear-gradient(100deg, #f8ecd3 0%, #e2c08c 45%, #b9955d 100%);
+  background: linear-gradient(100deg, #f5e9cf 0%, #d9b77f 45%, #a98a55 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -3009,7 +3037,7 @@ body {
   max-width: 56ch;
   font-size: clamp(15px, 1.25vw, 17.5px);
   line-height: 1.72;
-  color: rgba(243, 238, 230, 0.88);
+  color: rgba(242, 236, 224, 0.88);
 }
 
 .home-hero-actions {
@@ -3028,7 +3056,7 @@ body {
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: #d6c8b0;
+  color: #d3c6ae;
 }
 
 .home-hero-meta li {
@@ -3041,7 +3069,7 @@ body {
   content: "";
   width: 22px;
   height: 1px;
-  background: rgba(212, 180, 131, 0.55);
+  background: rgba(201, 170, 113, 0.55);
 }
 
 /* ---- Home · two showcase entry cards ---- */
@@ -3088,8 +3116,8 @@ body {
   z-index: -1;
   pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(8, 7, 10, 0) 26%, rgba(8, 7, 10, 0.58) 60%, rgba(8, 7, 10, 0.95) 100%),
-    linear-gradient(0deg, rgba(8, 7, 10, 0.35), rgba(8, 7, 10, 0) 42%);
+    linear-gradient(180deg, rgba(8, 9, 12, 0) 26%, rgba(8, 9, 12, 0.58) 60%, rgba(8, 9, 12, 0.95) 100%),
+    linear-gradient(0deg, rgba(8, 9, 12, 0.35), rgba(8, 9, 12, 0) 42%);
 }
 
 .showcase-body {
@@ -3116,7 +3144,7 @@ body {
   line-height: 1;
   letter-spacing: -0.015em;
   margin: 12px 0 12px;
-  color: #f7f2e9;
+  color: #f2ece0;
 }
 
 .showcase-desc {
@@ -3134,7 +3162,7 @@ body {
   gap: 10px;
   align-self: flex-start;
   padding-bottom: 5px;
-  border-bottom: 1px solid rgba(212, 180, 131, 0.55);
+  border-bottom: 1px solid rgba(201, 170, 113, 0.55);
   font-size: 11.5px;
   font-weight: 600;
   letter-spacing: 0.16em;
@@ -3150,8 +3178,8 @@ body {
 
 .showcase-card:hover {
   transform: translateY(-3px);
-  border-color: rgba(212, 180, 131, 0.45);
-  box-shadow: 0 34px 80px -36px rgba(212, 180, 131, 0.32), 0 34px 80px -36px rgba(0, 0, 0, 0.95);
+  border-color: rgba(201, 170, 113, 0.45);
+  box-shadow: 0 34px 80px -36px rgba(201, 170, 113, 0.32), 0 34px 80px -36px rgba(0, 0, 0, 0.95);
 }
 
 .showcase-card:hover > img {
@@ -3207,8 +3235,8 @@ body {
   z-index: -1;
   pointer-events: none;
   background:
-    linear-gradient(180deg, rgba(11, 10, 14, 0.74) 0%, rgba(11, 10, 14, 0.5) 48%, var(--bg) 100%),
-    linear-gradient(90deg, rgba(11, 10, 14, 0.9) 0%, rgba(11, 10, 14, 0.3) 72%);
+    linear-gradient(180deg, rgba(11, 12, 15, 0.74) 0%, rgba(11, 12, 15, 0.5) 48%, var(--bg) 100%),
+    linear-gradient(90deg, rgba(11, 12, 15, 0.9) 0%, rgba(11, 12, 15, 0.3) 72%);
 }
 
 .page-banner--travel > img {
@@ -3221,8 +3249,8 @@ body {
 
 .page-banner--plain {
   background:
-    radial-gradient(720px 340px at 84% 14%, rgba(212, 180, 131, 0.16), transparent 70%),
-    radial-gradient(560px 300px at 6% 92%, rgba(118, 84, 128, 0.2), transparent 70%),
+    radial-gradient(720px 340px at 84% 14%, rgba(201, 170, 113, 0.16), transparent 70%),
+    radial-gradient(560px 300px at 6% 92%, rgba(62, 98, 90, 0.2), transparent 70%),
     var(--bg-deep);
 }
 
@@ -3238,7 +3266,7 @@ body {
   line-height: 1.02;
   letter-spacing: -0.02em;
   margin-bottom: 12px;
-  color: #f6f1e8;
+  color: #f2ece0;
   text-wrap: balance;
 }
 
@@ -3262,7 +3290,7 @@ body {
   padding: 18px 22px 16px;
   border: 1px solid var(--line);
   border-radius: 24px;
-  background: linear-gradient(170deg, rgba(28, 26, 36, 0.82), rgba(13, 12, 17, 0.92));
+  background: linear-gradient(170deg, rgba(28, 26, 36, 0.82), rgba(13, 14, 18, 0.92));
 }
 
 .view-travel .trip-tab {
@@ -3278,7 +3306,7 @@ body {
 .trip-card {
   padding: 0;
   border-radius: 24px;
-  background: linear-gradient(170deg, rgba(28, 26, 36, 0.9), rgba(12, 11, 16, 0.96));
+  background: linear-gradient(170deg, rgba(28, 26, 36, 0.9), rgba(12, 13, 17, 0.96));
 }
 
 .trip-card::after {
@@ -3289,7 +3317,7 @@ body {
   position: relative;
   aspect-ratio: 3 / 2;
   overflow: hidden;
-  background: #121118;
+  background: #121419;
 }
 
 .trip-media img {
@@ -3305,7 +3333,7 @@ body {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(8, 7, 10, 0.62) 0%, rgba(8, 7, 10, 0) 34%, rgba(8, 7, 10, 0) 58%, rgba(8, 7, 10, 0.62) 100%);
+  background: linear-gradient(180deg, rgba(8, 9, 12, 0.62) 0%, rgba(8, 9, 12, 0) 34%, rgba(8, 9, 12, 0) 58%, rgba(8, 9, 12, 0.62) 100%);
 }
 
 .trip-card:hover .trip-media img {
@@ -3324,7 +3352,7 @@ body {
 
 .trip-media .trip-featured,
 .trip-media .trip-partner {
-  background: rgba(11, 10, 14, 0.58);
+  background: rgba(11, 12, 15, 0.58);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
@@ -3447,7 +3475,7 @@ body {
   height: 22px;
   font-size: 9px;
   background: transparent;
-  border-color: rgba(212, 180, 131, 0.32);
+  border-color: rgba(201, 170, 113, 0.32);
 }
 
 .editorial-title {
@@ -3462,7 +3490,7 @@ body {
 }
 
 .routine-shell {
-  background: linear-gradient(168deg, rgba(26, 24, 34, 0.85), rgba(12, 11, 16, 0.94));
+  background: linear-gradient(168deg, rgba(26, 24, 34, 0.85), rgba(12, 13, 17, 0.94));
 }
 
 /* ---- About page ---- */
@@ -3501,7 +3529,7 @@ body {
   padding: 26px 24px 24px;
   border: 1px solid var(--line);
   border-radius: 22px;
-  background: linear-gradient(168deg, rgba(31, 28, 38, 0.78), rgba(14, 13, 18, 0.9));
+  background: linear-gradient(168deg, rgba(31, 28, 38, 0.78), rgba(14, 15, 19, 0.9));
 }
 
 .disclosure-tag {
@@ -3534,7 +3562,7 @@ body {
   padding: 24px 24px 22px;
   border: 1px solid var(--line);
   border-radius: 22px;
-  background: linear-gradient(168deg, rgba(28, 26, 36, 0.74), rgba(12, 11, 16, 0.92));
+  background: linear-gradient(168deg, rgba(28, 26, 36, 0.74), rgba(12, 13, 17, 0.92));
 }
 
 .store-card-kicker {
@@ -3565,7 +3593,7 @@ body {
   flex-direction: column;
   gap: 2px;
   padding-top: 12px;
-  border-top: 1px solid rgba(212, 180, 131, 0.12);
+  border-top: 1px solid rgba(201, 170, 113, 0.12);
 }
 
 .store-row:first-child {
@@ -3602,7 +3630,7 @@ body {
   padding: 26px 24px 24px;
   border: 1px solid var(--line);
   border-radius: 22px;
-  background: linear-gradient(168deg, rgba(31, 28, 38, 0.78), rgba(14, 13, 18, 0.9));
+  background: linear-gradient(168deg, rgba(31, 28, 38, 0.78), rgba(14, 15, 19, 0.9));
   scroll-margin-top: 118px;
 }
 
@@ -3641,7 +3669,7 @@ body {
 
 .legal-card .legal-soon,
 .legal-card .legal-email {
-  color: #d6c8b0;
+  color: #d3c6ae;
 }
 
 /* ---- Japanese typography for the v2 components ---- */
@@ -3717,7 +3745,7 @@ html[lang="ja"] .showcase-title {
     gap: 26px;
     justify-content: center;
     padding: 8px 0 10px;
-    border-top: 1px solid rgba(212, 180, 131, 0.12);
+    border-top: 1px solid rgba(201, 170, 113, 0.12);
     overflow-x: auto;
     scrollbar-width: none;
   }
@@ -3981,4 +4009,53 @@ html[lang="ja"] .showcase-title {
   .disclosure-short {
     display: block;
   }
+}
+
+/* ==========================================================================
+   Korean heritage detail (2026-12-26)
+   Changho window-lattice hairlines · celadon micro accents · hanji warmth
+   ========================================================================== */
+
+.home-showcase,
+.home-featured,
+.section-travel-body,
+.about-block {
+  position: relative;
+}
+
+/* A 1px brass hairline interrupted by a tiny celadon changho lattice */
+.home-showcase::before,
+.home-featured::before,
+.section-travel-body::before,
+.kb-section + .kb-section::before,
+.about-block + .about-block::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1180px, calc(100% - 48px));
+  height: 9px;
+  background:
+    var(--lattice-motif) center / 56px 9px no-repeat,
+    linear-gradient(90deg, transparent, rgba(201, 170, 113, 0.3) 50%, transparent) center / 100% 1px no-repeat;
+  pointer-events: none;
+}
+
+/* Those dividers replace the plain rule, so the border itself stays invisible */
+.kb-section + .kb-section,
+.about-block + .about-block {
+  border-top-color: transparent;
+}
+
+/* Banner base: a quiet celadon hairline instead of plain brass */
+.page-banner {
+  border-bottom-color: var(--celadon-line);
+}
+
+/* Featured chip — the one place celadon reads as a badge */
+.trip-featured {
+  color: var(--celadon-2);
+  border-color: rgba(108, 142, 134, 0.42);
+  background: var(--celadon-soft);
 }
