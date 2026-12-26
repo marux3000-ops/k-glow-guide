@@ -75,13 +75,13 @@ window.KGG_I18N = {
         "Quiet stays, head spas, tours & eSIM across Seoul, Busan, Jeju & Gangneung.",
       "home.showcase.travelCta": "Explore Travel",
       "home.showcase.travelAlt":
-        "A snow-dusted hanok gate with dancheong painted eaves in a Bukchon lane at dusk",
+        "A snowy Korean seaside pavilion and pine trees at blue hour",
       "home.showcase.kbeautyKicker": "02 — K-Beauty",
       "home.showcase.kbeautyTitle": "K-Beauty",
       "home.showcase.kbeautyDesc": "Ingredient-first Korean skincare rituals & an editorial guide.",
       "home.showcase.kbeautyCta": "Read the Guide",
       "home.showcase.kbeautyAlt":
-        "An unbranded serum bottle on a wooden soban beside a white moon jar in hanok window light",
+        "A minimalist unbranded serum bottle on dark marble in warm champagne light",
       "home.featured.eyebrow": "Featured Travel Picks",
       "home.featured.title": "Three ways to begin.",
       "home.featured.lede":
@@ -543,13 +543,13 @@ window.KGG_I18N = {
         "ソウル・釜山・済州・江陵の静かな宿、ヘッドスパ、ツアー、eSIM。",
       "home.showcase.travelCta": "旅行ページへ",
       "home.showcase.travelAlt":
-        "夕暮れの北村、丹青の施された韓屋の門と瓦屋根",
+        "夕暮れの静かな韓国の海辺の東屋と松",
       "home.showcase.kbeautyKicker": "02 — Kビューティー",
       "home.showcase.kbeautyTitle": "Kビューティー",
       "home.showcase.kbeautyDesc": "成分から考える韓国スキンケアルーティンとエディトリアルガイド。",
       "home.showcase.kbeautyCta": "ガイドを読む",
       "home.showcase.kbeautyAlt":
-        "韓屋の窓明かりの中、木の小盤に置かれた白磁の壺と美容液ボトル",
+        "シャンパンゴールドの光に照らされた、黒い大理石の上のミニマルな美容液ボトル",
       "home.featured.eyebrow": "注目の旅ピック",
       "home.featured.title": "まずは、この3つから。",
       "home.featured.lede":
