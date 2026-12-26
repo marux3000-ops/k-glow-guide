@@ -3848,3 +3848,18 @@ html[lang="ja"] .showcase-title {
     padding-bottom: 72px;
   }
 }
+
+/* Anchor targets sit clear of the sticky header */
+.kb-section,
+.about-block,
+.site-footer {
+  scroll-margin-top: 118px;
+}
+
+@media (max-width: 760px) {
+  .kb-section,
+  .about-block,
+  .site-footer {
+    scroll-margin-top: 132px;
+  }
+}

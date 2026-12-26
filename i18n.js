@@ -196,6 +196,7 @@ window.KGG_I18N = {
       "kbeauty.lede":
         "An editorial edit of ten Korean skincare staples — read each formula by its key ingredients, then build a simple cleanse–treat–seal routine. No invented prices, no made-up reviews.",
       "about.eyebrow": "04 — About",
+      "about.title": "About K-Glow Travel",
       "about.lede":
         "How K-Glow Travel chooses what to recommend, how the site earns, and what we will never make up.",
       "about.curateEyebrow": "How We Curate",
@@ -618,6 +619,7 @@ window.KGG_I18N = {
       "kbeauty.lede":
         "韓国スキンケアの定番10品を、成分から読み解くエディトリアル。主な成分で処方を見比べ、洗う→整える→守るのシンプルな3ステップを組み立てられます。でたらめな価格も、作り話の口コミもありません。",
       "about.eyebrow": "04 — について",
+      "about.title": "K-Glow Travel について",
       "about.lede":
         "K-Glow Travel がおすすめを選ぶ基準、収益のしくみ、そして決して作り上げないことをまとめました。",
       "about.curateEyebrow": "厳選のこだわり",

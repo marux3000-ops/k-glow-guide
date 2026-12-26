@@ -391,7 +391,7 @@
   }
 
   function showView(route) {
-    $$("[data-view]").forEach(function (el) {
+    $$(".view[data-view]").forEach(function (el) {
       el.hidden = el.getAttribute("data-view") !== route;
     });
     $$("[data-route]").forEach(function (link) {
@@ -434,7 +434,7 @@
       /* In-page anchor such as the skip link or the footer disclosure */
       var anchor = document.getElementById(h);
       if (anchor) {
-        var owner = anchor.closest ? anchor.closest("[data-view]") : null;
+        var owner = anchor.closest ? anchor.closest(".view") : null;
         if (owner && owner.hidden) showView(owner.getAttribute("data-view"));
         scrollToTarget(anchor);
       }
@@ -453,7 +453,13 @@
       return;
     }
 
+    /* Let the browser finish its own hash jump, then snap to the top of the new page */
     window.scrollTo(0, 0);
+    [60, 220, 480].forEach(function (delay) {
+      window.setTimeout(function () {
+        if (routeFromHash() === route) window.scrollTo(0, 0);
+      }, delay);
+    });
   }
 
   /* ----------------------------------------------------------- region toggle */
