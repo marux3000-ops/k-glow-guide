@@ -23,13 +23,17 @@
   var STORAGE_KEY = "kgg-region";
   var LANG_STORAGE_KEY = "kgg-lang";
   var SUPPORTED_LANGS = ["en", "ja"];
+  var TRIP_PAGE_SIZE = 6;
+  var TRIP_CATEGORIES = ["all", "stays", "spa", "tours", "esim"];
+  var TRIP_REGIONS = ["all", "seoul", "busan", "jeju", "gangneung"];
 
   var state = {
     region: loadRegion(),
     lang: loadLang(),
     filter: "All",
     query: "",
-    quiz: { skin: null, concern: null }
+    quiz: { skin: null, concern: null },
+    trip: { category: "all", region: "all", query: "", visible: TRIP_PAGE_SIZE }
   };
 
   /* ------------------------------------------------------------------ utils */
@@ -209,17 +213,36 @@
     return loc.note || base.note || (store && store.note) || "";
   }
 
-  function tripText(card) {
-    var d = currentDict();
-    var e = enDict();
-    var loc = (d.trip && d.trip.cards && d.trip.cards[card.id]) || {};
-    var base = (e.trip && e.trip.cards && e.trip.cards[card.id]) || {};
+  function tripItems() {
+    var list = Array.isArray(window.KGG_TRAVEL_ITEMS) ? window.KGG_TRAVEL_ITEMS : [];
+    return list.filter(function (item) {
+      return item && item.id && item.url && !isUnsetLink(item.url);
+    });
+  }
+
+  function tripItemText(item) {
+    var ja = state.lang === "ja";
     return {
-      tag: loc.tag || base.tag || card.tag,
-      title: loc.title || base.title || card.title,
-      copy: loc.copy || base.copy || card.copy,
-      cta: loc.cta || base.cta || card.cta
+      badge: (ja && item.badge_ja) || item.badge || "",
+      title: (ja && item.title_ja) || item.title_en || "",
+      desc: (ja && item.desc_ja) || item.desc_en || "",
+      cta: (ja && item.cta_ja) || item.cta_en || ""
     };
+  }
+
+  function tripLabel(kind, value, lang) {
+    var d = lang ? dict(lang) : currentDict();
+    var e = enDict();
+    var key = "trip." + kind + "." + value;
+    if (d.ui && Object.prototype.hasOwnProperty.call(d.ui, key)) return d.ui[key];
+    if (e.ui && Object.prototype.hasOwnProperty.call(e.ui, key)) return e.ui[key];
+    return value;
+  }
+
+  function tripPartnerName(partner) {
+    if (partner === "yesim") return "Yesim";
+    if (partner === "klook") return "Klook";
+    return partner || "";
   }
 
   function uiValue(key) {
@@ -333,6 +356,7 @@
     updateRegionUI();
     renderProducts();
     renderRoutine();
+    renderTripControls();
     renderTrip();
   }
 
@@ -450,55 +474,181 @@
     });
   }
 
-  /* -------------------------------------------------- trip essentials */
+  /* -------------------------------------------------- korea travel picks */
+
+  function filteredTripItems() {
+    var query = state.trip.query.trim().toLowerCase();
+    var tokens = query ? query.split(/\s+/) : [];
+
+    return tripItems().filter(function (item) {
+      if (state.trip.category !== "all" && item.category !== state.trip.category) return false;
+      if (state.trip.region !== "all" && item.region !== state.trip.region) return false;
+      if (!tokens.length) return true;
+
+      var haystack = [
+        item.title_en,
+        item.title_ja,
+        item.desc_en,
+        item.desc_ja,
+        item.badge,
+        item.badge_ja,
+        item.category,
+        item.region,
+        item.partner,
+        item.id,
+        tripLabel("category", item.category, "en"),
+        tripLabel("category", item.category, "ja"),
+        tripLabel("region", item.region, "en"),
+        tripLabel("region", item.region, "ja")
+      ]
+        .join(" ")
+        .toLowerCase();
+
+      return tokens.every(function (token) {
+        return haystack.indexOf(token) !== -1;
+      });
+    });
+  }
+
+  function renderTripControls() {
+    var tabs = $("#trip-tabs");
+    if (tabs) {
+      tabs.innerHTML = TRIP_CATEGORIES.map(function (cat) {
+        return (
+          '<button type="button" class="trip-tab" data-trip-category="' +
+          esc(cat) +
+          '" aria-pressed="' +
+          (state.trip.category === cat ? "true" : "false") +
+          '">' +
+          esc(tripLabel("category", cat)) +
+          "</button>"
+        );
+      }).join("");
+    }
+
+    var regions = $("#trip-regions");
+    if (regions) {
+      regions.innerHTML = TRIP_REGIONS.map(function (reg) {
+        return (
+          '<button type="button" class="chip trip-region-chip" data-trip-region="' +
+          esc(reg) +
+          '" aria-pressed="' +
+          (state.trip.region === reg ? "true" : "false") +
+          '">' +
+          esc(tripLabel("region", reg)) +
+          "</button>"
+        );
+      }).join("");
+    }
+
+    var input = $("#trip-search");
+    if (input && input.value !== state.trip.query) input.value = state.trip.query;
+  }
+
+  function tripCardHtml(item, index) {
+    var text = tripItemText(item);
+    var number = String(index + 1).padStart(2, "0");
+    var featured = item.featured
+      ? '<span class="trip-featured">' + esc(t("trip.featured")) + "</span>"
+      : "";
+
+    return (
+      '<article class="trip-card" data-trip-card="' +
+      esc(item.id) +
+      '" data-category="' +
+      esc(item.category) +
+      '" data-region="' +
+      esc(item.region) +
+      '">' +
+      '<div class="trip-card-top">' +
+      '<span class="trip-num" aria-hidden="true">' +
+      esc(number) +
+      "</span>" +
+      '<span class="trip-card-badges">' +
+      featured +
+      '<span class="trip-ad" title="' +
+      esc(t("trip.adTitle")) +
+      '">#ad</span>' +
+      '<span class="trip-partner">' +
+      esc(tripPartnerName(item.partner)) +
+      "</span>" +
+      "</span>" +
+      "</div>" +
+      '<p class="trip-tag">' +
+      esc(text.badge) +
+      "</p>" +
+      "<h3>" +
+      esc(text.title) +
+      "</h3>" +
+      '<p class="trip-copy">' +
+      esc(text.desc) +
+      "</p>" +
+      '<div class="trip-meta">' +
+      '<span class="trip-meta-chip">' +
+      esc(tripLabel("region", item.region)) +
+      "</span>" +
+      '<span class="trip-meta-chip">' +
+      esc(tripLabel("category", item.category)) +
+      "</span>" +
+      "</div>" +
+      '<a class="trip-link" href="' +
+      esc(item.url) +
+      '" target="_blank" rel="noopener noreferrer sponsored" data-trip="' +
+      esc(item.id) +
+      '">' +
+      esc(text.cta) +
+      "</a>" +
+      "</article>"
+    );
+  }
 
   function renderTrip() {
     var grid = $("#trip-grid");
-    var trip = cfg.tripEssentials;
-    if (!grid || !trip || !trip.cards || !trip.cards.length) return;
+    if (!grid) return;
 
-    grid.innerHTML = trip.cards
-      .map(function (card) {
-        if (!card.url || isUnsetLink(card.url)) return "";
-        var text = tripText(card);
-        return (
-          '<article class="trip-card">' +
-          '<div class="trip-card-top">' +
-          '<span class="trip-num" aria-hidden="true">' +
-          esc(card.num) +
-          "</span>" +
-          '<span class="trip-partner">' +
-          esc(card.partner) +
-          "</span>" +
-          "</div>" +
-          '<p class="trip-tag">' +
-          esc(text.tag) +
-          "</p>" +
-          "<h3>" +
-          esc(text.title) +
-          "</h3>" +
-          '<p class="trip-copy">' +
-          esc(text.copy) +
-          "</p>" +
-          '<a class="trip-link" href="' +
-          esc(card.url) +
-          '" target="_blank" rel="noopener noreferrer sponsored" data-trip="' +
-          esc(card.id) +
-          '">' +
-          esc(text.cta) +
-          "</a>" +
-          "</article>"
-        );
+    var items = filteredTripItems();
+    var shown = items.slice(0, state.trip.visible);
+
+    grid.innerHTML = shown
+      .map(function (item, index) {
+        return tripCardHtml(item, index);
       })
       .join("");
+    grid.hidden = items.length === 0;
+
+    var empty = $("#trip-empty");
+    if (empty) empty.hidden = items.length !== 0;
+
+    var count = $("#trip-result-count");
+    if (count) {
+      count.textContent = items.length
+        ? t("trip.count", { a: shown.length, b: items.length })
+        : "";
+    }
+
+    var more = $("#trip-show-more");
+    var remaining = items.length - shown.length;
+    if (more) more.hidden = remaining <= 0;
+    var moreCount = $("#trip-more-count");
+    if (moreCount) {
+      moreCount.textContent = remaining > 0 ? t("trip.remaining", { n: remaining }) : "";
+    }
 
     var note = $("#trip-disclosure");
     if (note) {
       var d = currentDict();
       var e = enDict();
-      note.textContent =
-        (d.trip && d.trip.disclosure) || (e.trip && e.trip.disclosure) || trip.disclosure || "";
+      note.textContent = (d.trip && d.trip.disclosure) || (e.trip && e.trip.disclosure) || "";
     }
+  }
+
+  function resetTripFilters() {
+    state.trip.category = "all";
+    state.trip.region = "all";
+    state.trip.query = "";
+    state.trip.visible = TRIP_PAGE_SIZE;
+    renderTripControls();
+    renderTrip();
   }
 
   /* ------------------------------------------------------------ illustration */
@@ -946,6 +1096,55 @@
         updateFilterUI();
         renderProducts();
         if (input) input.focus();
+      });
+    }
+
+    var tripTabs = $("#trip-tabs");
+    if (tripTabs) {
+      tripTabs.addEventListener("click", function (event) {
+        var btn = event.target.closest("[data-trip-category]");
+        if (!btn) return;
+        state.trip.category = btn.getAttribute("data-trip-category");
+        state.trip.visible = TRIP_PAGE_SIZE;
+        renderTripControls();
+        renderTrip();
+      });
+    }
+
+    var tripRegions = $("#trip-regions");
+    if (tripRegions) {
+      tripRegions.addEventListener("click", function (event) {
+        var btn = event.target.closest("[data-trip-region]");
+        if (!btn) return;
+        state.trip.region = btn.getAttribute("data-trip-region");
+        state.trip.visible = TRIP_PAGE_SIZE;
+        renderTripControls();
+        renderTrip();
+      });
+    }
+
+    var tripInput = $("#trip-search");
+    if (tripInput) {
+      tripInput.addEventListener("input", function () {
+        state.trip.query = tripInput.value;
+        state.trip.visible = TRIP_PAGE_SIZE;
+        renderTrip();
+      });
+    }
+
+    var tripMore = $("#trip-show-more");
+    if (tripMore) {
+      tripMore.addEventListener("click", function () {
+        state.trip.visible += TRIP_PAGE_SIZE;
+        renderTrip();
+      });
+    }
+
+    var tripClear = $("#trip-clear-filters");
+    if (tripClear) {
+      tripClear.addEventListener("click", function () {
+        resetTripFilters();
+        if (tripInput) tripInput.focus();
       });
     }
 

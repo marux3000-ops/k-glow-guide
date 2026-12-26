@@ -58,6 +58,10 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
@@ -2144,6 +2148,161 @@ html[lang="ja"] .stamp-text {
   max-width: 980px;
 }
 
+/* Korea Travel Picks — category tabs, region chips, search & show more */
+
+.trip-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.trip-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  border-bottom: 1px solid rgba(212, 180, 131, 0.18);
+}
+
+.trip-tab {
+  appearance: none;
+  position: relative;
+  border: 0;
+  background: transparent;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  padding: 10px 16px 13px;
+  border-radius: 10px 10px 0 0;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.25s ease, background 0.25s ease;
+}
+
+.trip-tab:hover {
+  color: var(--ink);
+  background: rgba(212, 180, 131, 0.06);
+}
+
+.trip-tab[aria-pressed="true"] {
+  color: var(--gold-2);
+  font-weight: 600;
+}
+
+.trip-tab[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-2));
+}
+
+.trip-filter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+  flex-wrap: wrap;
+}
+
+.trip-region-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.trip-region-chip {
+  font-size: 12px;
+  padding: 7px 13px;
+}
+
+.trip-search {
+  flex: 1 1 240px;
+  max-width: 330px;
+  margin-left: auto;
+}
+
+.trip-count-row {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.trip-card-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.trip-featured {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-2);
+  border: 1px solid rgba(212, 180, 131, 0.32);
+  border-radius: 999px;
+  padding: 4px 9px;
+  background: rgba(212, 180, 131, 0.08);
+  white-space: nowrap;
+}
+
+.trip-ad {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  color: #17130d;
+  background: linear-gradient(135deg, var(--gold-2) 0%, var(--gold-deep) 100%);
+  border-radius: 999px;
+  padding: 4px 8px;
+  white-space: nowrap;
+}
+
+.trip-meta {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.trip-meta-chip {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  border: 1px solid rgba(212, 180, 131, 0.18);
+  border-radius: 999px;
+  padding: 4px 9px;
+  background: rgba(255, 255, 255, 0.025);
+  white-space: nowrap;
+}
+
+.trip-more-row {
+  display: flex;
+  justify-content: center;
+  margin: -2px 0 22px;
+}
+
+.trip-more-count {
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  opacity: 0.72;
+}
+
+.trip-empty {
+  margin-bottom: 22px;
+}
+
 /* --------------------------------------------------------------------------
    FAQ
    -------------------------------------------------------------------------- */
@@ -2531,6 +2690,33 @@ html[lang="ja"] .stamp-text {
   .chip {
     padding: 7px 12px;
     font-size: 12px;
+  }
+
+  .trip-tabs {
+    gap: 0;
+  }
+
+  .trip-tab {
+    padding: 9px 11px 12px;
+    font-size: 12.5px;
+  }
+
+  .trip-filter-row {
+    align-items: stretch;
+  }
+
+  .trip-region-chips {
+    gap: 6px;
+  }
+
+  .trip-search {
+    flex-basis: 100%;
+    max-width: none;
+    margin-left: 0;
+  }
+
+  .trip-count-row {
+    justify-content: flex-start;
   }
 
   .search-row {

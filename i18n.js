@@ -126,9 +126,30 @@ window.KGG_I18N = {
       "step.3protect": "Step 3 · Protect",
 
       "trip.eyebrow": "Korea Trip Essentials",
-      "trip.title": "Coming to Seoul for K-Beauty?",
+      "trip.title": "Korea Travel Picks",
       "trip.lede":
-        "Beyond the sheet masks — curate your stay, spa rituals, and seamless connectivity in Korea.",
+        "Beyond the sheet masks — browse stays, spa rituals, day tours and data across Seoul, Busan, Jeju and Gangneung. Filter by category and city, or search for what you need.",
+      "trip.tabsAria": "Filter travel picks by category",
+      "trip.regionsAria": "Filter travel picks by region",
+      "trip.searchPlaceholder": "Search stays, tours, cities or eSIM…",
+      "trip.count": "Showing {a} of {b} picks",
+      "trip.showMore": "Show more",
+      "trip.remaining": "{n} more",
+      "trip.emptyTitle": "No travel picks match those filters.",
+      "trip.emptyBody": "Try a different category, region or search term.",
+      "trip.emptyBtn": "Clear filters",
+      "trip.featured": "Featured",
+      "trip.adTitle": "Affiliate link — we may earn a commission",
+      "trip.category.all": "All",
+      "trip.category.stays": "Stays",
+      "trip.category.spa": "Spa & Beauty",
+      "trip.category.tours": "Tours & Transit",
+      "trip.category.esim": "eSIM",
+      "trip.region.all": "All Korea",
+      "trip.region.seoul": "Seoul",
+      "trip.region.busan": "Busan",
+      "trip.region.jeju": "Jeju",
+      "trip.region.gangneung": "Gangneung",
 
       "curate.eyebrow": "03 — How We Curate",
       "curate.title": "Honest by default.",
@@ -160,7 +181,7 @@ window.KGG_I18N = {
         'It\'s a small edit of widely used Korean formulas across cleansers, toners, essences, serums, creams and sunscreens. We match by key ingredients and skin type. Nothing is ranked by commission — the order of the edit is fixed, and a pick carries an <span class="inline-ad">#ad</span> label only while an affiliate link is active. Picks without a link are marked <span class="inline-ed">Editorial Pick</span>.',
       "faq.q5": "Are the store links affiliate links?",
       "faq.a5":
-        'Some are. When a store button carries an <span class="inline-ad">#ad</span> label — and on the Korea Trip Essentials cards — we may earn a commission from qualifying purchases at no extra cost to you. Picks marked <span class="inline-ed">Editorial Pick</span> have no affiliate link attached.',
+        'Some are. When a store button carries an <span class="inline-ad">#ad</span> label — and on the Korea Travel Picks cards — we may earn a commission from qualifying purchases at no extra cost to you. Picks marked <span class="inline-ed">Editorial Pick</span> have no affiliate link attached.',
       "faq.q6": "Is a routine builder enough for my skin concerns?",
       "faq.a6":
         "It's a simple starting point built from the ten products on this page. If you have a persistent skin condition, allergies or you're using prescription treatment, ask a dermatologist or pharmacist before adding new products.",
@@ -345,31 +366,9 @@ window.KGG_I18N = {
     },
 
     trip: {
+      /* Card items now live in data/travel-items.js (EN/JA fields on each item). */
       disclosure:
-        "Affiliate disclosure: Some links in this section may earn us a small commission at no extra cost to you.",
-      cards: {
-        "seoul-stays": {
-          tag: "Seoul Hotels & Stays",
-          title: "Curated Seoul Stays",
-          copy:
-            "Stay steps away from Myeongdong, Seongsu, and Gangnam beauty flagships. Compare real availability and guest reviews in English.",
-          cta: "Explore Seoul Stays →"
-        },
-        "k-spa-experiences": {
-          tag: "K-Spa & Experiences",
-          title: "K-Spa & Experiences",
-          copy:
-            "Book Korean scalp therapy, private beauty tours, and authentic jjimjilbang day passes with instant mobile confirmation.",
-          cta: "Browse Experiences →"
-        },
-        "korea-esim": {
-          tag: "Travel eSIM",
-          title: "Instant Korea Data eSIM",
-          copy:
-            "Activate before you land — navigate Seoul maps, translations, and cafe lines with zero physical SIM swap.",
-          cta: "Get Your eSIM →"
-        }
-      }
+        "Affiliate disclosure: Some links in this section may earn us a small commission at no extra cost to you."
     }
   },
 
@@ -481,9 +480,30 @@ window.KGG_I18N = {
       "step.3protect": "STEP 3 · 日焼け止め",
 
       "trip.eyebrow": "韓国旅行の準備",
-      "trip.title": "韓国コスメ目当てに、ソウルへ？",
+      "trip.title": "韓国トラベル・ピック",
       "trip.lede":
-        "シートマスクだけで終わらせない。ソウルでの滞在、スパ体験、旅先でも途切れない通信まで、まとめてご案内します。",
+        "シートマスクだけで終わらせない。ソウル・釜山・済州・江陵のホテル、スパ、日帰りツアー、eSIMまで。カテゴリや地域で絞り込み、キーワードで検索できます。",
+      "trip.tabsAria": "カテゴリで絞り込む",
+      "trip.regionsAria": "地域で絞り込む",
+      "trip.searchPlaceholder": "ホテル・ツアー・都市・eSIMを検索…",
+      "trip.count": "{b}件中{a}件を表示",
+      "trip.showMore": "もっと見る",
+      "trip.remaining": "残り{n}件",
+      "trip.emptyTitle": "条件に合う旅行ピックがありません。",
+      "trip.emptyBody": "カテゴリ・地域・検索語を変えてみてください。",
+      "trip.emptyBtn": "絞り込みを解除",
+      "trip.featured": "注目",
+      "trip.adTitle": "アフィリエイトリンク — 購入により報酬を受け取ることがあります",
+      "trip.category.all": "すべて",
+      "trip.category.stays": "ホテル・宿",
+      "trip.category.spa": "スパ・美容",
+      "trip.category.tours": "ツアー・交通",
+      "trip.category.esim": "eSIM",
+      "trip.region.all": "韓国全土",
+      "trip.region.seoul": "ソウル",
+      "trip.region.busan": "釜山",
+      "trip.region.jeju": "済州",
+      "trip.region.gangneung": "江陵",
 
       "curate.eyebrow": "03 — 厳選のこだわり",
       "curate.title": "まず、正直であること。",
@@ -515,7 +535,7 @@ window.KGG_I18N = {
         'クレンザー・化粧水・エッセンス・セラム・クリーム・日焼け止めから、広く使われている韓国コスメの処方をすっきり厳選しています。主な成分と肌質で選びました。報酬の高さで順位づけはしていません。掲載順は固定で、<span class="inline-ad">#ad</span>ラベルはアフィリエイトリンクが有効な間だけ表示します。リンクのない商品は<span class="inline-ed">エディトリアル・ピック</span>として表示しています。',
       "faq.q5": "ストアへのリンクはアフィリエイトリンクですか？",
       "faq.a5":
-        '一部はそうです。<span class="inline-ad">#ad</span>ラベルの付いたストアボタンや、韓国旅行の準備カードでは、対象の購入に対してお客様の追加負担なしで当サイトが報酬を受け取ることがあります。<span class="inline-ed">エディトリアル・ピック</span>の商品にはアフィリエイトリンクは付いていません。',
+        '一部はそうです。<span class="inline-ad">#ad</span>ラベルの付いたストアボタンや、韓国トラベル・ピックのカードでは、対象の購入に対してお客様の追加負担なしで当サイトが報酬を受け取ることがあります。<span class="inline-ed">エディトリアル・ピック</span>の商品にはアフィリエイトリンクは付いていません。',
       "faq.q6": "ルーティン診断だけで肌悩みは大丈夫ですか？",
       "faq.a6":
         "このページの10商品から組み立てた、シンプルな出発点です。皮膚の症状が続く場合やアレルギーがある場合、治療薬を使用中の場合は、新しい商品を加える前に皮膚科医や薬剤師にご相談ください。",
@@ -700,31 +720,9 @@ window.KGG_I18N = {
     },
 
     trip: {
+      /* カード情報は data/travel-items.js に移動しました（各アイテムに EN/JA の項目あり）。 */
       disclosure:
-        "アフィリエイト開示：このセクションの一部のリンクから、お客様の追加負担なしで当サイトが少額の報酬を受け取ることがあります。",
-      cards: {
-        "seoul-stays": {
-          tag: "ソウルのホテル・宿泊",
-          title: "厳選ソウル滞在",
-          copy:
-            "明洞・聖水（ソンス）・江南（カンナム）のビューティーフラッグシップのすぐそばに泊まる。実際の空室状況や宿泊者のレビューは、英語ページで確認・比較できます。",
-          cta: "ソウルの宿泊先を見る →"
-        },
-        "k-spa-experiences": {
-          tag: "Kスパ・体験",
-          title: "Kスパ＆体験",
-          copy:
-            "韓国式スキャルプケア、プライベートのビューティーツアー、本格的なチムジルバンの1日券を、モバイルで即時予約・確認できます。",
-          cta: "体験を見る →"
-        },
-        "korea-esim": {
-          tag: "旅行用eSIM",
-          title: "韓国データeSIMをすぐに",
-          copy:
-            "着陸前に有効化。物理SIMを差し替えずに、ソウルの地図・翻訳・カフェの待ち時間チェックまで、快適に使えます。",
-          cta: "eSIMを準備する →"
-        }
-      }
+        "アフィリエイト開示：このセクションの一部のリンクから、お客様の追加負担なしで当サイトが少額の報酬を受け取ることがあります。"
     }
   }
 };

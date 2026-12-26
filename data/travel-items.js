@@ -1,0 +1,302 @@
+/* ==========================================================================
+   K-Glow Travel — Korea Travel Picks (data)
+   --------------------------------------------------------------------------
+   이 파일은 "Korea Travel Picks" 섹션의 카드 목록입니다. HTML을 고치지 않고
+   여기에 항목을 추가/수정하면 사이트에 바로 반영됩니다.
+
+   * 새 여행 픽을 추가할 때는 배열의 맨 위(첫 번째)에 1개만 넣으면 됩니다.
+     화면에는 배열 순서대로(위 → 아래) 노출되므로 맨 위가 가장 최신 픽이 됩니다.
+   * 필드
+       id        : 고유 ID (영문 소문자·하이픈)
+       category  : "stays" | "spa" | "tours" | "esim"
+       region    : "seoul" | "busan" | "jeju" | "gangneung" | "all"
+       partner   : "klook" | "yesim"
+       badge     : 짧은 영문 태그 (영어 화면)
+       badge_ja  : 짧은 일본어 태그 (없으면 badge 사용)
+       title_en / title_ja : 카드 제목
+       desc_en  / desc_ja  : 카드 설명 (가격·할인·가짜 리뷰 금지)
+       cta_en   / cta_ja   : 버튼 문구
+       url       : Travelpayouts 추적 링크 (klook.tpx.gr / yesim.tpx.gr)
+       featured  : true | false  ("Featured" 배지 표시)
+       addedDate : "YYYY-MM-DD"
+   * Travelpayouts 링크는 파트너 ID 829623으로 발급된 링크만 넣으세요.
+     발급 후 `curl -sI <link>` → HTTP 302 + pid=829623 확인.
+   * JavaScript 파일로 둔 이유: GitHub Pages와 로컬(file://) 어디서든
+     CORS·fetch 없이 즉시 로드되기 때문입니다.
+   ========================================================================== */
+
+window.KGG_TRAVEL_ITEMS = [
+  /* ------------------------------------------------------------------------
+     2026-12-26 · 기존 Korea Trip Essentials 3개 (Klook · Yesim) — 유지
+     ---------------------------------------------------------------------- */
+  {
+    id: "seoul-stays",
+    category: "stays",
+    region: "seoul",
+    partner: "klook",
+    badge: "Seoul Hotels & Stays",
+    badge_ja: "ソウルのホテル・宿",
+    title_en: "Curated Seoul Stays",
+    title_ja: "厳選ソウル滞在",
+    desc_en:
+      "Stay steps away from Myeongdong, Seongsu, and Gangnam beauty flagships. Compare real availability and guest reviews in English.",
+    desc_ja:
+      "明洞・聖水（ソンス）・江南（カンナム）のビューティーフラッグシップのすぐそばに泊まる。実際の空室状況や宿泊者のレビューは、英語ページで確認・比較できます。",
+    cta_en: "Explore Seoul Stays →",
+    cta_ja: "ソウルの宿泊先を見る →",
+    url: "https://klook.tpx.gr/DFDKtD1z",
+    featured: true,
+    addedDate: "2026-12-26"
+  },
+  {
+    id: "seoul-spa",
+    category: "spa",
+    region: "seoul",
+    partner: "klook",
+    badge: "K-Spa & Experiences",
+    badge_ja: "Kスパ・体験",
+    title_en: "K-Spa & Experiences",
+    title_ja: "Kスパ＆体験",
+    desc_en:
+      "Book Korean scalp therapy, private beauty tours, and authentic jjimjilbang day passes with instant mobile confirmation.",
+    desc_ja:
+      "韓国式スキャルプケア、プライベートのビューティーツアー、本格的なチムジルバンの1日券を、モバイルで即時予約・確認できます。",
+    cta_en: "Browse Experiences →",
+    cta_ja: "体験を見る →",
+    url: "https://klook.tpx.gr/docHFBUo",
+    featured: true,
+    addedDate: "2026-12-26"
+  },
+  {
+    id: "korea-esim",
+    category: "esim",
+    region: "all",
+    partner: "yesim",
+    badge: "Travel eSIM",
+    badge_ja: "旅行用eSIM",
+    title_en: "Instant Korea Data eSIM",
+    title_ja: "韓国データeSIMをすぐに",
+    desc_en:
+      "Activate before you land — navigate Seoul maps, translations, and cafe lines with zero physical SIM swap.",
+    desc_ja:
+      "着陸前に有効化。物理SIMを差し替えずに、ソウルの地図・翻訳・カフェの待ち時間チェックまで、快適に使えます。",
+    cta_en: "Get Your eSIM →",
+    cta_ja: "eSIMを準備する →",
+    url: "https://yesim.tpx.gr/xkX7JonT",
+    featured: true,
+    addedDate: "2026-12-26"
+  },
+
+  /* ------------------------------------------------------------------------
+     2026-12-26 · 신규 발급 (서울 · 부산 · 제주 · 강릉 / Klook)
+     ---------------------------------------------------------------------- */
+  {
+    id: "seoul-arex",
+    category: "tours",
+    region: "seoul",
+    partner: "klook",
+    badge: "Airport Transit",
+    badge_ja: "空港アクセス",
+    title_en: "Incheon Airport AREX Express Train",
+    title_ja: "仁川空港 AREX 直通列車",
+    desc_en:
+      "Non-stop airport express between Incheon International Airport and Seoul Station in about 43 minutes. Activate your voucher in the app and scan the QR code at the gate.",
+    desc_ja:
+      "仁川国際空港とソウル駅を約43分で結ぶノンストップの空港急行。アプリでバウチャーを有効化し、QRコードでそのまま改札を通過できます。",
+    cta_en: "Book AREX Ticket →",
+    cta_ja: "AREX切符を見る →",
+    url: "https://klook.tpx.gr/mGqq6kDk",
+    featured: false,
+    addedDate: "2026-12-26"
+  },
+  {
+    id: "busan-stays",
+    category: "stays",
+    region: "busan",
+    partner: "klook",
+    badge: "Busan Hotels & Stays",
+    badge_ja: "釜山のホテル・宿",
+    title_en: "Busan Stays: Haeundae & Gwangalli",
+    title_ja: "釜山滞在：海雲台・広安里",
+    desc_en:
+      "Beachfront and city hotels around Haeundae, Gwangalli and Seomyeon. Compare real availability and guest reviews in English, and check the map to match your room to the coast.",
+    desc_ja:
+      "海雲台（ヘウンデ）・広安里（クァンアンリ）・西面（ソミョン）周辺のビーチ沿いや市内のホテルを。英語の空室状況と宿泊者レビューを確認し、地図で海との距離を比べてみましょう。",
+    cta_en: "Explore Busan Stays →",
+    cta_ja: "釜山の宿泊先を見る →",
+    url: "https://klook.tpx.gr/awUaLvQW",
+    featured: false,
+    addedDate: "2026-12-26"
+  },
+  {
+    id: "jeju-stays",
+    category: "stays",
+    region: "jeju",
+    partner: "klook",
+    badge: "Jeju Hotels & Resorts",
+    badge_ja: "済州のホテル・リゾート",
+    title_en: "Jeju Hotels & Resorts",
+    title_ja: "済州のホテル＆リゾート",
+    desc_en:
+      "From Jeju City harbour hotels to Seogwipo resorts and seaside pensions — compare real availability and guest reviews in English.",
+    desc_ja:
+      "済州市の港近くのホテルから西帰浦（ソギポ）のリゾート、海沿いのペンションまで。英語の空室状況と宿泊者レビューを比較できます。",
+    cta_en: "Explore Jeju Stays →",
+    cta_ja: "済州の宿泊先を見る →",
+    url: "https://klook.tpx.gr/YSMl6ZUG",
+    featured: false,
+    addedDate: "2026-12-26"
+  },
+  {
+    id: "busan-sky-capsule",
+    category: "tours",
+    region: "busan",
+    partner: "klook",
+    badge: "Busan Attraction",
+    badge_ja: "釜山の観光",
+    title_en: "Haeundae Blueline Park: Sky Capsule & Beach Train",
+    title_ja: "海雲台ブルーラインパーク：スカイカプセル＆ビーチトレイン",
+    desc_en:
+      "Ride the retro Sky Capsule and beach train along a 4.8 km coastal route from Mipo to Songjeong — one of Busan's most popular attractions on Klook.",
+    desc_ja:
+      "尾浦（ミポ）から松亭（ソンジョン）まで約4.8kmの海岸線を走るレトロなスカイカプセルとビーチトレイン。Klookでも予約数の多い釜山の人気観光です。",
+    cta_en: "Book Sky Capsule →",
+    cta_ja: "スカイカプセルを予約 →",
+    url: "https://klook.tpx.gr/QWFAekUN",
+    featured: false,
+    addedDate: "2026-12-26"
+  },
+  {
+    id: "jeju-day-trips",
+    category: "tours",
+    region: "jeju",
+    partner: "klook",
+    badge: "Jeju Tours",
+    badge_ja: "済州ツアー",
+    title_en: "Jeju Day Trips: East, West & South",
+    title_ja: "済州日帰りツアー：東部・西部・南部",
+    desc_en:
+      "UNESCO highlights, tangerine-picking farms and coastal photo spots on guided East, West and South Jeju day tours. Choose a pick-up point and plan around the weather.",
+    desc_ja:
+      "世界遺産スポット、みかん収穫体験、海岸の絶景フォトスポットを巡る済州の東部・西部・南部日帰りツアー。集合場所を選んで、天気に合わせて予定を組みましょう。",
+    cta_en: "Browse Jeju Tours →",
+    cta_ja: "済州ツアーを見る →",
+    url: "https://klook.tpx.gr/YNNPpbtf",
+    featured: false,
+    addedDate: "2026-12-26"
+  },
+  {
+    id: "seoul-personal-color",
+    category: "spa",
+    region: "seoul",
+    partner: "klook",
+    badge: "Beauty Experience",
+    badge_ja: "ビューティー体験",
+    title_en: "Personal Color Analysis & Makeup in Gangnam",
+    title_ja: "江南（カンナム）パーソナルカラー診断＆メイク",
+    desc_en:
+      "Colour Signal's consultants in Gangnam analyse your skin tone in natural light and match makeup shades, hair colour and styling — English support available.",
+    desc_ja:
+      "江南のカラーシグナルで、自然光のもと肌の色味を分析し、メイク色・ヘアカラー・スタイリングを提案。英語でのサポートも受けられます。",
+    cta_en: "Book Personal Color →",
+    cta_ja: "パーソナルカラーを予約 →",
+    url: "https://klook.tpx.gr/J1kENf7L",
+    featured: false,
+    addedDate: "2026-12-26"
+  },
+  {
+    id: "gangneung-stays",
+    category: "stays",
+    region: "gangneung",
+    partner: "klook",
+    badge: "Gangneung & East Coast",
+    badge_ja: "江陵・東海岸",
+    title_en: "Gangneung & East Coast Stays",
+    title_ja: "江陵（カンヌン）・東海岸の宿",
+    desc_en:
+      "Gyeongpo Beach, Gangmun and Jeongdongjin hotels and resorts on Korea's east coast — ideal for a sunrise trip or a quiet winter escape.",
+    desc_ja:
+      "鏡浦（キョンポ）ビーチ、江門（カンムン）、正東津（チョンドンジン）周辺の東海岸のホテル・リゾート。日の出旅や静かな冬の旅行に。",
+    cta_en: "Explore Gangwon Stays →",
+    cta_ja: "江原・江陵の宿を見る →",
+    url: "https://klook.tpx.gr/ccrUp7HK",
+    featured: false,
+    addedDate: "2026-12-26"
+  },
+  {
+    id: "gangneung-tours",
+    category: "tours",
+    region: "gangneung",
+    partner: "klook",
+    badge: "Gangneung Tours",
+    badge_ja: "江陵ツアー",
+    title_en: "Gangneung & Gangwon Day Tours",
+    title_ja: "江陵・江原 日帰りツアー",
+    desc_en:
+      "Gangneung full-day trips from Seoul — K-drama and BTS filming spots, Gyeongpo Beach and Seoraksan — plus local taxi tours around the coast.",
+    desc_ja:
+      "ソウル発の江陵日帰りツアー。Kドラマ・BTSのロケ地、鏡浦ビーチ、雪岳山（ソラクサン）など。海岸周辺のタクシーツアーもあります。",
+    cta_en: "Browse Gangneung Tours →",
+    cta_ja: "江陵ツアーを見る →",
+    url: "https://klook.tpx.gr/i4hTFA2y",
+    featured: false,
+    addedDate: "2026-12-26"
+  },
+  {
+    id: "seoul-hanbok",
+    category: "tours",
+    region: "seoul",
+    partner: "klook",
+    badge: "Seoul Experience",
+    badge_ja: "ソウル体験",
+    title_en: "Hanbok Photoshoot & Rental at Gyeongbokgung",
+    title_ja: "景福宮 韓服フォト撮影＆レンタル",
+    desc_en:
+      "Premium hanbok rental with Korean hairstyling and a professional photoshoot steps from Gyeongbokgung Palace — then keep the hanbok for the rest of your palace visit.",
+    desc_ja:
+      "景福宮のすぐそばで、韓国式ヘアセット付きのプレミアム韓服レンタルとプロ撮影。撮影後は韓服のまま宮殿観光を楽しめます。",
+    cta_en: "Book Hanbok Experience →",
+    cta_ja: "韓服体験を予約 →",
+    url: "https://klook.tpx.gr/opG9gFrN",
+    featured: false,
+    addedDate: "2026-12-26"
+  },
+  {
+    id: "seoul-tours",
+    category: "tours",
+    region: "seoul",
+    partner: "klook",
+    badge: "Seoul Day Tours",
+    badge_ja: "ソウル日帰り観光",
+    title_en: "Seoul Day Tours & Tickets",
+    title_ja: "ソウル日帰りツアー＆チケット",
+    desc_en:
+      "DMZ tours, palace and hanok village walks, N Seoul Tower tickets and city tour buses — browse all Seoul tours with instant confirmation.",
+    desc_ja:
+      "DMZツアー、宮殿・北村韓屋村の散策、Nソウルタワーの入場券、市内観光バスまで。即時確認のソウルツアーをまとめて見られます。",
+    cta_en: "Browse Seoul Tours →",
+    cta_ja: "ソウルツアーを見る →",
+    url: "https://klook.tpx.gr/9vnmDBhl",
+    featured: false,
+    addedDate: "2026-12-26"
+  },
+  {
+    id: "korea-esim-klook",
+    category: "esim",
+    region: "all",
+    partner: "klook",
+    badge: "Travel eSIM",
+    badge_ja: "旅行用eSIM",
+    title_en: "Korea 5G eSIM (SKT)",
+    title_ja: "韓国5G eSIM（SKT）",
+    desc_en:
+      "Instant eSIM with South Korea-wide coverage on SKT's network — install before you fly and compare plans at checkout. A good alternative to Yesim for longer, data-heavy trips.",
+    desc_ja:
+      "SKT回線で韓国全土をカバーする即時発行のeSIM。出国前にインストールでき、プランは決済画面で比較できます。データを多く使う長めの滞在ならYesimと比べてみてください。",
+    cta_en: "Compare eSIM Plans →",
+    cta_ja: "eSIMプランを見る →",
+    url: "https://klook.tpx.gr/IyKkbKa7",
+    featured: false,
+    addedDate: "2026-12-26"
+  }
+];
