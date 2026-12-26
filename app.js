@@ -839,78 +839,98 @@
       .join("");
   }
 
-  /* ------------------------------------------------------------ illustration */
+  /* ------------------------------------------------------ editorial photography */
 
-  function packArt(product) {
-    var label = esc(product.artLabel || product.category);
-    var decor =
-      '<circle cx="160" cy="92" r="98" fill="var(--art-blob)" opacity=".26"/>' +
-      '<circle cx="160" cy="92" r="72" fill="var(--art-blob)" opacity=".7"/>' +
-      '<circle cx="160" cy="92" r="74" fill="none" stroke="var(--art-accent)" stroke-width=".6" opacity=".3"/>' +
-      '<circle cx="160" cy="92" r="53" fill="none" stroke="var(--art-ring)" stroke-width="1" opacity=".85"/>' +
-      '<ellipse cx="160" cy="151" rx="56" ry="8" fill="var(--art-shadow)"/>' +
-      '<path d="M44 40l2.2 5.4 5.4 2.2-5.4 2.2L44 55.2l-2.2-5.4-5.4-2.2 5.4-2.2z" fill="var(--art-accent)" opacity=".7"/>' +
-      '<path d="M274 62l1.8 4.4 4.4 1.8-4.4 1.8-1.8 4.4-1.8-4.4-4.4-1.8 4.4-1.8z" fill="var(--art-accent)" opacity=".55"/>' +
-      '<circle cx="64" cy="112" r="2.4" fill="var(--art-accent)" opacity=".5"/>' +
-      '<circle cx="262" cy="106" r="2" fill="var(--art-accent)" opacity=".45"/>';
-
-    var shape = "";
-
-    if (product.pack === "dropper") {
-      shape =
-        '<rect x="150" y="22" width="20" height="26" rx="10" fill="var(--art-cap-dark)"/>' +
-        '<rect x="144" y="46" width="32" height="11" rx="3" fill="var(--art-cap)"/>' +
-        '<rect x="152" y="57" width="16" height="17" rx="2" fill="var(--art-stroke)" opacity=".55"/>' +
-        '<path d="M136 80c0-5 3-8 8-8h32c5 0 8 3 8 8v58c0 6-4 10-10 10h-28c-6 0-10-4-10-10z" fill="var(--art-body)" stroke="var(--art-stroke)" stroke-width="1.5"/>' +
-        '<rect x="141" y="78" width="7" height="60" rx="3.5" fill="#ffffff" opacity=".5"/>' +
-        '<rect x="142" y="92" width="36" height="36" rx="5" fill="var(--art-label)"/>' +
-        '<text x="160" y="108" text-anchor="middle" class="art-text">' + label + "</text>" +
-        '<line x1="151" y1="116" x2="169" y2="116" stroke="var(--art-ink)" stroke-width="1" opacity=".3"/>';
-    } else if (product.pack === "tube") {
-      shape =
-        '<rect x="138" y="28" width="44" height="9" rx="2" fill="var(--art-cap-dark)"/>' +
-        '<path d="M137 39h46l3 77c0 8-6 14-14 14h-24c-8 0-14-6-14-14z" fill="var(--art-body)" stroke="var(--art-stroke)" stroke-width="1.5"/>' +
-        '<rect x="141" y="46" width="7" height="62" rx="3.5" fill="#ffffff" opacity=".5"/>' +
-        '<rect x="143" y="82" width="34" height="36" rx="5" fill="var(--art-label)"/>' +
-        '<text x="160" y="97" text-anchor="middle" class="art-text">' + label + "</text>" +
-        '<circle cx="160" cy="107" r="3.2" fill="none" stroke="var(--art-ink)" stroke-width="1" opacity=".45"/>' +
-        '<path d="M160 101v-2M160 115v-2M154 107h-2M168 107h-2" stroke="var(--art-ink)" stroke-width="1" opacity=".4" stroke-linecap="round"/>' +
-        '<rect x="145" y="128" width="30" height="18" rx="5" fill="var(--art-cap)"/>';
-    } else if (product.pack === "pump") {
-      shape =
-        '<rect x="170" y="42" width="18" height="8" rx="3" fill="var(--art-cap-dark)"/>' +
-        '<rect x="146" y="34" width="30" height="12" rx="4" fill="var(--art-cap-dark)"/>' +
-        '<rect x="152" y="46" width="18" height="18" rx="2" fill="var(--art-cap)"/>' +
-        '<rect x="130" y="62" width="60" height="86" rx="13" fill="var(--art-body)" stroke="var(--art-stroke)" stroke-width="1.5"/>' +
-        '<rect x="136" y="70" width="8" height="68" rx="4" fill="#ffffff" opacity=".5"/>' +
-        '<rect x="139" y="86" width="42" height="40" rx="5" fill="var(--art-label)"/>' +
-        '<text x="160" y="103" text-anchor="middle" class="art-text">' + label + "</text>" +
-        '<line x1="150" y1="111" x2="170" y2="111" stroke="var(--art-ink)" stroke-width="1" opacity=".3"/>';
-    } else if (product.pack === "jar") {
-      shape =
-        '<rect x="118" y="70" width="84" height="28" rx="9" fill="var(--art-cap-dark)"/>' +
-        '<rect x="124" y="96" width="72" height="52" rx="13" fill="var(--art-body)" stroke="var(--art-stroke)" stroke-width="1.5"/>' +
-        '<rect x="130" y="102" width="8" height="38" rx="4" fill="#ffffff" opacity=".5"/>' +
-        '<rect x="140" y="108" width="40" height="24" rx="5" fill="var(--art-label)"/>' +
-        '<text x="160" y="123" text-anchor="middle" class="art-text">' + label + "</text>";
-    } else {
-      /* bottle (default) */
-      shape =
-        '<rect x="148" y="38" width="24" height="20" rx="3" fill="var(--art-cap)"/>' +
-        '<rect x="140" y="24" width="40" height="17" rx="4" fill="var(--art-cap-dark)"/>' +
-        '<rect x="134" y="54" width="52" height="94" rx="11" fill="var(--art-body)" stroke="var(--art-stroke)" stroke-width="1.5"/>' +
-        '<rect x="139" y="61" width="8" height="78" rx="4" fill="#ffffff" opacity=".5"/>' +
-        '<rect x="142" y="86" width="36" height="42" rx="6" fill="var(--art-label)"/>' +
-        '<text x="160" y="103" text-anchor="middle" class="art-text">' + label + "</text>" +
-        '<line x1="149" y1="111" x2="171" y2="111" stroke="var(--art-ink)" stroke-width="1" opacity=".35"/>' +
-        '<line x1="153" y1="117" x2="167" y2="117" stroke="var(--art-ink)" stroke-width="1" opacity=".25"/>';
+  /* Unbranded AI editorial photography for the ten K-Beauty picks (3:2, 1080x720).
+     No labels, logos, brand marks, text or faces — mood illustrations only. */
+  var KB_EDITORIAL = {
+    "cosrx-snail-96": {
+      src: "assets/editorial/kb-cosrx-snail-96.jpg",
+      alt: {
+        en: "Clear glass bottle of bouncy transparent gel essence beside a glossy swirl and a glass dropper on dark charcoal marble",
+        ja: "暗い大理石の上、透明でとろみのあるジェル状エッセンスが入った無地のガラス瓶と、光沢のある雫、ガラスのスポイト"
+      }
+    },
+    "skin1004-centella-ampoule": {
+      src: "assets/editorial/kb-skin1004-centella-ampoule.jpg",
+      alt: {
+        en: "Unbranded amber glass dropper bottle of golden ampoule with green centella leaves on dark marble",
+        ja: "暗い大理石の上、黄金色のアンプルが入った無地のアンバーガラス製スポイト瓶と緑のツボクサの葉"
+      }
+    },
+    "boj-relief-sun": {
+      src: "assets/editorial/kb-boj-relief-sun.jpg",
+      alt: {
+        en: "Unbranded ivory squeeze tube with a smooth swipe of creamy lotion and a few rice grains on dark marble",
+        ja: "暗い大理石の上、無地のアイボリーのチューブと、なめらかなクリームのスウォッチ、数粒の米"
+      }
+    },
+    "anua-heartleaf-77": {
+      src: "assets/editorial/kb-anua-heartleaf-77.jpg",
+      alt: {
+        en: "Frosted glass bottle of clear watery toner with fresh heartleaf leaves and a dark stone bowl on charcoal marble",
+        ja: "暗い大理石の上、すりガラス瓶の透明な化粧水と、みずみずしいドクダミの葉、黒い石の器"
+      }
+    },
+    "torriden-dive-in": {
+      src: "assets/editorial/kb-torriden-dive-in.jpg",
+      alt: {
+        en: "Unbranded clear glass dropper bottle of watery serum with a glass pipette and a falling drop over rippling clear serum",
+        ja: "暗い大理石の上、無地の透明ガラス製スポイト瓶と、スポイトから落ちる一滴、水面に広がる透明なセラム"
+      }
+    },
+    "boj-glow-deep": {
+      src: "assets/editorial/kb-boj-glow-deep.jpg",
+      alt: {
+        en: "Unbranded frosted dropper bottle of pale golden serum with a glowing golden swirl and scattered rice grains on dark marble",
+        ja: "暗い大理石の上、淡い黄金色のセラムが入った無地のすりガラス製スポイト瓶と、輝く黄金色のスウォッチ、米"
+      }
+    },
+    "cosrx-good-morning": {
+      src: "assets/editorial/kb-cosrx-good-morning.jpg",
+      alt: {
+        en: "Unbranded clear pump bottle of transparent gel cleanser with a soft lather and a green tea tree sprig on dark marble",
+        ja: "暗い大理石の上、無地の透明ポンプボトルに入ったジェル洗顔料と、やわらかな泡、緑のティーツリーの小枝"
+      }
+    },
+    "banila-clean-it-zero": {
+      src: "assets/editorial/kb-banila-clean-it-zero.jpg",
+      alt: {
+        en: "Open frosted glass jar of pale pink sherbet cleansing balm with a clear spatula and melting oil droplets on dark marble",
+        ja: "暗い大理石の上、淡いピンクのシャーベット状クレンジングバームが入ったすりガラス瓶と、クリアなスパチュラ、溶け出すオイル"
+      }
+    },
+    "etude-soonjung-2x": {
+      src: "assets/editorial/kb-etude-soonjung-2x.jpg",
+      alt: {
+        en: "Open frosted glass jar of thick ivory moisturizer cream with a whipped peak and a rich cream swatch on dark marble",
+        ja: "暗い大理石の上、濃厚なアイボリーの保湿クリームが入ったすりガラス瓶と、角の立つクリームのスウォッチ"
+      }
+    },
+    "skin1004-hyalu-cica-sun": {
+      src: "assets/editorial/kb-skin1004-hyalu-cica-sun.jpg",
+      alt: {
+        en: "Unbranded frosted pump bottle of milky sun serum with a glossy white ribbon and a green centella leaf on dark marble",
+        ja: "暗い大理石の上、乳白色のUVセラムが入った無地のすりガラス製ポンプボトルと、白いリボン状のセラム、緑のツボクサの葉"
+      }
     }
+  };
 
+  function kbEditorial(product) {
+    var entry = product && KB_EDITORIAL[product.id];
+    if (!entry) return null;
+    return {
+      src: entry.src,
+      alt: entry.alt[state.lang] || entry.alt.en
+    };
+  }
+
+  function kbImageHtml(product, decorative) {
+    var art = kbEditorial(product);
+    if (!art) return "";
     return (
-      '<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">' +
-      decor +
-      shape +
-      "</svg>"
+      '<img src="' + esc(art.src) + '" alt="' + esc(decorative ? "" : art.alt) + '"' +
+      ' width="1080" height="720" loading="lazy" decoding="async" />'
     );
   }
 
@@ -982,7 +1002,7 @@
     return (
       '<article class="pcard" style="--i:' + (index % 9) + '" data-palette="' + esc(product.palette) + '" data-product-card="' + esc(product.id) + '" aria-labelledby="title-' + esc(product.id) + '">' +
       '<div class="pcard-art">' +
-      packArt(product) +
+      kbImageHtml(product) +
       '<span class="pcard-cat">' + esc(product.category) + "</span>" +
       (hasLiveLink
         ? '<span class="pcard-ad" title="' + esc(t("card.adTitle")) + '">#ad</span>'
@@ -1124,7 +1144,7 @@
       '<article class="routine-step" data-palette="' + esc(product.palette) + '">' +
       '<div class="step-rail" aria-hidden="true">' +
       '<span class="step-num">' + esc(step.label.replace(/\D/g, "")) + "</span>" +
-      '<span class="step-thumb">' + packArt(product) + "</span>" +
+      '<span class="step-thumb">' + kbImageHtml(product, true) + "</span>" +
       "</div>" +
       '<div class="step-body">' +
       '<p class="step-label">' + esc(step.label) + "</p>" +

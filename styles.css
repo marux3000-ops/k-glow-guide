@@ -1057,28 +1057,37 @@ html[lang="ja"] .stamp-text {
 
 .pcard-art {
   position: relative;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 3 / 2;
   overflow: hidden;
-  background: var(--art-bg);
+  background: #121118;
 }
 
 .pcard-art::before {
   content: "";
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(60% 74% at 50% 44%, var(--art-glow, rgba(212, 180, 131, 0.18)) 0%, transparent 72%),
-    linear-gradient(180deg, rgba(8, 7, 10, 0) 62%, rgba(8, 7, 10, 0.5) 100%);
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 7, 10, 0.55) 0%,
+    rgba(8, 7, 10, 0) 34%,
+    rgba(8, 7, 10, 0) 58%,
+    rgba(8, 7, 10, 0.62) 100%
+  );
   pointer-events: none;
 }
 
-.pcard-art svg {
-  position: relative;
-  z-index: 1;
+.pcard-art img {
   width: 100%;
   height: 100%;
   display: block;
-  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 16px rgba(212, 180, 131, 0.1));
+  object-fit: cover;
+  filter: saturate(0.96) brightness(0.92);
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.pcard:hover .pcard-art img {
+  transform: scale(1.05);
 }
 
 .pcard-cat {
@@ -1816,13 +1825,15 @@ html[lang="ja"] .stamp-text {
   height: 28px;
   border-radius: 8px;
   overflow: hidden;
-  background: var(--art-bg);
+  background: #121118;
   border: 1px solid rgba(212, 180, 131, 0.25);
 }
 
-.step-thumb svg {
+.step-thumb img {
   width: 100%;
   height: 100%;
+  display: block;
+  object-fit: cover;
 }
 
 .step-body {
@@ -3397,7 +3408,7 @@ body {
 }
 
 .pcard-art {
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 3 / 2;
 }
 
 .pcard-title {
