@@ -931,6 +931,12 @@ ul {
     radial-gradient(560px 300px at 4% 96%, rgba(47, 82, 92, 0.1), transparent 68%);
 }
 
+/* Plain banners have no photograph beside them, so their title can breathe */
+.page-banner--about .page-title,
+.page-banner--plain .page-title {
+  max-width: 26ch;
+}
+
 .page-banner-inner {
   position: relative;
   padding-top: 84px;
