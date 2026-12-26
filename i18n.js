@@ -55,30 +55,27 @@ window.KGG_I18N = {
       "lang.aria": "Language",
 
       /* Home — editorial landing */
-      "home.hero.eyebrow": "A quiet journal of Korea travel & K-beauty",
+      "home.hero.eyebrow": "A curated Korea travel & K-beauty journal",
       "home.hero.title1": "Korea, at its",
       "home.hero.title2": "golden hour.",
       "home.hero.lede":
-        "From dawn-lit hanok eaves to quiet coastal towns — curated stays, head spas, tours and eSIM, alongside an ingredient-first K-beauty edit. Quietly chosen, clearly disclosed.",
+        "From dawn-lit hanok eaves to quiet coastal towns — curated stays, head spas, tours and eSIM, alongside an ingredient-first K-beauty edit. Honest picks, clearly disclosed.",
       "home.hero.cta1": "Explore Korea Travel",
       "home.hero.cta2": "K-Beauty Guide",
       "home.hero.meta1": "Seoul · Busan · Jeju · Gangneung",
       "home.hero.meta2": "{a} travel picks · {b} ingredient notes",
-      "home.hero.caption": "Bukchon hanok rooftops, Seoul — at golden hour",
-      "home.hero.imgAlt":
-        "Golden-hour view over traditional hanok tiled rooftops toward the Seoul skyline and mountains",
-      "home.showcase.eyebrow": "Two quiet paths",
-      "home.showcase.title": "Two quiet doors into Korea.",
+      "home.showcase.eyebrow": "Choose your path",
+      "home.showcase.title": "Two ways into Korea.",
       "home.showcase.travelKicker": "01 — Travel",
       "home.showcase.travelTitle": "Korea Travel",
       "home.showcase.travelDesc":
-        "Quiet stays, head spas, tours & eSIM across Seoul, Busan, Jeju & Gangneung.",
+        "Curated stays, head spas, tours & eSIM across Seoul, Busan, Jeju & Gangneung.",
       "home.showcase.travelCta": "Explore Travel",
       "home.showcase.travelAlt":
         "A snowy Korean seaside pavilion and pine trees at blue hour",
       "home.showcase.kbeautyKicker": "02 — K-Beauty",
       "home.showcase.kbeautyTitle": "K-Beauty",
-      "home.showcase.kbeautyDesc": "Ingredient-first Korean skincare rituals & an editorial guide.",
+      "home.showcase.kbeautyDesc": "Ingredient-first skincare routines & editorial guide.",
       "home.showcase.kbeautyCta": "Read the Guide",
       "home.showcase.kbeautyAlt":
         "A minimalist unbranded serum bottle on dark marble in warm champagne light",
@@ -523,30 +520,27 @@ window.KGG_I18N = {
       "lang.aria": "言語",
 
       /* ホーム — エディトリアルなランディング */
-      "home.hero.eyebrow": "韓国旅行とKビューティーの、静かなジャーナル",
+      "home.hero.eyebrow": "韓国旅行とKビューティーの厳選ジャーナル",
       "home.hero.title1": "韓国の、いちばん",
       "home.hero.title2": "美しい時間へ。",
       "home.hero.lede":
-        "夜明けの韓屋の軒先から、静かな海辺の町まで。厳選した宿・ヘッドスパ・ツアー・eSIMと、成分から選ぶKビューティー。静かに選び、収益はきちんと開示します。",
+        "夜明けの韓屋の軒先から、静かな海辺の町まで。厳選した宿・ヘッドスパ・ツアー・eSIMと、成分から選ぶKビューティー。おすすめは正直に、収益はきちんと開示します。",
       "home.hero.cta1": "韓国旅行を見る",
       "home.hero.cta2": "Kビューティーガイド",
       "home.hero.meta1": "ソウル・釜山・済州・江陵",
       "home.hero.meta2": "旅ピック{a}件・成分ノート{b}件",
-      "home.hero.caption": "ソウル・北村の韓屋の瓦屋根、夕暮れどき",
-      "home.hero.imgAlt":
-        "夕暮れの光に包まれた韓屋の瓦屋根と、ソウルの街並み・山々",
-      "home.showcase.eyebrow": "静かな二つの道",
-      "home.showcase.title": "韓国への、静かな2つの入口。",
+      "home.showcase.eyebrow": "ご覧になりたいテーマを",
+      "home.showcase.title": "韓国への、2つの入口。",
       "home.showcase.travelKicker": "01 — 旅行",
       "home.showcase.travelTitle": "韓国旅行",
       "home.showcase.travelDesc":
-        "ソウル・釜山・済州・江陵の静かな宿、ヘッドスパ、ツアー、eSIM。",
+        "ソウル・釜山・済州・江陵の厳選した宿、ヘッドスパ、ツアー、eSIM。",
       "home.showcase.travelCta": "旅行ページへ",
       "home.showcase.travelAlt":
         "夕暮れの静かな韓国の海辺の東屋と松",
       "home.showcase.kbeautyKicker": "02 — Kビューティー",
       "home.showcase.kbeautyTitle": "Kビューティー",
-      "home.showcase.kbeautyDesc": "成分から考える韓国スキンケアルーティンとエディトリアルガイド。",
+      "home.showcase.kbeautyDesc": "成分から考えるスキンケアルーティンとエディトリアルガイド。",
       "home.showcase.kbeautyCta": "ガイドを読む",
       "home.showcase.kbeautyAlt":
         "シャンパンゴールドの光に照らされた、黒い大理石の上のミニマルな美容液ボトル",
