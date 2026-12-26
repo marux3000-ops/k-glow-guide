@@ -64,6 +64,9 @@ window.KGG_I18N = {
       "home.hero.cta2": "K-Beauty Guide",
       "home.hero.meta1": "Seoul · Busan · Jeju · Gangneung",
       "home.hero.meta2": "{a} travel picks · {b} ingredient notes",
+      "home.hero.caption": "Bukchon hanok rooftops, Seoul — at golden hour",
+      "home.hero.imgAlt":
+        "Golden-hour view over traditional hanok tiled rooftops toward the Seoul skyline and mountains",
       "home.showcase.eyebrow": "Two quiet paths",
       "home.showcase.title": "Two quiet doors into Korea.",
       "home.showcase.travelKicker": "01 — Travel",
@@ -529,6 +532,9 @@ window.KGG_I18N = {
       "home.hero.cta2": "Kビューティーガイド",
       "home.hero.meta1": "ソウル・釜山・済州・江陵",
       "home.hero.meta2": "旅ピック{a}件・成分ノート{b}件",
+      "home.hero.caption": "ソウル・北村の韓屋の瓦屋根、夕暮れどき",
+      "home.hero.imgAlt":
+        "夕暮れの光に包まれた韓屋の瓦屋根と、ソウルの街並み・山々",
       "home.showcase.eyebrow": "静かな二つの道",
       "home.showcase.title": "韓国への、静かな2つの入口。",
       "home.showcase.travelKicker": "01 — 旅行",
