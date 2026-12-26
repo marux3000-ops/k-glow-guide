@@ -28,6 +28,30 @@
 
 window.KGG_TRAVEL_ITEMS = [
   /* ------------------------------------------------------------------------
+     2026-12-26 · 신규 픽(부산 스파) — Klook · 파트너 829623 (302+pid 검증)
+     ---------------------------------------------------------------------- */
+  {
+    id: "busan-spa",
+    image: "assets/editorial/trip-spa.jpg",
+    category: "spa",
+    region: "busan",
+    partner: "klook",
+    badge: "Busan Spa & Hot Springs",
+    badge_ja: "釜山スパ・温泉",
+    title_en: "SpaLand Centum City Ticket in Busan",
+    title_ja: "釜山 スパランド センタムシティ 入場券",
+    desc_en:
+      "18 hot springs and 13 theme spas fed by warm spring water pulled up from 1,000 metres underground, plus a Korean jjimjilbang sauna in Haeundae's Centum City. Reserve online and show your mobile ticket at the entrance.",
+    desc_ja:
+      "地下1,000mから汲み上げた温泉を使う18の湯と13のテーマスパ、さらに韓国式サウナ「チムジルバン」も楽しめる海雲台（ヘウンデ）センタムシティのスパ。オンラインで予約し、入口でモバイルチケットを提示するだけ。",
+    cta_en: "Book Spa Ticket →",
+    cta_ja: "スパ入場券を予約 →",
+    url: "https://klook.tpx.gr/rzEcTtoa",
+    featured: false,
+    addedDate: "2026-12-26"
+  },
+
+  /* ------------------------------------------------------------------------
      2026-12-26 · 기존 Korea Trip Essentials 3개 (Klook · Yesim) — 유지
      ---------------------------------------------------------------------- */
   {
