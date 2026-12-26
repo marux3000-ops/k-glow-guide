@@ -18,6 +18,12 @@ window.KGG_CONFIG = {
     "A curated edit of Korean skincare, matched to your skin and your region.",
   defaultRegion: "us",
 
+  /* ---- Contact email (optional) --------------------------------------- *
+   * 공개할 이메일 주소가 정해지면 아래 문자열에 넣으세요.
+   * 비워두면 About > Contact 섹션에는 공식 YouTube 채널과 "coming soon" 문구만 표시됩니다.
+   * -------------------------------------------------------------------- */
+  contactEmail: "",
+
   /* ---- 2. Affiliate links --------------------------------------------- *
    * 실제 제휴 링크가 아직 없으면 값은 "YOUR_AFFILIATE_LINK" 그대로 두세요.
    * https:// 링크가 없는 상품은 깨진 버튼 대신 "Editorial Pick" 안내로 표시됩니다.

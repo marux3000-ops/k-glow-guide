@@ -28,7 +28,7 @@ window.KGG_I18N = {
         "Curated stays, head spas, tours and eSIM across Korea — alongside an ingredient-first K-beauty guide.",
       travelTitle: "Korea Travel Picks — K-Glow Travel",
       kbeautyTitle: "K-Beauty: Ingredient & Routine Guide — K-Glow Travel",
-      aboutTitle: "About, Disclosure & FAQ — K-Glow Travel"
+      aboutTitle: "About, Disclosure, Privacy & FAQ — K-Glow Travel"
     },
 
     ui: {
@@ -36,6 +36,8 @@ window.KGG_I18N = {
       "disclosure.aria": "Affiliate disclosure",
       "disclosure.top":
         "Affiliate Disclosure: As an affiliate, we earn a commission from qualifying purchases made through links on this site at no extra cost to you.",
+      "disclosure.short":
+        "We earn a commission from qualifying links — no extra cost to you.",
       "brand.sub": "Korea travel & K-beauty, curated",
       "brand.homeAria": "K-Glow Travel home",
       "nav.primaryAria": "Primary",
@@ -49,6 +51,7 @@ window.KGG_I18N = {
       "nav.curate": "How we curate",
       "nav.faq": "FAQ",
       "region.label": "Shopping from",
+      "region.labelEditorial": "Store guide for",
       "lang.aria": "Language",
 
       /* Home — editorial landing */
@@ -138,7 +141,7 @@ window.KGG_I18N = {
       "routine.reset": "Reset answers",
       "routine.placeholderTitle": "Your 3-step routine will appear here",
       "routine.placeholderBody":
-        "Pick your skin type and main focus on the left. We'll choose a cleanser, a treatment and a final step that fits you — and your selected region's stores.",
+        "Pick your skin type and main focus on the left. We'll choose a cleanser, a treatment and a final step that fits you.",
       "routine.missingSkin": "Pick your skin type to get started.",
       "routine.missingConcern": "Now choose what you'd like to focus on.",
       "routine.oneMore": "One more question",
@@ -194,7 +197,7 @@ window.KGG_I18N = {
       "kbeauty.eyebrow": "03 — K-Beauty",
       "kbeauty.title": "The Ingredient & Routine Guide",
       "kbeauty.lede":
-        "An editorial edit of ten Korean skincare staples — read each formula by its key ingredients, then build a simple cleanse–treat–seal routine. No invented prices, no made-up reviews.",
+        "An editorial edit of ten Korean skincare staples — read each formula by its key ingredients, then build a simple cleanse–treat–seal routine. Editorial guide · verified partner links added as partnerships open. No invented prices, no made-up reviews.",
       "about.eyebrow": "04 — About",
       "about.title": "About K-Glow Travel",
       "about.lede":
@@ -212,10 +215,36 @@ window.KGG_I18N = {
       "about.noFakeBody":
         "No invented prices, star ratings or reviews, no fake discounts, no claims of a partnership we don't have. Editorial imagery is always labelled as AI-generated here.",
       "about.storesEyebrow": "Regional guide",
+      "about.storesEyebrowEditorial": "Reference — Regional store guide",
       "about.storesTitle": "Where our partner links go",
+      "about.storesTitleEditorial": "Where our links will point",
       "about.storesLede":
         "Which stores appear depends on the shopping region you choose on the K-Beauty page. Travel picks link to Klook and Yesim worldwide.",
+      "about.storesLedeEditorial":
+        "A reference for the stores each region's guide is set up to use once partnerships open. Today the only live partner links are the travel picks (Klook and Yesim) — K-beauty store links are not active yet.",
       "about.storesIn": "Available in",
+      "about.storesInEditorial": "Planned for",
+
+      "about.privacyEyebrow": "Privacy & Contact",
+      "about.privacyTitle": "Privacy Policy & Contact",
+      "about.privacyCardTitle": "Privacy Policy",
+      "about.privacyIntro":
+        "K-Glow Travel is an independent editorial guide. This site has no accounts, no checkout and no newsletter form — we do not ask for or store your name, email address or payment details.",
+      "about.privacyStorage":
+        "Cookies & local storage: this site sets no tracking or advertising cookies. Your browser's local storage keeps only two preference values so the page remembers your choices: kgg-lang (language) and kgg-region (store-guide region). Clearing your browser data removes them.",
+      "about.privacyAffiliate":
+        "Affiliate links: travel picks link to Klook and Yesim through Travelpayouts (partner ID 829623). When you click a partner link, that platform may set cookies and receive standard request data such as your IP address and referring page under its own privacy policy. K-beauty store links, once live, will be covered by each store's own privacy policy.",
+      "about.privacyFonts":
+        "Web fonts: typefaces are loaded from Google Fonts, which receives your IP address like any external web request.",
+      "about.privacyContact":
+        "Questions about this policy can reach us through our YouTube channel below.",
+      "about.contactTitle": "Contact",
+      "about.contactBody":
+        "For editorial corrections, partnership or business inquiries, the best place to reach us today is our YouTube channel:",
+      "about.contactChannel": "YouTube — @kglow_guide",
+      "about.contactSoon":
+        "Business & partnership inquiries — dedicated contact email coming soon.",
+      "about.contactEmailLabel": "Email",
 
       "curate.eyebrow": "How We Curate",
       "curate.title": "Honest by default.",
@@ -228,6 +257,8 @@ window.KGG_I18N = {
       "curate.c3t": "Region-aware links",
       "curate.c3p":
         "Where you shop changes which stores can help. Outside the U.S. our partner links cover Olive Young Global, YesStyle and StyleKorean; for the U.S. we focus on Amazon US and YesStyle, because Olive Young Global does not ship to U.S. addresses.",
+      "curate.c3pEditorial":
+        "Where you shop changes which stores can help. Outside the U.S. the regional store guide covers Olive Young Global, YesStyle and StyleKorean; for the U.S. it points to Amazon US and YesStyle, because Olive Young Global does not ship to U.S. addresses. These are reference targets for now — verified partner links are added as partnerships open.",
       "curate.note":
         '<strong>A note on ingredients:</strong> highlights reflect how each formula is commonly described by its brand and retailers. They are not medical claims, and formulas can be reformulated — check the full ingredient list and patch-test before use. Some links on this site are affiliate links; see the <a href="#disclosure">affiliate disclosure</a>.',
 
@@ -241,13 +272,13 @@ window.KGG_I18N = {
         'Olive Young Global does not ship to U.S. addresses, so when "United States" is selected the site focuses on Amazon US and YesStyle. Choose another region in the header and the available stores switch to Olive Young Global, YesStyle and StyleKorean.',
       "faq.q3": "Do you show live prices?",
       "faq.a3":
-        'No. Prices, discounts and stock change too fast to keep accurate on a curated page, so we don\'t quote them. A live "Check price" button opens the store page showing the current price and availability. A pick marked <span class="inline-ed">Editorial Pick</span> has no partner link yet, so we show no button rather than a broken one — look for the product at an authorized retailer.',
+        'No. Prices, discounts and stock change too fast to keep accurate on a curated page, so we don\'t quote them. When a partner link is live, a "Check price" button opens the store page showing the current price and availability. A pick with no live link yet carries an editorial note instead of a button — never a broken one; look for the product at an authorized retailer.',
       "faq.q4": "How are the products chosen?",
       "faq.a4":
-        'It\'s a small edit of widely used Korean formulas across cleansers, toners, essences, serums, creams and sunscreens. We match by key ingredients and skin type. Nothing is ranked by commission — the order of the edit is fixed, and a pick carries an <span class="inline-ad">#ad</span> label only while an affiliate link is active. Picks without a link are marked <span class="inline-ed">Editorial Pick</span>.',
+        'It\'s a small edit of widely used Korean formulas across cleansers, toners, essences, serums, creams and sunscreens. We match by key ingredients and skin type. Nothing is ranked by commission — the order of the edit is fixed, and a pick carries an <span class="inline-ad">#ad</span> label only while an affiliate link is active. Picks without a live link are marked with an editorial note instead.',
       "faq.q5": "Are the store links affiliate links?",
       "faq.a5":
-        'Some are. When a store button carries an <span class="inline-ad">#ad</span> label — and on the Korea Travel Picks cards — we may earn a commission from qualifying purchases at no extra cost to you. Picks marked <span class="inline-ed">Editorial Pick</span> have no affiliate link attached.',
+        'Some are. When a store button carries an <span class="inline-ad">#ad</span> label — and on the Korea Travel Picks cards — we may earn a commission from qualifying purchases at no extra cost to you. Today the live affiliate links are the travel picks (Klook and Yesim); picks shown as an editorial note have no affiliate link attached.',
       "faq.q6": "Is a routine builder enough for my skin concerns?",
       "faq.a6":
         "It's a simple starting point built from the ten products on this page. If you have a persistent skin condition, allergies or you're using prescription treatment, ask a dermatologist or pharmacist before adding new products.",
@@ -266,6 +297,9 @@ window.KGG_I18N = {
       "footer.copyrightTail": ". All rights reserved.",
       "footer.madeFor": "Made for curious skin, everywhere.",
       "footer.ai": "Editorial photography is AI-generated.",
+      "footer.legal": "Legal & Contact",
+      "footer.privacy": "Privacy Policy",
+      "footer.contact": "Contact",
 
       /* dynamic strings rendered by app.js */
       "count.all": "Showing all {n} picks",
@@ -273,6 +307,7 @@ window.KGG_I18N = {
       "count.filtered": "Showing {a} of {b} picks · {scope}",
       "count.scopeAll": "all concerns",
       "region.prefix": "<strong>Shopping from {label}.</strong> ",
+      "region.prefixEditorial": "<strong>Editorial guide · {label}.</strong> ",
       "card.bestFor": "Best for:",
       "card.keyIngredients": "Key ingredients",
       "card.skinTypes": "Skin types",
@@ -282,7 +317,7 @@ window.KGG_I18N = {
       "card.priceNoteUnlinked": "Editorial entry — no partner link is attached to this pick.",
       "card.adTitle": "Affiliate links — we may earn a commission",
       "editorial.title": "Editorial ingredient note",
-      "editorial.sub": "Find at an authorized retailer · check the full ingredient list",
+      "editorial.sub": "Editorial guide · verified partner links added as partnerships open",
       "about.storesAria": "Shopping regions and the stores linked for each",
       "about.storesListAria": "Stores available for this region",
       "store.checkPrice": "Check price",
@@ -330,17 +365,23 @@ window.KGG_I18N = {
       us: {
         label: "United States",
         notice:
-          "Olive Young Global does not ship to U.S. addresses, so the United States edit focuses on Amazon US and YesStyle. Prices, shipping and duties are confirmed at each store's checkout."
+          "Olive Young Global does not ship to U.S. addresses, so the United States edit focuses on Amazon US and YesStyle. Prices, shipping and duties are confirmed at each store's checkout.",
+        noticeEditorial:
+          "Verified partner links are added as partnerships open — for now every K-beauty pick is an editorial ingredient note with no buy button. When links go live, U.S. readers will be pointed to Amazon US and YesStyle (Olive Young Global does not ship to U.S. addresses)."
       },
       eu: {
         label: "Europe & UK",
         notice:
-          "Where a partner link is live, it opens Olive Young Global, YesStyle or StyleKorean. Prices, shipping and import duties for Europe & UK are confirmed at each store's checkout."
+          "Where a partner link is live, it opens Olive Young Global, YesStyle or StyleKorean. Prices, shipping and import duties for Europe & UK are confirmed at each store's checkout.",
+        noticeEditorial:
+          "Verified partner links are added as partnerships open — for now every K-beauty pick is an editorial ingredient note with no buy button. When links go live, Europe & UK readers will be pointed to Olive Young Global, YesStyle and StyleKorean."
       },
       asia: {
         label: "Asia & Global",
         notice:
-          "Where a partner link is live, it opens Olive Young Global, YesStyle or StyleKorean. Prices, shipping and duties for your destination are confirmed at each store's checkout."
+          "Where a partner link is live, it opens Olive Young Global, YesStyle or StyleKorean. Prices, shipping and duties for your destination are confirmed at each store's checkout.",
+        noticeEditorial:
+          "Verified partner links are added as partnerships open — for now every K-beauty pick is an editorial ingredient note with no buy button. When links go live, readers in Asia & beyond will be pointed to Olive Young Global, YesStyle and StyleKorean."
       }
     },
 
@@ -452,7 +493,7 @@ window.KGG_I18N = {
         "韓国の厳選した宿・ヘッドスパ・ツアー・eSIMと、成分重視のKビューティーガイド。",
       travelTitle: "韓国トラベル・ピック — K-Glow Travel",
       kbeautyTitle: "Kビューティー：成分とルーティンのガイド — K-Glow Travel",
-      aboutTitle: "サイトについて・開示・よくある質問 — K-Glow Travel"
+      aboutTitle: "サイトについて・開示・プライバシー・よくある質問 — K-Glow Travel"
     },
 
     ui: {
@@ -460,6 +501,8 @@ window.KGG_I18N = {
       "disclosure.aria": "アフィリエイト開示",
       "disclosure.top":
         "アフィリエイト開示：当サイトはアフィリエイトとして、サイト内のリンク経由で対象の購入が行われた場合、お客様の追加負担なしで報酬を受け取ることがあります。",
+      "disclosure.short":
+        "対象リンク経由の購入で当サイトは報酬を受け取ることがあります（追加負担なし）。",
       "brand.sub": "韓国旅行とKビューティーを厳選",
       "brand.homeAria": "K-Glow Travel ホーム",
       "nav.primaryAria": "メインメニュー",
@@ -473,6 +516,7 @@ window.KGG_I18N = {
       "nav.curate": "厳選のこだわり",
       "nav.faq": "よくある質問",
       "region.label": "お届け地域",
+      "region.labelEditorial": "ストアガイド",
       "lang.aria": "言語",
 
       /* ホーム — エディトリアルなランディング */
@@ -562,7 +606,7 @@ window.KGG_I18N = {
       "routine.reset": "回答をリセット",
       "routine.placeholderTitle": "あなたの3ステップがここに表示されます",
       "routine.placeholderBody":
-        "左で肌質と気になる悩みを選んでください。あなたと、選択中の地域のストアに合ったクレンザー・美容液・最後のステップを選びます。",
+        "左で肌質と気になる悩みを選んでください。あなたに合ったクレンザー・美容液・最後のステップを選びます。",
       "routine.missingSkin": "まずは肌質を選んでください。",
       "routine.missingConcern": "次に、気になる悩みを選んでください。",
       "routine.oneMore": "あと1つ質問です",
@@ -617,7 +661,7 @@ window.KGG_I18N = {
       "kbeauty.eyebrow": "03 — Kビューティー",
       "kbeauty.title": "成分とルーティンのガイド",
       "kbeauty.lede":
-        "韓国スキンケアの定番10品を、成分から読み解くエディトリアル。主な成分で処方を見比べ、洗う→整える→守るのシンプルな3ステップを組み立てられます。でたらめな価格も、作り話の口コミもありません。",
+        "韓国スキンケアの定番10品を、成分から読み解くエディトリアル。主な成分で処方を見比べ、洗う→整える→守るのシンプルな3ステップを組み立てられます。エディトリアルガイド · 提携が決まり次第、検証済みのパートナーリンクを追加します。でたらめな価格も、作り話の口コミもありません。",
       "about.eyebrow": "04 — について",
       "about.title": "K-Glow Travel について",
       "about.lede":
@@ -635,10 +679,36 @@ window.KGG_I18N = {
       "about.noFakeBody":
         "実際の価格・星評価・体験していない口コミの創作、偽の割引、提携していない相手との提携表記は一切しません。AI生成の画像は、このページで明記しています。",
       "about.storesEyebrow": "地域別ガイド",
+      "about.storesEyebrowEditorial": "参考：地域別ストアガイド",
       "about.storesTitle": "提携リンクの行き先",
+      "about.storesTitleEditorial": "提携リンクの行き先（予定）",
       "about.storesLede":
         "表示されるストアは、Kビューティーページで選んだお届け地域によって変わります。旅行ピックは世界中どこからでも Klook と Yesim につながります。",
+      "about.storesLedeEditorial":
+        "提携が始まった際に、地域ごとのガイドが案内する予定のストアを参考としてまとめています。現在有効な提携リンクは旅行ピック（Klook・Yesim）のみで、Kビューティーのストアリンクはまだ有効ではありません。",
       "about.storesIn": "利用できる地域",
+      "about.storesInEditorial": "対象地域（予定）",
+
+      "about.privacyEyebrow": "プライバシーとお問い合わせ",
+      "about.privacyTitle": "プライバシーポリシーとお問い合わせ",
+      "about.privacyCardTitle": "プライバシーポリシー",
+      "about.privacyIntro":
+        "K-Glow Travel は独立したエディトリアルガイドです。このサイトにはアカウント・決済・メールマガジンの登録フォームはなく、氏名・メールアドレス・支払い情報をお尋ねしたり保存したりすることはありません。",
+      "about.privacyStorage":
+        "Cookie とローカルストレージ：このサイトは追跡・広告用の Cookie を設定しません。ブラウザのローカルストレージには、表示設定を覚えておくための2つの値だけを保存します：kgg-lang（言語）と kgg-region（ストアガイドの地域）。ブラウザのデータを消去すると削除されます。",
+      "about.privacyAffiliate":
+        "アフィリエイトリンク：旅行ピックは Travelpayouts（パートナーID 829623）を通じて Klook・Yesim にリンクしています。提携リンクをクリックすると、各プラットフォームは自らのプライバシーポリシーに基づき Cookie を設定し、IP アドレスやリファラーなどの標準的なリクエスト情報を受け取ることがあります。Kビューティーのストアリンクは、有効になった時点で各ストアのプライバシーポリシーが適用されます。",
+      "about.privacyFonts":
+        "Web フォント：書体は Google Fonts から読み込んでおり、通常の外部リクエストと同様に IP アドレスが Google に送信されます。",
+      "about.privacyContact":
+        "このポリシーについてのご質問は、下の YouTube チャンネルからお寄せください。",
+      "about.contactTitle": "お問い合わせ",
+      "about.contactBody":
+        "記事の訂正、提携・ビジネスのご相談は、現在のところ下の YouTube チャンネルが最も確実な連絡先です：",
+      "about.contactChannel": "YouTube — @kglow_guide",
+      "about.contactSoon":
+        "ビジネス・提携のお問い合わせ用の専用メールアドレスは準備中です。",
+      "about.contactEmailLabel": "メール",
 
       "curate.eyebrow": "厳選のこだわり",
       "curate.title": "まず、正直であること。",
@@ -651,6 +721,8 @@ window.KGG_I18N = {
       "curate.c3t": "地域に合わせたリンク",
       "curate.c3p":
         "お住まいの地域によって、利用できるストアは変わります。アメリカ以外では Olive Young Global・YesStyle・StyleKorean をご案内し、アメリカでは Amazon US と YesStyle を中心にご案内しています（Olive Young Global はアメリカ国内へ発送しないため）。",
+      "curate.c3pEditorial":
+        "お住まいの地域によって、利用できるストアは変わります。アメリカ以外では Olive Young Global・YesStyle・StyleKorean、アメリカでは Amazon US と YesStyle を地域ガイドでご案内しています（Olive Young Global はアメリカ国内へ発送しないため）。現在は参考情報で、提携が決まり次第、検証済みのパートナーリンクを追加します。",
       "curate.note":
         '<strong>成分についての注意：</strong>主な成分は、各ブランドや販売店による一般的な説明をもとにしています。医療的な効能をうたうものではありません。処方が変更されることもあるため、使用前に全成分を確認し、パッチテストを行ってください。当サイトにはアフィリエイトリンクが含まれます。詳しくは<a href="#disclosure">アフィリエイト開示</a>をご覧ください。',
 
@@ -664,13 +736,13 @@ window.KGG_I18N = {
         "Olive Young Global はアメリカ国内の住所へ発送していないため、「アメリカ」を選択すると Amazon US と YesStyle が中心になります。ヘッダーで別の地域を選ぶと、Olive Young Global・YesStyle・StyleKorean に切り替わります。",
       "faq.q3": "実際の価格は表示されますか？",
       "faq.a3":
-        'いいえ。価格・割引・在庫は変動が速く、厳選ページで正確に保てないため記載していません。「価格を見る」ボタンからストアページが開き、最新の価格と在庫状況を確認できます。<span class="inline-ed">エディトリアル・ピック</span>と表示された商品はまだ提携リンクがないため、壊れたボタンを置かず何も表示していません。正規販売店でお探しください。',
+        'いいえ。価格・割引・在庫は変動が速く、厳選ページで正確に保てないため記載していません。提携リンクが有効な場合は「価格を見る」ボタンからストアページが開き、最新の価格と在庫状況を確認できます。まだ有効なリンクのない商品には、壊れたボタンの代わりにエディトリアルな注記を表示しています。正規販売店でお探しください。',
       "faq.q4": "商品はどのように選ばれていますか？",
       "faq.a4":
-        'クレンザー・化粧水・エッセンス・セラム・クリーム・日焼け止めから、広く使われている韓国コスメの処方をすっきり厳選しています。主な成分と肌質で選びました。報酬の高さで順位づけはしていません。掲載順は固定で、<span class="inline-ad">#ad</span>ラベルはアフィリエイトリンクが有効な間だけ表示します。リンクのない商品は<span class="inline-ed">エディトリアル・ピック</span>として表示しています。',
+        'クレンザー・化粧水・エッセンス・セラム・クリーム・日焼け止めから、広く使われている韓国コスメの処方をすっきり厳選しています。主な成分と肌質で選びました。報酬の高さで順位づけはしていません。掲載順は固定で、<span class="inline-ad">#ad</span>ラベルはアフィリエイトリンクが有効な間だけ表示します。有効なリンクがまだない商品は、エディトリアルな注記で表示しています。',
       "faq.q5": "ストアへのリンクはアフィリエイトリンクですか？",
       "faq.a5":
-        '一部はそうです。<span class="inline-ad">#ad</span>ラベルの付いたストアボタンや、韓国トラベル・ピックのカードでは、対象の購入に対してお客様の追加負担なしで当サイトが報酬を受け取ることがあります。<span class="inline-ed">エディトリアル・ピック</span>の商品にはアフィリエイトリンクは付いていません。',
+        '一部はそうです。<span class="inline-ad">#ad</span>ラベルの付いたストアボタンや、韓国トラベル・ピックのカードでは、対象の購入に対してお客様の追加負担なしで当サイトが報酬を受け取ることがあります。現在有効なアフィリエイトリンクは旅行ピック（Klook・Yesim）で、エディトリアルな注記の商品にはアフィリエイトリンクは付いていません。',
       "faq.q6": "ルーティン診断だけで肌悩みは大丈夫ですか？",
       "faq.a6":
         "このページの10商品から組み立てた、シンプルな出発点です。皮膚の症状が続く場合やアレルギーがある場合、治療薬を使用中の場合は、新しい商品を加える前に皮膚科医や薬剤師にご相談ください。",
@@ -689,6 +761,9 @@ window.KGG_I18N = {
       "footer.copyrightTail": "。無断転載・複製を禁じます。",
       "footer.madeFor": "肌の好奇心が、どこにいても満たされますように。",
       "footer.ai": "エディトリアル写真はAI生成です。",
+      "footer.legal": "規約とお問い合わせ",
+      "footer.privacy": "プライバシーポリシー",
+      "footer.contact": "お問い合わせ",
 
       /* dynamic strings rendered by app.js */
       "count.all": "全{n}件を表示中",
@@ -696,6 +771,7 @@ window.KGG_I18N = {
       "count.filtered": "全{b}件中{a}件を表示 · {scope}",
       "count.scopeAll": "すべての悩み",
       "region.prefix": "<strong>お届け先：{label}。</strong>",
+      "region.prefixEditorial": "<strong>エディトリアルガイド · {label}。</strong>",
       "card.bestFor": "おすすめ：",
       "card.keyIngredients": "主な成分",
       "card.skinTypes": "対応肌質",
@@ -705,7 +781,7 @@ window.KGG_I18N = {
       "card.priceNoteUnlinked": "エディトリアル掲載 — この商品にはまだ提携リンクがありません。",
       "card.adTitle": "アフィリエイトリンク — 購入により報酬を受け取ることがあります",
       "editorial.title": "成分ノート",
-      "editorial.sub": "正規販売店でお求めください・全成分のご確認を",
+      "editorial.sub": "エディトリアルガイド · 提携が決まり次第、検証済みのパートナーリンクを追加します",
       "about.storesAria": "お届け地域ごとの提携ストア",
       "about.storesListAria": "この地域で利用できるストア",
       "store.checkPrice": "価格を見る",
@@ -753,17 +829,23 @@ window.KGG_I18N = {
       us: {
         label: "アメリカ",
         notice:
-          "Olive Young Global はアメリカ国内の住所へ発送していないため、アメリカ向けのセレクトでは Amazon US と YesStyle を中心にご案内しています。価格・送料・関税は各ストアのチェックアウト画面でご確認ください。"
+          "Olive Young Global はアメリカ国内の住所へ発送していないため、アメリカ向けのセレクトでは Amazon US と YesStyle を中心にご案内しています。価格・送料・関税は各ストアのチェックアウト画面でご確認ください。",
+        noticeEditorial:
+          "提携が決まり次第、検証済みのパートナーリンクを追加します。現在、Kビューティーの各商品は購入ボタンのないエディトリアルな成分ノートです。リンクが有効になると、アメリカ向けには Amazon US と YesStyle をご案内します（Olive Young Global はアメリカ国内へ発送していません）。"
       },
       eu: {
         label: "ヨーロッパ・イギリス",
         notice:
-          "提携リンクが利用できる場合、Olive Young Global・YesStyle・StyleKorean の商品ページが開きます。ヨーロッパ・イギリス向けの価格・送料・輸入関税は各ストアのチェックアウト画面でご確認ください。"
+          "提携リンクが利用できる場合、Olive Young Global・YesStyle・StyleKorean の商品ページが開きます。ヨーロッパ・イギリス向けの価格・送料・輸入関税は各ストアのチェックアウト画面でご確認ください。",
+        noticeEditorial:
+          "提携が決まり次第、検証済みのパートナーリンクを追加します。現在、Kビューティーの各商品は購入ボタンのないエディトリアルな成分ノートです。リンクが有効になると、ヨーロッパ・イギリス向けには Olive Young Global・YesStyle・StyleKorean をご案内します。"
       },
       asia: {
         label: "アジア・その他",
         notice:
-          "提携リンクが利用できる場合、Olive Young Global・YesStyle・StyleKorean の商品ページが開きます。お届け先の価格・送料・関税は各ストアのチェックアウト画面でご確認ください。"
+          "提携リンクが利用できる場合、Olive Young Global・YesStyle・StyleKorean の商品ページが開きます。お届け先の価格・送料・関税は各ストアのチェックアウト画面でご確認ください。",
+        noticeEditorial:
+          "提携が決まり次第、検証済みのパートナーリンクを追加します。現在、Kビューティーの各商品は購入ボタンのないエディトリアルな成分ノートです。リンクが有効になると、アジア・その他向けには Olive Young Global・YesStyle・StyleKorean をご案内します。"
       }
     },
 

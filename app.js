@@ -211,7 +211,8 @@
     var base = (e.regions && e.regions[region.id]) || {};
     return {
       label: loc.label || base.label || region.label,
-      notice: loc.notice || base.notice || region.notice
+      notice: loc.notice || base.notice || region.notice,
+      noticeEditorial: loc.noticeEditorial || base.noticeEditorial || region.notice
     };
   }
 
@@ -294,6 +295,26 @@
       });
   }
 
+  /* True as soon as any K-beauty affiliate link in config.js is filled in.
+     Until then the K-Beauty copy stays in honest editorial mode. */
+  var kbeautyLiveCache = null;
+  function anyKbeautyLinkLive() {
+    if (kbeautyLiveCache !== null) return kbeautyLiveCache;
+    var links = cfg.affiliateLinks || {};
+    var live = false;
+    for (var i = 0; i < cfg.products.length && !live; i++) {
+      var map = links[cfg.products[i].id] || {};
+      for (var storeId in map) {
+        if (Object.prototype.hasOwnProperty.call(map, storeId) && !isUnsetLink(map[storeId])) {
+          live = true;
+          break;
+        }
+      }
+    }
+    kbeautyLiveCache = live;
+    return live;
+  }
+
   /* -------------------------------------------------------------- site name */
 
   function applySiteName() {
@@ -311,8 +332,13 @@
   /* ---------------------------------------------------------- language switch */
 
   function applyStaticLanguage() {
+    var editorialMode = !anyKbeautyLinkLive();
     $$("[data-i18n]").forEach(function (node) {
-      var value = uiValue(node.getAttribute("data-i18n"));
+      var key = node.getAttribute("data-i18n");
+      if (editorialMode && node.hasAttribute("data-i18n-editorial")) {
+        key = node.getAttribute("data-i18n-editorial");
+      }
+      var value = uiValue(key);
       if (value !== null) node.textContent = value;
     });
 
@@ -435,7 +461,10 @@
       var anchor = document.getElementById(h);
       if (anchor) {
         var owner = anchor.closest ? anchor.closest(".view") : null;
-        if (owner && owner.hidden) showView(owner.getAttribute("data-view"));
+        if (owner && owner.hidden) {
+          showView(owner.getAttribute("data-view"));
+          applyRouteTitle();
+        }
         scrollToTarget(anchor);
       }
       return;
@@ -505,7 +534,10 @@
     var info = regionInfo(region);
     var textEl = $("#region-notice-text");
     if (textEl) {
-      textEl.innerHTML = t("region.prefix", { label: esc(info.label) }) + esc(info.notice);
+      var live = anyKbeautyLinkLive();
+      var prefix = t(live ? "region.prefix" : "region.prefixEditorial", { label: esc(info.label) });
+      var notice = live ? info.notice : info.noticeEditorial || info.notice;
+      textEl.innerHTML = prefix + esc(notice);
     }
   }
 
@@ -825,7 +857,7 @@
         return (
           '<article class="store-card">' +
           '<span class="store-card-kicker">' +
-          esc(t("about.storesIn")) +
+          esc(t(anyKbeautyLinkLive() ? "about.storesIn" : "about.storesInEditorial")) +
           "</span>" +
           '<h3 class="store-card-title">' +
           esc(info.label) +
@@ -1421,11 +1453,26 @@
 
   /* --------------------------------------------------------------------- init */
 
+  function renderContact() {
+    var row = $("#contact-email-row");
+    var link = $("#contact-email");
+    if (!row || !link) return;
+    var email = (cfg.contactEmail || "").trim();
+    if (!email) {
+      row.hidden = true;
+      return;
+    }
+    link.href = "mailto:" + email;
+    link.textContent = email;
+    row.hidden = false;
+  }
+
   function init() {
     wireQuiz();
     wireEvents();
     applyLanguage(state.lang);
     applyRoute();
+    renderContact();
     setupReveal();
 
     var year = $("#year");
