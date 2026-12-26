@@ -271,9 +271,9 @@ window.KGG_TRAVEL_ITEMS = [
     title_en: "Seoul Day Tours & Tickets",
     title_ja: "ソウル日帰りツアー＆チケット",
     desc_en:
-      "DMZ tours, palace and hanok village walks, N Seoul Tower tickets and city tour buses — browse all Seoul tours with instant confirmation.",
+      "DMZ tours, palace and hanok village walks, night city views and city tour buses — browse all Seoul tours with instant confirmation.",
     desc_ja:
-      "DMZツアー、宮殿・北村韓屋村の散策、Nソウルタワーの入場券、市内観光バスまで。即時確認のソウルツアーをまとめて見られます。",
+      "DMZツアー、宮殿・北村韓屋村の散策、夜景ツアー、市内観光バスまで。即時確認のソウルツアーをまとめて見られます。",
     cta_en: "Browse Seoul Tours →",
     cta_ja: "ソウルツアーを見る →",
     url: "https://klook.tpx.gr/9vnmDBhl",
