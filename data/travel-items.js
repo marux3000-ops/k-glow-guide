@@ -28,6 +28,30 @@
 
 window.KGG_TRAVEL_ITEMS = [
   /* ------------------------------------------------------------------------
+     2026-12-27 · 신규 픽(창덕궁·후원) — Klook · 파트너 829623 (302+pid 검증)
+     ---------------------------------------------------------------------- */
+  {
+    id: "seoul-changdeokgung",
+    image: "assets/editorial/trip-changdeokgung.jpg",
+    category: "tours",
+    region: "seoul",
+    partner: "klook",
+    badge: "Changdeokgung & Huwon",
+    badge_ja: "昌徳宮と後苑",
+    title_en: "Changdeokgung Palace Tour & Huwon Secret Garden Guide",
+    title_ja: "昌徳宮 宮殿ツアー＆秘苑（後苑）ガイド",
+    desc_en:
+      "An English-guided 1.5-hour walk through Changdeokgung, the UNESCO World Heritage palace where Joseon kings lived for over 250 years, built in harmony with its wooded slopes. To enter the Huwon (Secret Garden), book a separate timed ticket on the official palace reservation site — garden entry is guided and capped per session.",
+    desc_ja:
+      "自然と調和して建てられ、朝鮮王朝の王たちが250年以上暮らした世界文化遺産の宮殿・昌徳宮を、英語ガイドと約1時間半で巡ります。後苑（秘苑）へ入るには、宮殿の公式予約サイトで別途、時間指定チケットの予約が必要です（各回人数制限・ガイド付き）。",
+    cta_en: "Book Palace Tour →",
+    cta_ja: "宮殿ツアーを予約 →",
+    url: "https://klook.tpx.gr/jsf0g9IF",
+    featured: false,
+    addedDate: "2026-12-27"
+  },
+
+  /* ------------------------------------------------------------------------
      2026-12-26 · 신규 픽(부산 스파) — Klook · 파트너 829623 (302+pid 검증)
      ---------------------------------------------------------------------- */
   {
