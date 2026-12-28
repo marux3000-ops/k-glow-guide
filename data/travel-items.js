@@ -28,6 +28,30 @@
 
 window.KGG_TRAVEL_ITEMS = [
   /* ------------------------------------------------------------------------
+     2026-12-28 · 신규 픽(강릉 일출·새해 일출 투어) — Klook · 파트너 829623 (302+pid 검증)
+     ---------------------------------------------------------------------- */
+  {
+    id: "gangneung-sunrise",
+    image: "assets/editorial/trip-gangneung-sunrise.jpg",
+    category: "tours",
+    region: "gangneung",
+    partner: "klook",
+    badge: "Gangneung Sunrise",
+    badge_ja: "江陵の初日の出",
+    title_en: "2027 New Year Countdown & Sunrise Adventure from Seoul / Busan",
+    title_ja: "2027 カウントダウン＆初日の出アドベンチャー（ソウル／釜山発）",
+    desc_en:
+      "An overnight New Year tour that pairs a 2027 countdown (DDP in Seoul or Yongdusan Park in Busan) with the first sunrise over the East Sea. Choose Jeongdongjin Beach in Gangneung, Naksan Beach & Naksansa Temple, or Homigot, then head back after a local lunch — about 15 hours in total.",
+    desc_ja:
+      "2027年のカウントダウン（ソウルのDDPまたは釜山の龍頭山公園）と、東海から昇る初日の出をセットにした夜通しのツアー。日の出の場所は江陵・正東津（チョンドンジン）ビーチ、洛山（ナクサン）ビーチ＆洛山寺、虎尾岬（ホミゴッ）から選べます。地元での昼食後に戻る約15時間の行程です。",
+    cta_en: "Book Sunrise Tour →",
+    cta_ja: "初日の出ツアーを予約 →",
+    url: "https://klook.tpx.gr/UnYjBiEU",
+    featured: false,
+    addedDate: "2026-12-28"
+  },
+
+  /* ------------------------------------------------------------------------
      2026-12-27 · 신규 픽(창덕궁·후원) — Klook · 파트너 829623 (302+pid 검증)
      ---------------------------------------------------------------------- */
   {
