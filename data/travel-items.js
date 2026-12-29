@@ -28,6 +28,30 @@
 
 window.KGG_TRAVEL_ITEMS = [
   /* ------------------------------------------------------------------------
+     2026-12-29 · 신규 픽(제주 성산일출봉·동부 UNESCO 투어) — Klook · 파트너 829623 (302+pid 검증)
+     ---------------------------------------------------------------------- */
+  {
+    id: "jeju-seongsan-sunrise",
+    image: "assets/editorial/trip-jeju-seongsan-sunrise.jpg",
+    category: "tours",
+    region: "jeju",
+    partner: "klook",
+    badge: "Jeju Seongsan Sunrise",
+    badge_ja: "済州・城山日出峰",
+    title_en: "Jeju Day Tour for First-Time Visitors: UNESCO Sites & No Shopping (East · Seongsan Sunrise Peak)",
+    title_ja: "済州 日帰りツアー（初めての方に）｜ユネスコ遺産・買い物なし（東コース：城山日出峰）",
+    desc_en:
+      "A 9-hour English-guided day tour across Jeju's east coast with no shopping stops. The East course visits Hueree Natural Life Park, Seongeup Folk Village, the Haenyeo women-diver show and Seongsan Ilchulbong (Sunrise Peak) — summit crater entry included, with time for the climb — then Manjanggul Lava Tube (or Micheon Cave). Lunch is at a local restaurant, at your own expense; instant confirmation on booking.",
+    desc_ja:
+      "済州・東海岸を巡る約9時間の英語ガイド付き日帰りツアー（買い物なし）。東コースはヒュエリ自然生活公園、城邑民俗村、海女（ヘニョ）ショー、城山日出峰（頂上の火口入場込み・登山の時間あり）、万丈窟（または美千窟）を巡ります。昼食は現地のレストランで各自負担、予約後すぐに確認されます。",
+    cta_en: "Book Jeju East Tour →",
+    cta_ja: "済州・東ツアーを予約 →",
+    url: "https://klook.tpx.gr/risE1Kts",
+    featured: false,
+    addedDate: "2026-12-29"
+  },
+
+  /* ------------------------------------------------------------------------
      2026-12-28 · 신규 픽(강릉 일출·새해 일출 투어) — Klook · 파트너 829623 (302+pid 검증)
      ---------------------------------------------------------------------- */
   {
