@@ -28,6 +28,30 @@
 
 window.KGG_TRAVEL_ITEMS = [
   /* ------------------------------------------------------------------------
+     2026-12-30 · 신규 픽(경주 동궁과 월지 겨울 야경·부산 출발 야경 투어) — Klook · 파트너 829623 (302+pid 검증)
+     ---------------------------------------------------------------------- */
+  {
+    id: "gyeongju-winter-night",
+    image: "assets/editorial/trip-gyeongju-winter-night.jpg",
+    category: "tours",
+    region: "gyeongju",
+    partner: "klook",
+    badge: "Gyeongju Winter Night",
+    badge_ja: "慶州・冬の夜",
+    title_en: "Gyeongju Donggung & Wolji and Woljeonggyo Night Tour (from Busan)",
+    title_ja: "慶州 東宮と月池・月精橋 ナイトツアー（釜山発）",
+    desc_en:
+      "A 9.2-hour day-and-night tour from Busan (12:30–21:40) with a live guide in English, Chinese or Japanese. Admission is included for Daereungwon Tomb Complex, Hwangnidan-gil, Donggung Palace & Wolji Pond, Woljeonggyo Bridge and Gyochon Traditional Village — the illuminated pond is the evening highlight. Free cancellation up to 48 hours before; small-group or private option.",
+    desc_ja:
+      "釜山発の日帰り＋ナイトツアー（9.2時間・12:30〜21:40）。英語・中国語・日本語のガイドが同行し、大陵苑（テヌンウォン）古墳群、皇理団街（ファンニダンギル）、東宮と月池、月精橋（ウォルチョンギョ）、校村（キョチョン）伝統村の入場料込み。夜のライトアップされた月池がハイライトです。48時間前まで無料キャンセル可、少人数またはプライベートを選択可能。",
+    cta_en: "Book Gyeongju Night Tour →",
+    cta_ja: "慶州ナイトツアーを予約 →",
+    url: "https://klook.tpx.gr/Rx4mj4yh",
+    featured: false,
+    addedDate: "2026-12-30"
+  },
+
+  /* ------------------------------------------------------------------------
      2026-12-29 · 신규 픽(제주 성산일출봉·동부 UNESCO 투어) — Klook · 파트너 829623 (302+pid 검증)
      ---------------------------------------------------------------------- */
   {
