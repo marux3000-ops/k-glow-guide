@@ -28,6 +28,30 @@
 
 window.KGG_TRAVEL_ITEMS = [
   /* ------------------------------------------------------------------------
+     2026-12-31 · 신규 픽(인천공항→서울역 AREX 공항철도 직통열차) — Klook · 파트너 829623 (302+pid 검증)
+     ---------------------------------------------------------------------- */
+  {
+    id: "incheon-arex-guide",
+    image: "assets/editorial/trip-incheon-arex.jpg",
+    category: "tours",
+    region: "seoul",
+    partner: "klook",
+    badge: "Seoul Airport Express",
+    badge_ja: "ソウル・空港鉄道",
+    title_en: "AREX Express Train Ticket: Incheon Airport to Seoul Station (43 min, Non-stop)",
+    title_ja: "AREX 直通列車チケット：仁川空港〜ソウル駅（ノンストップ・43分）",
+    desc_en:
+      "The AREX Express runs non-stop between Incheon Airport (Terminals 1 and 2) and Seoul Station — about 43 minutes from Terminal 1 and 51 minutes from Terminal 2, with every seat reserved. Luggage space, free Wi-Fi and restrooms are on board, and Express ticket holders can use the Seoul Station city airport terminal for check-in and immigration (05:20–19:00). Book online and activate your ticket in the Klook app to choose your date and seat. Adult fare ₩13,000 (December 2026; fares and timetable can change).",
+    desc_ja:
+      "途中の駅に停まらないAREX直通列車で、仁川空港（第1・第2ターミナル）からソウル駅まで約43分（第2ターミナル発は約51分）。全席指定で、荷物置き場・無料Wi-Fi・トイレも完備しています。直通列車のチケットがあれば、ソウル駅の都心空港ターミナルで搭乗手続きと出国審査も利用できます（05:20〜19:00）。オンラインで予約し、Klookアプリでアクティベーションして乗車日と座席を選べます。大人13,000ウォン（2026年12月時点・運賃と時刻は変わる場合があります）。",
+    cta_en: "Book AREX Express Ticket →",
+    cta_ja: "AREX 直通列車チケットを予約 →",
+    url: "https://klook.tpx.gr/hv5lmy7J",
+    featured: false,
+    addedDate: "2026-12-31"
+  },
+
+  /* ------------------------------------------------------------------------
      2026-12-30 · 신규 픽(경주 동궁과 월지 겨울 야경·부산 출발 야경 투어) — Klook · 파트너 829623 (302+pid 검증)
      ---------------------------------------------------------------------- */
   {
