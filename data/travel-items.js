@@ -4,8 +4,11 @@
    이 파일은 "Korea Travel Picks" 섹션의 카드 목록입니다. HTML을 고치지 않고
    여기에 항목을 추가/수정하면 사이트에 바로 반영됩니다.
 
-   * 새 여행 픽을 추가할 때는 배열의 맨 위(첫 번째)에 1개만 넣으면 됩니다.
-     화면에는 배열 순서대로(위 → 아래) 노출되므로 맨 위가 가장 최신 픽이 됩니다.
+   * 화면에는 배열 순서대로(위 → 아래) 노출됩니다.
+   * [전환 동선 운영 규칙 · 2027-01-01] 맨 앞 4개는 전환 우선순위 순서로 고정합니다:
+     인기 급상승 쇼츠 편(AREX) → eSIM → 대표 투어(경주) → 공개 대기/신규 편(전주).
+     새 픽은 4번째 자리에 넣고, featured: true 는 홈 "Featured Travel Picks"(상위 3개)에
+     노출되는 3개(AREX · eSIM · 경주)에만 켭니다.
    * 필드
        id        : 고유 ID (영문 소문자·하이픈)
        category  : "stays" | "spa" | "tours" | "esim"
@@ -29,8 +32,88 @@
 window.KGG_TRAVEL_ITEMS = [
 
   /* ------------------------------------------------------------------------
-     2027-01-01 · 신규 픽(전주 한옥마을 겨울·서울 출발 한복 당일 투어) — Klook · 파트너 829623 (302+pid 검증)
+     전환 1순위 · 인천공항→서울역 AREX 공항철도 직통열차 — Klook · 파트너 829623 (302+pid 검증)
+     (2026-12-31 신규 픽 · JP #11 v2 AREX 쇼츠 유입 시 바로 클릭 · featured)
      ---------------------------------------------------------------------- */
+
+  {
+    id: "incheon-arex-guide",
+    image: "assets/editorial/trip-incheon-arex.jpg",
+    category: "tours",
+    region: "seoul",
+    partner: "klook",
+    badge: "Seoul Airport Express",
+    badge_ja: "ソウル・空港鉄道",
+    title_en: "AREX Express Train Ticket: Incheon Airport to Seoul Station (43 min, Non-stop)",
+    title_ja: "AREX 直通列車チケット：仁川空港〜ソウル駅（ノンストップ・43分）",
+    desc_en:
+      "The AREX Express runs non-stop between Incheon Airport (Terminals 1 and 2) and Seoul Station — about 43 minutes from Terminal 1 and 51 minutes from Terminal 2, with every seat reserved. Luggage space, free Wi-Fi and restrooms are on board, and Express ticket holders can use the Seoul Station city airport terminal for check-in and immigration (05:20–19:00). Book online and activate your ticket in the Klook app to choose your date and seat. Adult fare ₩13,000 (December 2026; fares and timetable can change).",
+    desc_ja:
+      "途中の駅に停まらないAREX直通列車で、仁川空港（第1・第2ターミナル）からソウル駅まで約43分（第2ターミナル発は約51分）。全席指定で、荷物置き場・無料Wi-Fi・トイレも完備しています。直通列車のチケットがあれば、ソウル駅の都心空港ターミナルで搭乗手続きと出国審査も利用できます（05:20〜19:00）。オンラインで予約し、Klookアプリでアクティベーションして乗車日と座席を選べます。大人13,000ウォン（2026年12月時点・運賃と時刻は変わる場合があります）。",
+    cta_en: "Book AREX Express Ticket →",
+    cta_ja: "AREX 直通列車チケットを予約 →",
+    url: "https://klook.tpx.gr/hv5lmy7J",
+    featured: true,
+    addedDate: "2026-12-31"
+  },
+
+  /* ------------------------------------------------------------------------
+     전환 2순위 · 기존 Korea Trip Essentials — Travel eSIM (Yesim) · 파트너 829623 (302+pid 검증)
+     (2026-12-26 등록 · 도착 전 필수 준비물 · featured)
+     ---------------------------------------------------------------------- */
+
+  {
+    id: "korea-esim",
+    image: "assets/editorial/trip-esim.jpg",
+    category: "esim",
+    region: "all",
+    partner: "yesim",
+    badge: "Travel eSIM",
+    badge_ja: "旅行用eSIM",
+    title_en: "Instant Korea Data eSIM",
+    title_ja: "韓国旅行eSIM｜空港到着前に設定できるデータSIM",
+    desc_en:
+      "Activate before you land — navigate Seoul maps, translations, and cafe lines with zero physical SIM swap.",
+    desc_ja:
+      "出発前にオンラインで設定を済ませておけば、仁川空港に着いた瞬間から地図・翻訳・乗換案内・SNSがそのまま使えます。空港で物理SIMを差し替える手間はありません。旅行前に用意しておきたい、最初の準備です。",
+    cta_en: "Get Your eSIM →",
+    cta_ja: "eSIMのプランを見る →",
+    url: "https://yesim.tpx.gr/xkX7JonT",
+    featured: true,
+    addedDate: "2026-12-26"
+  },
+
+  /* ------------------------------------------------------------------------
+     전환 3순위 · 경주 동궁과 월지 겨울 야경·부산 출발 야경 투어 — Klook · 파트너 829623 (302+pid 검증)
+     (2026-12-30 신규 픽 · JP #10 경주 쇼츠 유입 · featured)
+     ---------------------------------------------------------------------- */
+
+  {
+    id: "gyeongju-winter-night",
+    image: "assets/editorial/trip-gyeongju-winter-night.jpg",
+    category: "tours",
+    region: "gyeongju",
+    partner: "klook",
+    badge: "Gyeongju Winter Night",
+    badge_ja: "慶州・冬の夜",
+    title_en: "Gyeongju Donggung & Wolji and Woljeonggyo Night Tour (from Busan)",
+    title_ja: "慶州 東宮と月池・月精橋 ナイトツアー（釜山発）",
+    desc_en:
+      "A 9.2-hour day-and-night tour from Busan (12:30–21:40) with a live guide in English, Chinese or Japanese. Admission is included for Daereungwon Tomb Complex, Hwangnidan-gil, Donggung Palace & Wolji Pond, Woljeonggyo Bridge and Gyochon Traditional Village — the illuminated pond is the evening highlight. Free cancellation up to 48 hours before; small-group or private option.",
+    desc_ja:
+      "釜山発の日帰り＋ナイトツアー（9.2時間・12:30〜21:40）。英語・中国語・日本語のガイドが同行し、大陵苑（テヌンウォン）古墳群、皇理団街（ファンニダンギル）、東宮と月池、月精橋（ウォルチョンギョ）、校村（キョチョン）伝統村の入場料込み。夜のライトアップされた月池がハイライトです。48時間前まで無料キャンセル可、少人数またはプライベートを選択可能。",
+    cta_en: "Book Gyeongju Night Tour →",
+    cta_ja: "慶州ナイトツアーを予約 →",
+    url: "https://klook.tpx.gr/Rx4mj4yh",
+    featured: true,
+    addedDate: "2026-12-30"
+  },
+
+  /* ------------------------------------------------------------------------
+     전환 4순위(공개 대기) · 2027-01-01 신규 픽(전주 한옥마을 겨울·서울 출발 한복 당일 투어) — Klook · 파트너 829623 (302+pid 검증)
+     (영상 공개 전: EN 2027-01-02 10:00 / JA 2027-01-02 20:00 KST)
+     ---------------------------------------------------------------------- */
+
   {
     id: "jeonju-hanok-winter",
     image: "assets/editorial/trip-jeonju-hanok.jpg",
@@ -50,54 +133,6 @@ window.KGG_TRAVEL_ITEMS = [
     url: "https://klook.tpx.gr/if54Oopx",
     featured: false,
     addedDate: "2027-01-01"
-  },
-
-  /* ------------------------------------------------------------------------
-     2026-12-31 · 신규 픽(인천공항→서울역 AREX 공항철도 직통열차) — Klook · 파트너 829623 (302+pid 검증)
-     ---------------------------------------------------------------------- */
-  {
-    id: "incheon-arex-guide",
-    image: "assets/editorial/trip-incheon-arex.jpg",
-    category: "tours",
-    region: "seoul",
-    partner: "klook",
-    badge: "Seoul Airport Express",
-    badge_ja: "ソウル・空港鉄道",
-    title_en: "AREX Express Train Ticket: Incheon Airport to Seoul Station (43 min, Non-stop)",
-    title_ja: "AREX 直通列車チケット：仁川空港〜ソウル駅（ノンストップ・43分）",
-    desc_en:
-      "The AREX Express runs non-stop between Incheon Airport (Terminals 1 and 2) and Seoul Station — about 43 minutes from Terminal 1 and 51 minutes from Terminal 2, with every seat reserved. Luggage space, free Wi-Fi and restrooms are on board, and Express ticket holders can use the Seoul Station city airport terminal for check-in and immigration (05:20–19:00). Book online and activate your ticket in the Klook app to choose your date and seat. Adult fare ₩13,000 (December 2026; fares and timetable can change).",
-    desc_ja:
-      "途中の駅に停まらないAREX直通列車で、仁川空港（第1・第2ターミナル）からソウル駅まで約43分（第2ターミナル発は約51分）。全席指定で、荷物置き場・無料Wi-Fi・トイレも完備しています。直通列車のチケットがあれば、ソウル駅の都心空港ターミナルで搭乗手続きと出国審査も利用できます（05:20〜19:00）。オンラインで予約し、Klookアプリでアクティベーションして乗車日と座席を選べます。大人13,000ウォン（2026年12月時点・運賃と時刻は変わる場合があります）。",
-    cta_en: "Book AREX Express Ticket →",
-    cta_ja: "AREX 直通列車チケットを予約 →",
-    url: "https://klook.tpx.gr/hv5lmy7J",
-    featured: false,
-    addedDate: "2026-12-31"
-  },
-
-  /* ------------------------------------------------------------------------
-     2026-12-30 · 신규 픽(경주 동궁과 월지 겨울 야경·부산 출발 야경 투어) — Klook · 파트너 829623 (302+pid 검증)
-     ---------------------------------------------------------------------- */
-  {
-    id: "gyeongju-winter-night",
-    image: "assets/editorial/trip-gyeongju-winter-night.jpg",
-    category: "tours",
-    region: "gyeongju",
-    partner: "klook",
-    badge: "Gyeongju Winter Night",
-    badge_ja: "慶州・冬の夜",
-    title_en: "Gyeongju Donggung & Wolji and Woljeonggyo Night Tour (from Busan)",
-    title_ja: "慶州 東宮と月池・月精橋 ナイトツアー（釜山発）",
-    desc_en:
-      "A 9.2-hour day-and-night tour from Busan (12:30–21:40) with a live guide in English, Chinese or Japanese. Admission is included for Daereungwon Tomb Complex, Hwangnidan-gil, Donggung Palace & Wolji Pond, Woljeonggyo Bridge and Gyochon Traditional Village — the illuminated pond is the evening highlight. Free cancellation up to 48 hours before; small-group or private option.",
-    desc_ja:
-      "釜山発の日帰り＋ナイトツアー（9.2時間・12:30〜21:40）。英語・中国語・日本語のガイドが同行し、大陵苑（テヌンウォン）古墳群、皇理団街（ファンニダンギル）、東宮と月池、月精橋（ウォルチョンギョ）、校村（キョチョン）伝統村の入場料込み。夜のライトアップされた月池がハイライトです。48時間前まで無料キャンセル可、少人数またはプライベートを選択可能。",
-    cta_en: "Book Gyeongju Night Tour →",
-    cta_ja: "慶州ナイトツアーを予約 →",
-    url: "https://klook.tpx.gr/Rx4mj4yh",
-    featured: false,
-    addedDate: "2026-12-30"
   },
 
   /* ------------------------------------------------------------------------
@@ -197,7 +232,7 @@ window.KGG_TRAVEL_ITEMS = [
   },
 
   /* ------------------------------------------------------------------------
-     2026-12-26 · 기존 Korea Trip Essentials 3개 (Klook · Yesim) — 유지
+     2026-12-26 · 기존 Korea Trip Essentials 2개 (서울 숙소·K스파 / Klook) — 유지
      ---------------------------------------------------------------------- */
   {
     id: "seoul-stays",
@@ -216,7 +251,7 @@ window.KGG_TRAVEL_ITEMS = [
     cta_en: "Explore Seoul Stays →",
     cta_ja: "ソウルの宿泊先を見る →",
     url: "https://klook.tpx.gr/DFDKtD1z",
-    featured: true,
+    featured: false,
     addedDate: "2026-12-26"
   },
   {
@@ -236,27 +271,7 @@ window.KGG_TRAVEL_ITEMS = [
     cta_en: "Browse Experiences →",
     cta_ja: "体験を見る →",
     url: "https://klook.tpx.gr/docHFBUo",
-    featured: true,
-    addedDate: "2026-12-26"
-  },
-  {
-    id: "korea-esim",
-    image: "assets/editorial/trip-esim.jpg",
-    category: "esim",
-    region: "all",
-    partner: "yesim",
-    badge: "Travel eSIM",
-    badge_ja: "旅行用eSIM",
-    title_en: "Instant Korea Data eSIM",
-    title_ja: "韓国データeSIMをすぐに",
-    desc_en:
-      "Activate before you land — navigate Seoul maps, translations, and cafe lines with zero physical SIM swap.",
-    desc_ja:
-      "着陸前に有効化。物理SIMを差し替えずに、ソウルの地図・翻訳・カフェの待ち時間チェックまで、快適に使えます。",
-    cta_en: "Get Your eSIM →",
-    cta_ja: "eSIMを準備する →",
-    url: "https://yesim.tpx.gr/xkX7JonT",
-    featured: true,
+    featured: false,
     addedDate: "2026-12-26"
   },
 
