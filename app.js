@@ -23,7 +23,7 @@
   var STORAGE_KEY = "kgg-region";
   var LANG_STORAGE_KEY = "kgg-lang";
   var SUPPORTED_LANGS = ["en", "ja"];
-  var TRIP_PAGE_SIZE = 6;
+  var TRIP_PAGE_SIZE = 8;
   var TRIP_CATEGORIES = ["all", "stays", "spa", "tours", "esim"];
   var TRIP_REGIONS = ["all", "seoul", "busan", "jeju", "gangneung", "gyeongju", "jeonju"];
 

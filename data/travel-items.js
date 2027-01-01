@@ -5,10 +5,10 @@
    여기에 항목을 추가/수정하면 사이트에 바로 반영됩니다.
 
    * 화면에는 배열 순서대로(위 → 아래) 노출됩니다.
-   * [전환 동선 운영 규칙 · 2027-01-01] 맨 앞 4개는 전환 우선순위 순서로 고정합니다:
-     인기 급상승 쇼츠 편(AREX) → eSIM → 대표 투어(경주) → 공개 대기/신규 편(전주).
-     새 픽은 4번째 자리에 넣고, featured: true 는 홈 "Featured Travel Picks"(상위 3개)에
-     노출되는 3개(AREX · eSIM · 경주)에만 켭니다.
+   * [전환 동선 운영 규칙 · 2027-01-01 / 2027-01-02 추가] 맨 앞 3개는 고정합니다:
+     인기 급상승 쇼츠 편(AREX) → eSIM → 대표 투어(경주).
+     새 픽은 4번째 자리에 넣고(직전 4번째는 뒤로 밀림 — 2027-01-02 #13 서울 지하철·T-money),
+     featured: true 는 홈 "Featured Travel Picks"(상위 3개)에 노출되는 3개(AREX · eSIM · 경주)에만 켭니다.
    * 필드
        id        : 고유 ID (영문 소문자·하이픈)
        category  : "stays" | "spa" | "tours" | "esim"
@@ -110,8 +110,34 @@ window.KGG_TRAVEL_ITEMS = [
   },
 
   /* ------------------------------------------------------------------------
-     전환 4순위(공개 대기) · 2027-01-01 신규 픽(전주 한옥마을 겨울·서울 출발 한복 당일 투어) — Klook · 파트너 829623 (302+pid 검증)
-     (영상 공개 전: EN 2027-01-02 10:00 / JA 2027-01-02 20:00 KST)
+     전환 4순위 · 2027-01-02 신규 픽(#13 서울 지하철·T-money 실용 정보 편) — Klook AREX · 파트너 829623 (302+pid 검증)
+     (영상 공개 예정: EN 2027-01-03 10:00 / JA 2027-01-03 20:00 KST · Klook 링크는 기존 검증된 AREX `hv5lmy7J` 재사용)
+     ---------------------------------------------------------------------- */
+
+  {
+    id: "seoul-subway-tmoney",
+    image: "assets/editorial/trip-seoul-subway-tmoney.jpg",
+    category: "tours",
+    region: "seoul",
+    partner: "klook",
+    badge: "Seoul Subway & T-money",
+    badge_ja: "ソウル地下鉄・T-money",
+    title_en: "Seoul Subway & T-money Guide + AREX Airport Express Ticket",
+    title_ja: "ソウル地下鉄＆T-money 初めてガイド｜AREX 直通列車チケット",
+    desc_en:
+      "Your first day on the Seoul subway, sorted. A T-money card costs about ₩4,000 at any convenience store (Incheon Airport stores too), and you top it up with Korean won cash. Tap in and tap out at the gate — the base fare is ₩1,550 for 10 km, with free transfers within 30 minutes. Leftover balance is refunded at convenience stores minus a ₩500 fee. T-money doesn't work on the AREX Express, so book that airport train ticket online and ride non-stop to Seoul Station in about 43 minutes. Fares and rules as of January 2027 and can change.",
+    desc_ja:
+      "ソウル地下鉄デビュー日のための1枚。T-moneyカードはコンビニで約4,000ウォン（仁川空港のコンビニでも購入可）、韓国ウォンの現金でチャージします。改札は入るときも出るときもタッチ、基本運賃は10kmまで1,550ウォンで、30分以内の乗り換えは無料。残った残高はコンビニで手数料500ウォンを引いて返金できます。AREX直通列車ではT-moneyは使えないので、空港からの切符はオンラインで予約してソウル駅まで約43分のノンストップ移動を。運賃・ルールは2027年1月時点のもので、変更される場合があります。",
+    cta_en: "Book AREX Express Ticket →",
+    cta_ja: "AREX 直通列車チケットを予約 →",
+    url: "https://klook.tpx.gr/hv5lmy7J",
+    featured: false,
+    addedDate: "2027-01-02"
+  },
+
+  /* ------------------------------------------------------------------------
+     전환 5순위(공개 당일) · 2027-01-01 픽(전주 한옥마을 겨울·서울 출발 한복 당일 투어) — Klook · 파트너 829623 (302+pid 검증)
+     (영상 공개: EN 2027-01-02 10:00 / JA 2027-01-02 20:00 KST)
      ---------------------------------------------------------------------- */
 
   {

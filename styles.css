@@ -3371,7 +3371,12 @@ body {
 }
 
 .trip-link {
-  padding: 11px 20px;
+  padding: 12px 22px;
+  border-color: rgba(232, 207, 162, 0.62);
+  background: linear-gradient(180deg, rgba(212, 180, 131, 0.28) 0%, rgba(212, 180, 131, 0.12) 100%);
+  font-size: 13px;
+  font-weight: 700;
+  box-shadow: 0 12px 30px -20px rgba(212, 180, 131, 0.6);
 }
 
 /* ---- K-Beauty page ---- */
