@@ -27,6 +27,31 @@
    ========================================================================== */
 
 window.KGG_TRAVEL_ITEMS = [
+
+  /* ------------------------------------------------------------------------
+     2027-01-01 · 신규 픽(전주 한옥마을 겨울·서울 출발 한복 당일 투어) — Klook · 파트너 829623 (302+pid 검증)
+     ---------------------------------------------------------------------- */
+  {
+    id: "jeonju-hanok-winter",
+    image: "assets/editorial/trip-jeonju-hanok.jpg",
+    category: "tours",
+    region: "jeonju",
+    partner: "klook",
+    badge: "Jeonju Hanok Village",
+    badge_ja: "全州韓屋村・冬",
+    title_en: "Jeonju Hanok Village Day Tour from Seoul with Premium Hanbok",
+    title_ja: "全州韓屋村 日帰りツアー（ソウル発）｜プレミアム韓服レンタル付き",
+    desc_en:
+      "A full-day trip from Seoul to Jeonju Hanok Village — Korea's largest traditional hanok village, with around 700 snow-dusted tiled roofs. Premium hanbok rental is included, and you get about five hours of self-guided time in the village with a curated map of local restaurants and photo spots. Round-trip transfers pick up at Hongik Univ. Station (06:15), Myeongdong Station (06:45) or Dongdaemun History & Culture Park Station (07:00), with a Chinese/English-speaking guide; admission to attractions is included and lunch is at your own expense. Instant confirmation; free cancellation up to 24 hours before.",
+    desc_ja:
+      "ソウルから全州韓屋村へ向かう日帰りツアー。約700軒の瓦屋根が連なる韓国最大の韓屋村を、プレミアム韓服レンタル付きで楽しめます。村内ではおすすめ食堂や撮影スポットを載せたマップを受け取り、約5時間の自由散策（昼食は現地で各自負担）。送迎は弘益大駅（06:15）・明洞駅（06:45）・東大門歴史文化公園駅（07:00）発で、中国語／英語ガイドが同行し、入場料込み。予約は即時確定、24時間前までのキャンセルで全額返金されます。",
+    cta_en: "Book Jeonju Day Tour →",
+    cta_ja: "全州ツアーを予約 →",
+    url: "https://klook.tpx.gr/if54Oopx",
+    featured: false,
+    addedDate: "2027-01-01"
+  },
+
   /* ------------------------------------------------------------------------
      2026-12-31 · 신규 픽(인천공항→서울역 AREX 공항철도 직통열차) — Klook · 파트너 829623 (302+pid 검증)
      ---------------------------------------------------------------------- */
