@@ -193,6 +193,7 @@ window.KGG_I18N = {
       "trip.region.gangneung": "Gangneung",
       "trip.region.gyeongju": "Gyeongju",
       "trip.region.jeonju": "Jeonju",
+      "trip.region.suwon": "Suwon",
 
       /* Dedicated page banners & About page */
       "travel.eyebrow": "02 — Travel",
@@ -659,6 +660,7 @@ window.KGG_I18N = {
       "trip.region.gangneung": "江陵",
       "trip.region.gyeongju": "慶州",
       "trip.region.jeonju": "全州",
+      "trip.region.suwon": "水原",
 
       /* 各ページのバナーと「について」ページ */
       "travel.eyebrow": "02 — 旅行",

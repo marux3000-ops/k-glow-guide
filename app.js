@@ -25,7 +25,7 @@
   var SUPPORTED_LANGS = ["en", "ja"];
   var TRIP_PAGE_SIZE = 8;
   var TRIP_CATEGORIES = ["all", "stays", "spa", "tours", "esim"];
-  var TRIP_REGIONS = ["all", "seoul", "busan", "jeju", "gangneung", "gyeongju", "jeonju"];
+  var TRIP_REGIONS = ["all", "seoul", "busan", "jeju", "gangneung", "gyeongju", "jeonju", "suwon"];
 
   var VIEWS = ["home", "travel", "kbeauty", "about"];
   var LEGACY_ROUTES = {

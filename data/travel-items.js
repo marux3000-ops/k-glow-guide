@@ -7,7 +7,7 @@
    * 화면에는 배열 순서대로(위 → 아래) 노출됩니다.
    * [전환 동선 운영 규칙 · 2027-01-01 / 2027-01-02 추가] 맨 앞 3개는 고정합니다:
      인기 급상승 쇼츠 편(AREX) → eSIM → 대표 투어(경주).
-     새 픽은 4번째 자리에 넣고(직전 4번째는 뒤로 밀림 — 2027-01-02 #13 서울 지하철·T-money),
+     새 픽은 4번째 자리에 넣고(직전 4번째는 뒤로 밀림 — 2027-01-02 #14 수원 화성),
      featured: true 는 홈 "Featured Travel Picks"(상위 3개)에 노출되는 3개(AREX · eSIM · 경주)에만 켭니다.
    * 필드
        id        : 고유 ID (영문 소문자·하이픈)
@@ -110,7 +110,33 @@ window.KGG_TRAVEL_ITEMS = [
   },
 
   /* ------------------------------------------------------------------------
-     전환 4순위 · 2027-01-02 신규 픽(#13 서울 지하철·T-money 실용 정보 편) — Klook AREX · 파트너 829623 (302+pid 검증)
+     전환 4순위 · 2027-01-02 신규 픽(#14 수원 화성 겨울 하이브리드 편) — Klook 수원 화성 투어 · 파트너 829623 (302+pid 검증)
+     (영상 공개 예정: EN 2027-01-04 10:00 / JA 2027-01-04 20:00 KST · 신규 Klook 링크 `npIhoYXt` · sub_id kglow_suwon_hwaseong_tour)
+     ---------------------------------------------------------------------- */
+
+  {
+    id: "suwon-hwaseong-winter",
+    image: "assets/editorial/trip-suwon-hwaseong.jpg",
+    category: "tours",
+    region: "suwon",
+    partner: "klook",
+    badge: "Suwon Hwaseong Winter",
+    badge_ja: "水原華城・冬",
+    title_en: "Suwon Hwaseong Fortress Tour from Seoul: Palace, Walls & Starfield Library",
+    title_ja: "水原華城ツアー（ソウル発）｜華城行宮・城壁・スターフィールド図書館",
+    desc_en:
+      "A 10-hour day tour from Seoul to Suwon Hwaseong Fortress, the UNESCO World Heritage wall built by King Jeongjo in 1794–1796. Walking the fortress wall is free and open around the clock, and Hwaseong Haenggung — the temporary palace inside — is adult ₩2,000, 09:00–18:00 (last entry 17:00). Choose the Gwangmyeong Cave, Korean Folk Village or Waujeongsa Temple option; admission, English/Chinese-speaking guide and round-trip transport are included. Pick-up 08:00 at Hongik Univ. Station Exit 8 or 08:30 at Myeong-dong Station Exit 2, back in Seoul around 18:00–18:30. Free cancellation up to 24 hours before. Schedules and prices vary by date.",
+    desc_ja:
+      "ソウルから日帰りで世界遺産・水原華城へ。1794〜96年に正祖が築いた城壁は無料・24時間開放で、中の華城行宮は大人2,000ウォン（09:00〜18:00、入場締切17:00）。光明洞窟・韓国民俗村・臥牛精舎（ワウジョンサ）から選べるコースで、入場料・英語／中国語ガイド・往復送迎付き。弘益大学駅8番出口08:00／明洞駅2番出口08:30発、18:00〜18:30頃にソウル市内へ戻ります。24時間前まで無料キャンセル。日程・料金は日付により変わります。",
+    cta_en: "Book Suwon Hwaseong Tour →",
+    cta_ja: "水原華城ツアーを予約 →",
+    url: "https://klook.tpx.gr/npIhoYXt",
+    featured: false,
+    addedDate: "2027-01-02"
+  },
+
+  /* ------------------------------------------------------------------------
+     전환 5순위 · 2027-01-02 픽(#13 서울 지하철·T-money 실용 정보 편) — Klook AREX · 파트너 829623 (302+pid 검증)
      (영상 공개 예정: EN 2027-01-03 10:00 / JA 2027-01-03 20:00 KST · Klook 링크는 기존 검증된 AREX `hv5lmy7J` 재사용)
      ---------------------------------------------------------------------- */
 
